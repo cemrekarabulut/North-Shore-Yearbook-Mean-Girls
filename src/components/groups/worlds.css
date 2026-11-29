@@ -1,7 +1,6 @@
 
 /* Keep the article as a direct child of each leaf-set for the physical page turn. */
-.desk .surface .leaf-set > .world,
-.desk .half .leaf-set > .world {
+.desk .surface .leaf-set > .world {
   color: var(--world-ink);
   background: var(--texture), var(--paper);
   font-family: var(--body), sans-serif;

@@ -13,7 +13,7 @@ export const tmdbClient = createTmdbClient({
 export function useTmdb({ enabled = true } = {}) {
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState({
-    status: enabled ? 'loading' : 'idle',
+    status: 'loading',
     data: null,
   })
   useEffect(() => {

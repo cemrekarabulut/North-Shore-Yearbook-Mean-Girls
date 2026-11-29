@@ -1,3 +1,5 @@
+import { useStill } from '../book/stillMode'
+import { LeafFrame } from '../book/LeafFrame'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTmdb } from '../../hooks/useTmdb'
@@ -84,7 +86,8 @@ function BackdropStrip({ data }) {
   )
 }
 
-export default function FilmReel({ still = false }) {
+export default function FilmReel() {
+  const still = useStill()
   const reel = useTmdb({ enabled: !still })
   const film = reel.data
   const poster =
@@ -98,7 +101,7 @@ export default function FilmReel({ still = false }) {
   const crew = film?.crew?.length ? film.crew : localCredits
   return (
     <>
-      <article className="leaf reel-leaf">
+      <LeafFrame index={0} className="reel-leaf">
         <header className="reel-marquee">
           <span className="reel-kicker">North Shore Cinema Club</span>
           <BookTitle>The Film Reel</BookTitle>
@@ -164,8 +167,8 @@ export default function FilmReel({ still = false }) {
           )}
         </section>
         <ReelStatus status={reel.status} retry={reel.retry} />
-      </article>
-      <article className="leaf reel-leaf reel-program">
+      </LeafFrame>
+      <LeafFrame index={1} className="reel-leaf reel-program">
         <header className="reel-marquee">
           <span className="reel-kicker">Screening guide</span>
           <BookTitle as="h2">Where to watch</BookTitle>
@@ -181,7 +184,7 @@ export default function FilmReel({ still = false }) {
         <p className="reel-attribution">
           Movie details and images by <a href={tmdbMovieUrl}>TMDB</a>.
         </p>
-      </article>
+      </LeafFrame>
     </>
   )
 }

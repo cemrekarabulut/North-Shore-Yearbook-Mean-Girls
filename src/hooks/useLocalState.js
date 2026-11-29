@@ -1,6 +1,8 @@
+import { useStill } from '../components/book/stillMode'
 import { useEffect, useState } from 'react'
 
 export function useLocalState(key, initialValue, normalize = (value) => value) {
+  const still = useStill()
   const [value, setValue] = useState(() => {
     const fallback = typeof initialValue === 'function' ? initialValue() : initialValue
     try {
@@ -11,11 +13,12 @@ export function useLocalState(key, initialValue, normalize = (value) => value) {
     }
   })
   useEffect(() => {
+    if (still) return
     try {
       localStorage.setItem(key, JSON.stringify(value))
     } catch {
       // A private browser may deny durable storage; the current session still works.
     }
-  }, [key, value])
+  }, [key, value, still])
   return [value, setValue]
 }

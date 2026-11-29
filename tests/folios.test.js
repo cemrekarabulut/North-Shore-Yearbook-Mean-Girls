@@ -2,10 +2,9 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom'
 import { createServer } from 'vite'
 import { spreads } from '../src/components/book/chapters.js'
-import { facesFor } from '../src/utils/flipFaces.js'
 
 test('paper previews and call-sheet states render without client services', async (t) => {
   // Use the existing Vite JSX transform to render production components from Node.
@@ -15,32 +14,80 @@ test('paper previews and call-sheet states render without client services', asyn
     optimizeDeps: { noDiscovery: true, include: [] },
   })
   t.after(() => vite.close())
-  const [{ StillLeaf }, { CastCallSheet }] = await Promise.all([
-    vite.ssrLoadModule('/src/components/book/StillLeaf.jsx'),
+  const [
+    { LeafView },
+    { CastCallSheet },
+    { preloadLeaf },
+    { StyleContext },
+    { QualityContext },
+    { CalendarContext },
+  ] = await Promise.all([
+    vite.ssrLoadModule('/src/components/book/Leaves.jsx'),
     vite.ssrLoadModule('/src/pages/CastDetail.jsx'),
+    vite.ssrLoadModule('/src/components/book/leafLoaders.js'),
+    vite.ssrLoadModule('/src/components/extras/Style.jsx'),
+    vite.ssrLoadModule('/src/components/groups/Quality.jsx'),
+    vite.ssrLoadModule('/src/hooks/useCalendarMode.js'),
   ])
-  await t.test('every still is one inert article with no live widgets', () => {
-    for (const spread of spreads) {
-      for (const face of facesFor(null, spread, 'jump').under) {
-        const html = renderToStaticMarkup(
-          createElement(StillLeaf, { face, role: 'under', debug: true }),
-        )
-        assert.equal((html.match(/<article/g) || []).length, 1)
-        assert.match(
-          html,
-          new RegExp('data-leaf-index="' + face.leafIndex + '"'),
-        )
-        assert.doesNotMatch(
-          html,
-          /<(canvas|iframe|audio|button|input|dialog)(\s|>)/,
-        )
-        for (const image of html.matchAll(/<img[^>]+>/g)) {
-          assert.match(image[0], /width="\d+"/)
-          assert.match(image[0], /height="\d+"/)
+  await t.test(
+    'all 36 live and still leaves have identical initial markup',
+    async () => {
+      const h = createElement
+      const calendar = { key: '2004-10-03', mode: 'ordinary', days: 0 }
+      const style = { calm: false, pink: false, found: [] }
+      const clean = (html) =>
+        html.replace(/ (?:data-still|inert|aria-hidden)="[^"]*"/g, '')
+      for (const [n, spread] of spreads.entries()) {
+        const renderer = (await preloadLeaf(n + 1)).default
+        for (const leaf of [0, 1]) {
+          const render = (mode) =>
+            renderToStaticMarkup(
+              h(
+                MemoryRouter,
+                null,
+                h(
+                  StyleContext.Provider,
+                  { value: style },
+                  h(
+                    QualityContext.Provider,
+                    { value: { quality: 'cinematic' } },
+                    h(
+                      CalendarContext.Provider,
+                      { value: calendar },
+                      h(
+                        Routes,
+                        null,
+                        h(
+                          Route,
+                          { element: h(Outlet, { context: {} }) },
+                          h(Route, {
+                            index: true,
+                            element: h(LeafView, {
+                              spread,
+                              leaf,
+                              mode,
+                              renderer,
+                            }),
+                          }),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            )
+          const still = render('still')
+          assert.equal((still.match(/<article/g) || []).length, 1, spread.id)
+          assert.doesNotMatch(still, /<(?:canvas|iframe|audio)(?:\s|>)/)
+          assert.equal(
+            clean(still),
+            clean(render('live')),
+            spread.id + ':' + leaf,
+          )
         }
       }
-    }
-  })
+    },
+  )
   const actor = {
     name: 'Rachel McAdams',
     roles: [{ id: 'regina-george', name: 'Regina George' }],

@@ -26,7 +26,7 @@ export function TvSet({
       data-scene={weather.replaceAll(" ", "-")}
       data-night={phase === "night"}
       data-phase={phase}
-      data-calm={calm || still}
+      data-calm={calm}
       style={{
         "--nightfall": darkness,
         "--sky-gradient": skyGradient,
@@ -37,7 +37,7 @@ export function TvSet({
       <div className="weather-window">
         <div className="studio-dusk" aria-hidden="true" />
         {particles.sun && <i className="studio-sun" aria-hidden="true" />}
-        <div className="studio-clouds" aria-hidden="true">
+        <div className="studio-clouds" data-loop="" aria-hidden="true">
           {Array.from({ length: particles.clouds }, (_, i) => (
             <i key={i} style={{ "--layer": i }} />
           ))}
@@ -49,7 +49,7 @@ export function TvSet({
           still={still}
         />
         {particles.flash && (
-          <span className="studio-lightning" aria-hidden="true" />
+          <span className="studio-lightning" data-loop="" aria-hidden="true" />
         )}
         <div className="studio-host">{host}</div>
         <div className="studio-condition">

@@ -1,3 +1,4 @@
+import { useStill } from '../components/book/stillMode'
 import { useEffect, useRef } from 'react'
 import { dragOffset } from '../utils/design'
 
@@ -13,6 +14,7 @@ export function useDrag({
   onDrop,
   onActivate,
 } = {}) {
+  const still = useStill()
   const position = useRef(startAtZero)
   const gesture = useRef(null)
   const frame = useRef(null)
@@ -32,7 +34,7 @@ export function useDrag({
   }
 
   function onPointerDown(event) {
-    if (disabled || gesture.current || event.button !== 0) return
+    if (still || disabled || gesture.current || event.button !== 0) return
     event.stopPropagation()
     const element = event.currentTarget
     dragClick.current = false
@@ -83,7 +85,7 @@ export function useDrag({
   return {
     'data-paper-drag': disabled ? undefined : '',
     onClick: (event) => {
-      if (!disabled && (event.detail === 0 || !dragClick.current))
+      if (!still && !disabled && (event.detail === 0 || !dragClick.current))
         onActivate?.(event)
       dragClick.current = false
     },

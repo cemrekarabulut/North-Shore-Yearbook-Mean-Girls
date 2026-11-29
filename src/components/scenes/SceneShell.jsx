@@ -1,3 +1,4 @@
+import { LeafFrame } from '../book/LeafFrame'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { QualityContext } from '../groups/Quality'
@@ -41,22 +42,23 @@ export function useTour(count, still, seconds = 5) {
     automatic: !reduced && quality !== 'lite',
   }
 }
-export function SceneLeaf({ theme, children, leafRef, className = '' }) {
+export function SceneLeaf({ index, theme, children, leafRef, className = '' }) {
   const accent = usePointerAccent('--drift', 10)
   return (
-    <article
+    <LeafFrame
+      index={index}
       ref={leafRef}
-      className={'leaf feature-leaf film-world ' + className}
+      className={'feature-leaf film-world ' + className}
       data-scene={theme}
       {...accent}
     >
-      <div className="scene-weather" aria-hidden="true">
+      <div className="scene-weather" data-loop="" aria-hidden="true">
         <i />
         <i />
         <i />
         <i />
       </div>
       {children}
-    </article>
+    </LeafFrame>
   )
 }

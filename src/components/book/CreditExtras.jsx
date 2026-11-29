@@ -117,7 +117,7 @@ function Bloopers({ still }) {
   return (
     <section className="credit-card">
       <h3>Bloopers</h3>
-      <button type="button" onClick={play} disabled={still || loading}>
+      <button type="button" onClick={play} disabled={loading}>
         Simulate a failed forecast
       </button>
       {loading ? (

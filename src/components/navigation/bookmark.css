@@ -4,10 +4,10 @@
   initial-value: #9a3c67;
 }
 .bookmark-dock {
-  position: fixed;
+  position: absolute;
   z-index: 18;
-  inset-block-start: max(7px, env(safe-area-inset-top));
-  inset-inline-end: max(0.35rem, calc((100vw - 1050px) / 2));
+  inset-block-start: 0;
+  inset-inline-end: max(8px, env(safe-area-inset-right));
   transition: --bookmark 0.4s ease;
 }
 .sticky-bookmark {
@@ -17,8 +17,8 @@
   align-content: start;
   gap: 0.25rem;
   inline-size: max(53px, 3.5rem);
-  block-size: clamp(70px, 15svh, 107px);
-  padding: 0.6rem 0.2rem;
+  block-size: clamp(68px, 12svh, 86px);
+  padding: 0.85rem 0.25rem 0.5rem;
   background: var(--bookmark);
   color: var(--bookmark-ink, #fff5ec);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
@@ -200,4 +200,12 @@
   margin-inline-start: 12px;
   color: #682847;
   font-weight: 700;
+}
+
+.book-frame,.cover-book-frame { position:relative; }
+.book-frame > .bookmark-dock { inset-block-start: 43px; }
+.cover-book-frame > .bookmark-dock { inset-block-start: max(8px,env(safe-area-inset-top)); }
+.book-frame .spine-label { padding-inline-end: 72px; }
+@media (max-height: 500px) {
+  .book-frame > .bookmark-dock { inset-block-start: 38px; }
 }

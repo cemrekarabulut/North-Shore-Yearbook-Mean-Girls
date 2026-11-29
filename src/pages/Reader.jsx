@@ -5,83 +5,114 @@ import { SceneCut } from '../components/extras/Effects'
 import { useStyle } from '../components/extras/Style'
 import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Leaves } from '../components/book/Leaves'
+import { LeafView } from '../components/book/Leaves'
 import { spreads } from '../components/book/chapters'
-import { StillLeaf } from '../components/book/StillLeaf'
-import { facesFor } from '../utils/flipFaces'
+import { facesFor, flipZ } from '../utils/flipFaces'
 import './flip-papers.css'
+import './still.css'
 
 const LayoutAudit = import.meta.env.DEV
   ? lazy(() => import('../dev/LayoutAudit'))
   : null
 
-function Half({ face, debug, role }) {
+function FaceLeaf({ face, role, debug, z }) {
   return (
-    <div className="half" data-role={role}>
-      <StillLeaf key={face.key} face={face} debug={debug} role={role} />
-    </div>
+    <LeafView
+      spread={face.spread}
+      leaf={face.leafIndex}
+      mode={face.mode}
+      debug={debug}
+      role={role}
+      z={z}
+    />
   )
 }
 
-function FlipPapers({ flip, single, debug, calm, scale }) {
+function FlipPapers({ flip, single, debug, calm, scale, finished }) {
   const from = spreads[Math.floor(flip.from / 2) - 1]
   const to = spreads[Math.floor(flip.to / 2) - 1]
   const direction =
-    flip.kind === 'flip' && flip.stage !== 'reveal'
-      ? flip.forward
-        ? 'forward'
-        : 'backward'
-      : 'jump'
-  const faces = facesFor(from, to, direction, {
-    single,
-    fromLeaf: flip.from % 2,
-    toLeaf: flip.to % 2,
-  })
+    flip.kind === 'flip' ? (flip.forward ? 'forward' : 'backward') : 'jump'
+  const options = { single, fromLeaf: flip.from % 2, toLeaf: flip.to % 2 }
+  const faces = facesFor(from, to, direction, options)
+
+  function animationEnd(event) {
+    if (
+      ['paper-turn', 'paper-crossfade', 'cut-opacity'].includes(
+        event.animationName,
+      )
+    )
+      finished()
+  }
+
   return (
     <div
       className="flip-papers"
       data-phase={flip.stage}
-      inert
-      aria-hidden="true"
+      data-direction={direction}
+      onAnimationEnd={animationEnd}
     >
-      <div className={'flip-under ' + (flip.kind === 'fade' ? 'is-fade' : '')}>
-        {faces.under.map((face) => (
-          <StillLeaf key={face.key} face={face} debug={debug} role="under" />
+      <div className="flip-metrics" inert aria-hidden="true">
+        <LeafView
+          spread={to}
+          leaf={single ? options.toLeaf : null}
+          mode="still"
+        />
+      </div>
+      <div
+        className={'flip-base ' + (flip.kind === 'fade' ? 'is-fade' : '')}
+        style={{ zIndex: flipZ.base }}
+      >
+        {faces.base.map((face, index) => (
+          <div className="flip-slot" key={face.key}>
+            <FaceLeaf
+              face={face}
+              debug={debug}
+              role={single ? 'base' : index ? 'base-right' : 'base-left'}
+              z={flipZ.base}
+            />
+          </div>
         ))}
       </div>
-      {flip.kind === 'cut' && flip.stage === 'run' && (
-        <SceneCut mood={to.theme} lite={calm} scale={scale} />
-      )}
       {faces.front && (
-        <div className={'flip-layer ' + direction} data-phase={flip.stage}>
-          {faces.stationary && (
-            <div className="stationary">
-              <Half
-                key={faces.stationary.key}
-                face={faces.stationary}
-                debug={debug}
-                role="stationary"
-              />
-            </div>
-          )}
-          <div className="turning-sheet">
-            <div className="face">
-              <Half
-                key={faces.front.key}
+        <div className="flip-stage" style={{ zIndex: flipZ.flipper }}>
+          <div className="flipper">
+            <div className="face front">
+              <FaceLeaf
                 face={faces.front}
                 debug={debug}
                 role="front"
+                z={flipZ.flipper}
               />
+              <i className="flip-shade" aria-hidden="true">
+                {debug && (
+                  <span className="flip-label" data-flip-face="shade">
+                    shade · z{flipZ.shade}
+                  </span>
+                )}
+              </i>
             </div>
-            <div className="face reverse">
-              <Half
-                key={faces.back.key}
+            <div className="face back">
+              <FaceLeaf
                 face={faces.back}
                 debug={debug}
                 role="back"
+                z={flipZ.flipper}
               />
+              <i className="flip-shade" aria-hidden="true">
+                {debug && (
+                  <span className="flip-label" data-flip-face="shade">
+                    shade · z{flipZ.shade}
+                  </span>
+                )}
+              </i>
             </div>
           </div>
+        </div>
+      )}
+      {flip.kind === 'cut' && flip.stage === 'run' && (
+        <div className="cut-overlay" style={{ zIndex: flipZ.shade }}>
+          <SceneCut mood={to.theme} lite={calm} scale={scale} />
         </div>
       )}
     </div>
@@ -98,22 +129,25 @@ export default function Reader({
   turn,
   debug,
   scale,
+  freeze,
+  finish,
 }) {
   const prefs = useStyle()
+  const measurement =
+    import.meta.env.DEV &&
+    new URLSearchParams(location.search).get('flipmeasure')
   const livePage = shownPage || page
-  const liveSide = shownPage ? shownSide : side
-  const turning = flip?.stage === 'start' || flip?.stage === 'run'
-  const revealing = flip?.stage === 'reveal'
+  const liveSide = single && (shownPage ? shownSide : side)
+  const turning = flip?.stage === 'prep' || flip?.stage === 'run'
   const surface = useRef(null)
   useLayoutEffect(() => {
-    if (flip?.stage === 'prepare' && surface.current) {
-      // Preserve the outgoing surface box until the final paint. The content
-      // can then reflow to its natural height while the top binding stays put.
-      surface.current.style.setProperty(
-        '--paper-height',
-        surface.current.offsetHeight + 'px',
-      )
-    }
+    const element = surface.current
+    const metrics = element?.querySelector('.flip-metrics')
+    if (flip?.stage !== 'prep' || !metrics) return
+    element.style.setProperty(
+      '--paper-height',
+      Math.max(metrics.offsetHeight, 1) + 'px',
+    )
   }, [flip?.stage])
   const requestTurn = turn
   const drag = useRef(null)
@@ -153,31 +187,39 @@ export default function Reader({
       <div
         className={'spread surface ' + (liveSide ? 'show-right' : 'show-left')}
         ref={surface}
-        data-opening={!!flip && !revealing}
+        data-opening={!!flip}
         data-paper-turn={turning ? flip.kind : undefined}
         data-paper-phase={turning ? flip.stage : undefined}
+        data-frozen={freeze !== null || undefined}
         data-flip-debug={debug || undefined}
         data-flip-kind={debug ? flip?.kind : undefined}
-        style={
-          scale > 1
-            ? {
-                '--flip-duration': 0.75 * scale + 's',
-                '--paper-fade': 0.15 * scale + 's',
-              }
-            : undefined
-        }
+        data-flip-ready={debug ? flip?.readiness : undefined}
+        style={{
+          '--flip-duration': 0.75 * scale + 's',
+          '--paper-fade': 0.15 * scale + 's',
+          '--freeze-delay': -(freeze ?? 0) * 0.75 * scale + 's',
+        }}
         onPointerDown={start}
         onPointerUp={end}
         onPointerCancel={() => (drag.current = null)}
       >
-        <Leaves key={livePage} page={livePage} quiet={!!flip && !revealing} />
-        {(turning || revealing) && (
+        <LeafView
+          key={livePage}
+          spread={spreads[livePage - 1]}
+          mode={measurement === 'still' ? 'still' : 'live'}
+          measure={!!measurement}
+          debug={debug}
+          role="live"
+          z={0}
+        />
+        {turning && (
           <FlipPapers
             flip={flip}
             debug={debug}
             single={single}
             calm={prefs.calm}
             scale={scale}
+            finished={finish}
           />
         )}
         <button

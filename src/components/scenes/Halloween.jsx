@@ -29,14 +29,14 @@ const costumes = [
     'A pointed headband and glossy black sleeves catch the light. Gretchen holds a red cup as Cady joins the girls.',
   ],
 ]
-export default function Halloween({ still }) {
+export default function Halloween() {
   const [index, select] = useState(2)
   const [name, frame, description] = costumes[index]
   return (
     <>
-      <SceneLeaf theme="night" className="halloween-party">
+      <SceneLeaf index={0} theme="night" className="halloween-party">
         <p className="field-kicker">October 31 · Party invitation</p>
-        <div className="haunted-margin" aria-hidden="true">
+        <div className="haunted-margin" data-loop="" aria-hidden="true">
           <Doodle name="candle" />
           <Doodle name="spider" />
           <Doodle name="skull" />
@@ -49,7 +49,7 @@ export default function Halloween({ still }) {
         />
         <MediaSlot id="halloween/party-wide" caption="The costume party" />
       </SceneLeaf>
-      <SceneLeaf theme="night" className="halloween-party">
+      <SceneLeaf index={1} theme="night" className="halloween-party">
         <BookTitle as="h2">Costume snapshots</BookTitle>
         <div className="party-contact">
           <MediaSlot key={frame} id={frame} caption={name} annotated />
@@ -70,7 +70,7 @@ export default function Halloween({ still }) {
         </p>
         {index === 2 && (
           <div className="mouse-costume-note">
-            <Egg id="mouse" className="mouse-ears" disabled={still}>
+            <Egg id="mouse" className="mouse-ears">
               <svg
                 viewBox="0 0 30 28"
                 aria-hidden="true"

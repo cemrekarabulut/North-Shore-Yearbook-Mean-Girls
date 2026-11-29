@@ -575,8 +575,7 @@
 .desk[data-calendar='october3'] .film-world .scene-weather i:nth-child(2) {
   border: 2px double #c19546;
 }
-.desk[data-quality='lite'] .film-world *,
-.leaf-set[data-still='true'] .film-world * {
+.desk[data-quality='lite'] .film-world * {
   animation: none !important;
   transition: none !important;
 }

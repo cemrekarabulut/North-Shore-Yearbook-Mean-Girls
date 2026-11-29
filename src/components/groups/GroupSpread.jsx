@@ -1,3 +1,5 @@
+import { useStill } from '../book/stillMode'
+import { LeafFrame } from '../book/LeafFrame'
 import { Egg } from '../../design/Egg'
 import { BookTitle } from '../extras/Title'
 import { FacultySpread } from './FacultySpread'
@@ -15,7 +17,7 @@ import { heroSizes, portraitSizes } from '../../utils/film'
 
 function Atmosphere({ group }) {
   return (
-    <div className="world-air" aria-hidden="true">
+    <div className="world-air" data-loop="" aria-hidden="true">
       <i className="light-rake" />
       <i className="print-dots" />
       <i className="margin-line" />
@@ -27,11 +29,12 @@ function Atmosphere({ group }) {
     </div>
   )
 }
-export function GroupSpread({ id, still }) {
+export function GroupSpread({ id }) {
+  const still = useStill()
   const g = groups.find((group) => group.id === id),
     Signature = signatures[id]
   const pointerAccent = usePointerAccent('--shift', 12)
-  if (id === 'faculty') return <FacultySpread still={still} />
+  if (id === 'faculty') return <FacultySpread />
   const { palette, fonts } = spreadWorlds[id]
   const tokens = {
     '--paper': palette.paper,
@@ -51,10 +54,10 @@ export function GroupSpread({ id, still }) {
   }
   return (
     <>
-      <article {...props} className="leaf world world-opener">
+      <LeafFrame index={0} {...props} className="world world-opener">
         <Atmosphere group={g} />
         <BookTitle as="h1">{g.title}</BookTitle>
-        <div className="world-shoot">
+        <div className="world-shoot" data-enter="">
           <MediaSlot
             id={id === 'plastics' ? 'plastics' : id + '/group'}
             caption={g.subject}
@@ -78,7 +81,7 @@ export function GroupSpread({ id, still }) {
         </details>
         {id === 'plastics' && (
           <aside className="invitation-slip">
-            <Egg id="fetch" className="fetch-doodle" disabled={still}>
+            <Egg id="fetch" className="fetch-doodle" >
               <span aria-hidden="true">fetch ♡</span>
             </Egg>
             <MediaSlot
@@ -91,7 +94,7 @@ export function GroupSpread({ id, still }) {
         {id === 'aaron' && (
           <aside className="october-slip">
             <blockquote>“It’s October 3rd.”</blockquote>
-            <CalendarPaper dayEgg disabled={still} />
+            <CalendarPaper dayEgg  />
             <Clip
               video="gWzb84rVg78"
               title="October 3"
@@ -102,8 +105,8 @@ export function GroupSpread({ id, still }) {
         <div className="margin-signature" aria-hidden="true">
           <Signature />
         </div>
-      </article>
-      <article {...props} className="leaf world world-roster">
+      </LeafFrame>
+      <LeafFrame index={1} {...props} className="world world-roster">
         <Atmosphere group={g} />
         <BookTitle as="h2">{g.heading}</BookTitle>
         <div
@@ -114,7 +117,7 @@ export function GroupSpread({ id, still }) {
           {g.members.map(([slug, blurb], i) => {
             const character = characters.find((c) => c.id === slug)
             return (
-              <section key={slug} className="world-card" style={{ '--i': i }}>
+              <section key={slug} className="world-card" data-enter="" style={{ '--i': i }}>
                 <MediaSlot
                   id={'character-' + slug}
                   caption={undefined}
@@ -131,7 +134,7 @@ export function GroupSpread({ id, still }) {
             )
           })}
         </div>
-      </article>
+      </LeafFrame>
     </>
   )
 }

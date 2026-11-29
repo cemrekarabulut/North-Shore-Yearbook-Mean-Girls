@@ -1,3 +1,4 @@
+import { LeafFrame } from '../book/LeafFrame'
 import './contents-v12.css'
 import './pocket-objects.css'
 import { spreadLink } from './chapters'
@@ -18,7 +19,7 @@ function PocketObject({ shape }) {
 export default function Pocket() {
   return (
     <>
-      <article className="leaf pocket-leaf pocket-dashboard pocket-v12">
+      <LeafFrame index={0} className="pocket-leaf pocket-dashboard pocket-v12">
         <BookTitle as="h1">Back Pocket</BookTitle>
         <div className="pocket-object-rack">
           {pocketLinks.map(([label, to, shape]) => (
@@ -42,14 +43,14 @@ export default function Pocket() {
             <QualitySwitch />
           </details>
         </div>
-      </article>
-      <article className="leaf pocket-leaf pocket-sources credits-ticket">
+      </LeafFrame>
+      <LeafFrame index={1} className="pocket-leaf pocket-sources credits-ticket">
         <BookTitle as="h2">Behind the pages</BookTitle>
         <Link className="dvd-disc-link" to={spreadLink('end-credits')}>
           <PocketObject shape="disc" />
           <strong>Roll the credits</strong>
         </Link>
-      </article>
+      </LeafFrame>
     </>
   )
 }

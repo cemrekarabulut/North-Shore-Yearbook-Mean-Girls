@@ -1,3 +1,4 @@
+import { useStill } from '../book/stillMode'
 import { Egg } from '../../design/Egg'
 import { useEffect, useRef, useState } from 'react'
 import { SceneLeaf } from '../scenes/SceneShell'
@@ -19,7 +20,7 @@ const svgNamespace = 'http://www.w3.org/2000/svg'
 
 function Tiara() {
   return (
-    <svg viewBox="0 0 192 95" className="prom-tiara" aria-hidden="true">
+    <svg viewBox="0 0 192 95" className="prom-tiara" data-loop="" aria-hidden="true">
       <path
         className="tiara-outline"
         d="M10 75 24 41l19 15L61 21l14 22L96 7l21 36 14-22 18 35 19-15 14 34L168 86H24Z"
@@ -42,9 +43,9 @@ function Tiara() {
   )
 }
 
-function DanceLights({ disabled }) {
+function DanceLights() {
   return (
-    <div className="dance-lights">
+    <div className="dance-lights" data-loop="">
       <svg viewBox="0 0 380 30" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 1Q190 57 380 1" />
         {Array.from({ length: 9 }, (_, index) => {
@@ -53,7 +54,7 @@ function DanceLights({ disabled }) {
           return <circle key={x} cx={x} cy={2 + 112 * t * (1 - t)} r="2.3" />
         })}
       </svg>
-      <Egg id="disco" className="disco-egg" disabled={disabled}>
+      <Egg id="disco" className="disco-egg" >
         <Doodle name="disco-ball" />
       </Egg>
     </div>
@@ -134,7 +135,8 @@ function flyShard(group, origin, destination, index) {
   return animation
 }
 
-export function PopupStage({ still = false }) {
+export function PopupStage() {
+  const still = useStill()
   const { calm } = useStyle()
   const [broken, setBroken] = useState(false)
   const origin = useRef(null)
@@ -169,8 +171,8 @@ export function PopupStage({ still = false }) {
 
   return (
     <>
-      <SceneLeaf theme="fling" className="fling-ballroom">
-        <DanceLights disabled={locked} />
+      <SceneLeaf index={0} theme="fling" className="fling-ballroom">
+        <DanceLights />
         <BookTitle plain>Spring Fling</BookTitle>
         <figure className="prom-stage">
           <FilmImage
@@ -186,17 +188,17 @@ export function PopupStage({ still = false }) {
           <button
             type="button"
             className="prom-break paper-invite"
-            disabled={locked}
+            
             onClick={broken ? resetCrown : breakCrown}
           >
-            {locked ? 'Available after the page turns' : broken ? 'Reset crown' : 'Break it'}
+            {broken ? 'Reset crown' : 'Break it'}
           </button>
         </div>
         <small className="prom-credit">
           Mean Girls (2004) · Paramount Pictures
         </small>
       </SceneLeaf>
-      <SceneLeaf theme="fling" className="fling-audience">
+      <SceneLeaf index={1} theme="fling" className="fling-audience">
         <FilmImage
           id="spring-fling/crowd"
           className="prom-crowd"

@@ -1,9 +1,11 @@
+import { useStill } from '../components/book/stillMode'
 import { useEffect, useRef } from 'react'
 import { useStyle } from '../components/extras/Style'
 
 // Keep cosmetic motion outside React's render cycle. Only the latest pointer
 // location in each frame matters.
 export function usePointerAccent(variable, amplitude) {
+  const still = useStill()
   const { calm } = useStyle()
   const frame = useRef(null)
   const pending = useRef(null)
@@ -18,7 +20,7 @@ export function usePointerAccent(variable, amplitude) {
     onPointerMove(event) {
       const leaf = event.currentTarget
       if (
-        calm ||
+        still || calm ||
         event.pointerType !== 'mouse' ||
         leaf.closest('[data-still="true"], [data-paused="true"]')
       )

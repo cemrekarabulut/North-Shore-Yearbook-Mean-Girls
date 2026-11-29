@@ -11,6 +11,6 @@
 .closet-meter {display:flex;align-items:center;gap:.5rem;font-size:.8rem}
 .closet-meter meter {flex:1;accent-color:#bd426f}
 .closet-tint {margin:.25rem 0}
-[data-quality=lite] .closet-piece,[data-still=true] .closet-piece {animation:none}
+[data-quality=lite] .closet-piece {animation:none}
 @keyframes closet-snap {from{transform:scale(.84);opacity:.4}70%{transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.closet-piece{animation:none!important}}

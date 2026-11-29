@@ -1,3 +1,4 @@
+import { useStill } from '../book/stillMode'
 import { Egg } from '../../design/Egg'
 import { useId, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
@@ -28,7 +29,7 @@ function SeatingPlan({ still, openMap }) {
   const [target, aim] = useState(0)
   const seats = useRef([])
   const drag = useDrag({
-    disabled: still,
+
     snapPosition: reset,
     onDrop: (_, point) => {
       const index = seats.current.findIndex(
@@ -68,7 +69,7 @@ function SeatingPlan({ still, openMap }) {
           {...drag}
           type="button"
           className="cady-seat paper-invite"
-          disabled={still}
+          
           aria-label={
             'Cady’s seat token. Selected table: ' + lunchTables[target].name
           }
@@ -89,7 +90,7 @@ function SeatingPlan({ still, openMap }) {
                 seats.current[i] = node
               }}
               type="button"
-              disabled={still}
+              
               data-target={target === i}
               aria-pressed={table?.id === item.id}
               onClick={() => select(i)}
@@ -140,7 +141,7 @@ function RefusalReel({ still }) {
   const allowed = pink || stamped
   const { verdict } = getGateVerdict({ pink: allowed })
   const drag = useDrag({
-    disabled: still,
+
     snapPosition: reset,
     onDrop: (_, point) => {
       if (
@@ -164,7 +165,7 @@ function RefusalReel({ still }) {
           ))}
         </FilmStrip>
       </div>
-      <Egg id="chair" className="empty-chair" disabled={still}>
+      <Egg id="chair" className="empty-chair" >
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -181,7 +182,7 @@ function RefusalReel({ still }) {
           type="button"
           className="lunch-pass-card paper-invite"
           aria-pressed={stamped}
-          disabled={still}
+          
           onClick={(event) => {
             if (event.detail === 0) stamp((value) => !value)
           }}
@@ -192,7 +193,7 @@ function RefusalReel({ still }) {
         <div>
           <button
             type="button"
-            disabled={still}
+            
             onClick={() => stamp((value) => !value)}
           >
             {stamped ? 'Remove pass' : 'Stamp the pass'}
@@ -204,11 +205,12 @@ function RefusalReel({ still }) {
   )
 }
 
-export default function LunchTable({ still }) {
+export default function LunchTable() {
+  const still = useStill()
   const [params] = useSearchParams()
   return (
     <>
-      <SceneLeaf theme="tray" className="cafeteria-leaf">
+      <SceneLeaf index={0} theme="tray" className="cafeteria-leaf">
         <BookTitle plain as="h1">
           The Lunch Table
         </BookTitle>
@@ -223,7 +225,7 @@ export default function LunchTable({ still }) {
           source="Paramount Movies"
         />
       </SceneLeaf>
-      <SceneLeaf theme="tray" className="refusal-leaf">
+      <SceneLeaf index={1} theme="tray" className="refusal-leaf">
         <BookTitle plain as="h2">
           The rules turn
         </BookTitle>

@@ -1,3 +1,4 @@
+import { useStill } from '../book/stillMode'
 import { BookTitle } from '../extras/Title'
 import { useState, useEffect, useRef, useContext } from 'react'
 import { Link } from 'react-router-dom'
@@ -87,7 +88,8 @@ function yarn(a, b, type) {
     )
   return 'M ' + x + ' ' + y + ' Q ' + m + ' ' + (n + 8) + ' ' + u + ' ' + v
 }
-export function FriendshipGraph({ still }) {
+export function FriendshipGraph() {
+  const still = useStill()
   const ref = useRef(null)
   const [minute, setMinute] = useState(0),
     [play, setPlay] = useState(false)
@@ -126,7 +128,7 @@ export function FriendshipGraph({ still }) {
   )
   return (
     <>
-      <SceneLeaf theme="board" leafRef={ref}>
+      <SceneLeaf index={0} theme="board" leafRef={ref}>
         <BookTitle as="h1">
           Friendship Threads
         </BookTitle>
@@ -195,7 +197,7 @@ export function FriendshipGraph({ still }) {
           Solid pink · allies　⚡ rivals　◌ false friends　♥ crush
         </p>
       </SceneLeaf>
-      <SceneLeaf theme="board">
+      <SceneLeaf index={1} theme="board">
         <BookTitle as="h2">{beat.title}</BookTitle>
         <div className="evidence-note">
           <b>{stamps[idx]}</b>

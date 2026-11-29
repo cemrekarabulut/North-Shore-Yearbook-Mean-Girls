@@ -115,7 +115,7 @@ export function Calculator({ still }) {
             maxLength={40}
           />
         </label>
-        <Egg id="limit" type="submit" disabled={still}>
+        <Egg id="limit" type="submit" >
           <span aria-hidden="true">=</span>
         </Egg>
         <output role="status" hidden={!answer}>

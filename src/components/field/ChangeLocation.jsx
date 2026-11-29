@@ -1,8 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useLocalState } from '../../hooks/useLocalState'
 import { evanston, searchCities } from '../../services/openMeteo'
 
 export function ChangeLocation({ select, disabled }) {
+  const sheetId = useId()
+  const titleId = useId()
   const dialog = useRef(null)
   const trigger = useRef(null)
   const generation = useRef(0)
@@ -92,7 +94,7 @@ export function ChangeLocation({ select, disabled }) {
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-controls="location-sheet"
+        aria-controls={sheetId}
         disabled={disabled}
         onClick={() => {
           dialog.current.showModal()
@@ -115,9 +117,9 @@ export function ChangeLocation({ select, disabled }) {
       </button>
       <dialog
         className="location-sheet"
-        id="location-sheet"
+        id={sheetId}
         ref={dialog}
-        aria-labelledby="location-title"
+        aria-labelledby={titleId}
         onClose={() => {
           generation.current++
           setOpen(false)
@@ -128,7 +130,7 @@ export function ChangeLocation({ select, disabled }) {
         }}
       >
         <header>
-          <h2 id="location-title">Change location</h2>
+          <h2 id={titleId}>Change location</h2>
           <button
             type="button"
             onClick={() => dialog.current.close()}

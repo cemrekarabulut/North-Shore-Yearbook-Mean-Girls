@@ -1,15 +1,10 @@
 import { useStyle } from '../components/extras/Style'
 import { isTyping, navigationKind } from '../utils/extras'
-import {
-  startTransition,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { spreads, resolvePage } from '../components/book/chapters'
-import { preloadLeaf } from '../components/book/leafLoaders'
+import { turnResources } from '../components/book/turnResources'
+import { readyWithin, turnPhase } from '../utils/flipReady'
 import { flipDebugOptions } from '../dev/flipDebug'
 
 function useSinglePage() {
@@ -27,13 +22,12 @@ function useSinglePage() {
 
 export function usePageFlip() {
   const [params, setParams] = useSearchParams()
-  const { debug, scale } = flipDebugOptions(params)
+  const { debug, scale, freeze } = flipDebugOptions(params)
   const single = useSinglePage()
   const page = resolvePage(params)
   const side = single && params.get('side') === 'right' ? 1 : 0
   const position = page * 2 + side
   const intended = useRef(null)
-  const destinationModule = useRef(null)
   const { calm } = useStyle()
   const [shown, setShown] = useState(position)
   const [flip, setFlip] = useState(null)
@@ -55,44 +49,40 @@ export function usePageFlip() {
       from,
       to: position,
       forward: position > from,
-      stage: 'prepare',
+      stage: 'loading',
     }
     let cancelled = false
     setFlip(transition)
-    // Load the module without mounting its components. Image decoding cannot hold
-    // the paper turn past its own short budget.
-    destinationModule.current = preloadLeaf(page)?.catch(() => {})
-    const prints = import('../utils/decodePrints').then(
-      ({ decodeChapterPrints }) => decodeChapterPrints(spreads[page - 1]),
-    )
-    prints.catch(() => {})
-    let prepareTimer
-    Promise.race([
-      prints,
-      new Promise((resolve) => {
-        prepareTimer = setTimeout(resolve, 300)
-      }),
-    ])
-      .catch(() => {})
-      .then(() => {
-        clearTimeout(prepareTimer)
-        if (!cancelled) setFlip({ ...transition, stage: 'start' })
-      })
+    const resources = turnResources(page)
+    async function prepare() {
+      const ready = await readyWithin(resources.ready)
+      // Keep the outgoing leaf in view if the destination module is delayed.
+      await resources.module.catch(() => {})
+      if (!cancelled)
+        setFlip({
+          ...transition,
+          kind: ready ? transition.kind : 'fade',
+          readiness: ready ? 'ready' : 'deadline',
+          stage: turnPhase(transition.stage, 'prepared'),
+        })
+    }
+    prepare()
     return () => {
       cancelled = true
-      clearTimeout(prepareTimer)
     }
-  }, [position, single])
+  }, [position, single, calm])
 
   useLayoutEffect(() => {
-    if (flip?.stage !== 'start') return
+    if (flip?.stage !== 'prep') return
     let second
     const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() =>
         setFlip((current) =>
-          current === flip ? { ...current, stage: 'run' } : current,
-        )
-      })
+          current === flip
+            ? { ...current, stage: turnPhase(current.stage, 'painted') }
+            : current,
+        ),
+      )
     })
     return () => {
       cancelAnimationFrame(first)
@@ -100,31 +90,33 @@ export function usePageFlip() {
     }
   }, [flip])
 
-  useEffect(() => {
-    if (flip?.stage !== 'run') return
-    const duration = { flip: 750, cut: 620, fade: 150 }[flip.kind] ?? 150
-    let cancelled = false
-    const timer = setTimeout(async () => {
-      // If the target bundle is still arriving, keep the finished paper in
-      // place until React can display the live target without a loading card.
-      await destinationModule.current
-      if (cancelled) return
-      startTransition(() => {
-        setShown(flip.to)
-        setFlip({ ...flip, stage: 'reveal' })
-      })
-    }, duration * scale)
-    return () => {
-      cancelled = true
-      clearTimeout(timer)
-    }
-  }, [flip, scale])
+  function finish() {
+    if (freeze !== null || turnPhase(flip?.stage, 'ended') !== 'commit') return
+    setShown(flip.to)
+    setFlip(null)
+  }
 
   useEffect(() => {
-    if (flip?.stage !== 'reveal') return
-    const timer = setTimeout(() => setFlip(null), calm ? 24 : 170)
+    if (flip?.stage !== 'run' || freeze !== null) return
+    const duration = { flip: 750, cut: 620, fade: 150 }[flip.kind] ?? 150
+    // An animation can be dropped when a tab is hidden or the media query changes.
+    const timer = setTimeout(finish, duration * scale + 100)
     return () => clearTimeout(timer)
-  }, [flip, calm])
+  }, [flip, scale, freeze])
+
+  useEffect(() => {
+    if (flip || shown < 2) return
+    const warm = () => {
+      const current = Math.floor(shown / 2)
+      for (const neighbour of [current - 1, current + 1])
+        turnResources(neighbour)?.ready.catch(() => {})
+    }
+    const idle = typeof requestIdleCallback === 'function'
+    const handle = idle
+      ? requestIdleCallback(warm, { timeout: 1000 })
+      : setTimeout(warm, 100)
+    return () => (idle ? cancelIdleCallback(handle) : clearTimeout(handle))
+  }, [shown, flip])
 
   function turn(step) {
     if (flip) return
@@ -143,6 +135,7 @@ export function usePageFlip() {
       ...(import.meta.env.DEV && params.get('layout') === '1'
         ? { layout: '1' }
         : {}),
+      ...(freeze !== null ? { flipfreeze: String(freeze) } : {}),
       ...(debug ? { flipdebug: '1' } : {}),
       ...(scale > 1 ? { flipslow: String(scale) } : {}),
       ...(single && target % 2 ? { side: 'right' } : {}),
@@ -180,5 +173,7 @@ export function usePageFlip() {
     turn,
     debug,
     scale,
+    freeze,
+    finish,
   }
 }

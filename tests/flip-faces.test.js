@@ -1,38 +1,39 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { spreads } from '../src/components/book/chapters.js'
-import { facesFor } from '../src/utils/flipFaces.js'
-import { stillLeafContent } from '../src/data/stillLeaves.js'
+import { facesFor, flipZ } from '../src/utils/flipFaces.js'
+import { readyWithin, turnPhase } from '../src/utils/flipReady.js'
 
-test('all adjacent desktop spreads select the correct forward and backward faces', () => {
+test('adjacent turns follow the disjoint base and face model in both directions', () => {
+  const identity = ({ spreadId, leafIndex }) => [spreadId, leafIndex]
+  assert.deepEqual(flipZ, { base: 1, flipper: 3, shade: 4 })
   for (let i = 1; i < spreads.length; i++) {
-    const left = spreads[i - 1]
-    const right = spreads[i]
-    for (const [from, to, direction, stationary, front, back] of [
-      [left, right, 'forward', 0, 1, 0],
-      [right, left, 'backward', 1, 0, 1],
+    const previous = spreads[i - 1]
+    const next = spreads[i]
+    for (const result of [
+      facesFor(previous, next, 'forward'),
+      facesFor(next, previous, 'backward'),
     ]) {
-      const paper = facesFor(from, to, direction)
-      assert.deepEqual(
-        [
-          paper.stationary.leafIndex,
-          paper.front.leafIndex,
-          paper.back.leafIndex,
-        ],
-        [stationary, front, back],
-      )
-      assert.equal(paper.front.spreadId, from.id)
-      assert.equal(paper.back.spreadId, to.id)
-      assert.notEqual(paper.stationary.key, paper.front.key)
-      assert.deepEqual(
-        paper.under.map((face) => face.leafIndex),
-        [0, 1],
-      )
+      assert.deepEqual(result.base.map(identity), [
+        [previous.id, 0],
+        [next.id, 1],
+      ])
+      const layers = [...result.base, result.front, result.back]
+      assert.equal(new Set(layers.map((layer) => layer.key)).size, 4)
+      assert.ok(layers.every((layer) => layer.mode === 'still'))
     }
+    assert.deepEqual(identity(facesFor(previous, next, 'forward').front), [
+      previous.id,
+      1,
+    ])
+    assert.deepEqual(identity(facesFor(next, previous, 'backward').front), [
+      next.id,
+      0,
+    ])
   }
 })
 
-test('mobile turns within a spread preserve distinct leaf identity in both directions', () => {
+test('mobile, jumps, cover, and last spread use their explicit leaf indices', () => {
   for (const spread of spreads) {
     for (const fromLeaf of [0, 1]) {
       const faces = facesFor(
@@ -41,33 +42,37 @@ test('mobile turns within a spread preserve distinct leaf identity in both direc
         fromLeaf ? 'backward' : 'forward',
         { single: true, fromLeaf, toLeaf: 1 - fromLeaf },
       )
-      assert.equal(faces.stationary, null)
-      assert.notEqual(faces.front.key, faces.back.key)
-      assert.equal(faces.under[0].key, faces.back.key)
+      assert.deepEqual(faces.base, [])
+      assert.equal(faces.front.leafIndex, fromLeaf)
+      assert.equal(faces.back.leafIndex, 1 - fromLeaf)
     }
   }
-})
-
-test('jumps, cover and last spread never fabricate a turning face', () => {
-  assert.equal(facesFor(null, spreads[0], 'forward').front, null)
   const jump = facesFor(spreads[0], spreads.at(-1), 'jump')
   assert.equal(jump.back, null)
   assert.deepEqual(
-    jump.under.map((face) => [face.spreadId, face.leafIndex]),
-    [
-      ['end-credits', 0],
-      ['end-credits', 1],
-    ],
+    jump.base.map((leaf) => leaf.leafIndex),
+    [0, 1],
   )
-  assert.deepEqual(facesFor(spreads.at(-1), null, 'forward').under, [])
+  assert.equal(facesFor(null, spreads[0], 'forward').front, null)
+  assert.deepEqual(facesFor(spreads.at(-1), null, 'forward').base, [])
 })
 
-test('every spread has two distinguishable paper-preview headings', () => {
-  for (const spread of spreads) {
-    assert.notEqual(
-      stillLeafContent(spread, 0).title,
-      stillLeafContent(spread, 1).title,
-      spread.id,
-    )
-  }
+test('readiness changes to fade at its deadline or on a resource error', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  assert.equal(await readyWithin(Promise.resolve()), true)
+  assert.equal(
+    await readyWithin(Promise.reject(new Error('font failed'))),
+    false,
+  )
+  const pending = readyWithin(new Promise(() => {}))
+  t.mock.timers.tick(350)
+  assert.equal(await pending, false)
+})
+
+test('a turn skips neither its prep paint nor its commit', () => {
+  assert.equal(turnPhase('loading', 'painted'), 'loading')
+  assert.equal(turnPhase('loading', 'prepared'), 'prep')
+  assert.equal(turnPhase('prep', 'ended'), 'prep')
+  assert.equal(turnPhase('prep', 'painted'), 'run')
+  assert.equal(turnPhase('run', 'ended'), 'commit')
 })

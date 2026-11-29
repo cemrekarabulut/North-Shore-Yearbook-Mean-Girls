@@ -1,3 +1,4 @@
+import { useStill } from '../book/stillMode'
 import { useEffect, useReducer, useRef } from 'react'
 import { useStyle } from '../extras/Style'
 import { TvSet, WeatherOutlook } from './TvSet'
@@ -25,7 +26,8 @@ import snapshot from '../../data/evanston-snapshot.json'
 import './field.css'
 import './tv.css'
 
-export default function Forecast({ still }) {
+export default function Forecast() {
+  const still = useStill()
   const { calm, pink } = useStyle()
   const [office, dispatch] = useReducer(
     forecastReducer,
@@ -35,7 +37,7 @@ export default function Forecast({ still }) {
   const [cache, save] = useLocalState('ns-weather-cache-v2', {})
   const [unit, setUnit] = useLocalState(
     'ns-weather-unit',
-    navigator.language === 'en-US' ? 'F' : 'C',
+    globalThis.navigator?.language === 'en-US' ? 'F' : 'C',
   )
   const request = useRef(0)
   const cacheRef = useRef(cache)
@@ -104,7 +106,7 @@ export default function Forecast({ still }) {
 
   return (
     <>
-      <SceneLeaf theme="sky" className="weather-leaf">
+      <SceneLeaf index={0} theme="sky" className="weather-leaf">
         <BookTitle>Karen’s Weather Studio</BookTitle>
         <TvSet
           scene={scene}
@@ -116,12 +118,12 @@ export default function Forecast({ still }) {
           status={status}
           place={place.name}
           locationControl={
-            !still && <ChangeLocation select={select} disabled={still} />
+            <ChangeLocation select={select} />
           }
           host={
             <FilmImage
               id="lunch-invite/06"
-              priority={!still}
+              priority
               sizes="(max-width: 690px) 40vw, 240px"
             />
           }
@@ -136,7 +138,7 @@ export default function Forecast({ still }) {
             value={weatherStop}
             max={weatherStops.length - 1}
             status={scene.weather}
-            disabled={still || !live}
+            disabled={!live}
             onChange={(value) =>
               dispatch({ type: 'PREVIEW_WEATHER', value: weatherStops[value] })
             }
@@ -147,7 +149,7 @@ export default function Forecast({ still }) {
             max={1439}
             step={15}
             status={dialStatus}
-            disabled={still || !live}
+            disabled={!live}
             onChange={(value) => dispatch({ type: 'PREVIEW_TIME', value })}
           />
           {view.mode === 'preview' && (
@@ -160,7 +162,7 @@ export default function Forecast({ still }) {
           )}
         </div>
       </SceneLeaf>
-      <SceneLeaf theme="sky" className="weather-leaf forecast-outlook-leaf">
+      <SceneLeaf index={1} theme="sky" className="weather-leaf forecast-outlook-leaf">
         <BookTitle as="h2">Weather wardrobe</BookTitle>
         <p className="forecast-advice">Karen · {advice}</p>
         {live && (
@@ -172,13 +174,13 @@ export default function Forecast({ still }) {
           />
         )}
         <WeatherOutlook data={live} unit={unit} />
-        {live && place !== evanston && !still && (
+        {live && place !== evanston && (
           <SkyCompare current={live} unit={unit} still={still} />
         )}
         <div className="forecast-tools">
           <button
             type="button"
-            disabled={still}
+            
             onClick={() => {
               setUnit(unit === 'C' ? 'F' : 'C')
               select(place)

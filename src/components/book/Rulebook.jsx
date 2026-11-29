@@ -1,3 +1,4 @@
+import { useStill } from '../book/stillMode'
 import { Closet } from '../field/Closet'
 import { useId, useRef, useState } from 'react'
 import { BookTitle } from '../extras/Title'
@@ -35,7 +36,8 @@ function VerdictStamp({ id, glyph, label, choice, disabled, stamp, board }) {
   )
 }
 
-export function Rulebook({ still }) {
+export function Rulebook() {
+  const still = useStill()
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState({})
   const board = useRef(null)
@@ -51,7 +53,7 @@ export function Rulebook({ still }) {
 
   return (
     <>
-      <SceneLeaf theme="rules" className="trial-case">
+      <SceneLeaf index={0} theme="rules" className="trial-case">
         <BookTitle>Lunch Table Trial</BookTitle>
         <div className="trial-counter" role="group" aria-label="Case files">
           {lunchCases.map((item, i) => (
@@ -60,7 +62,7 @@ export function Rulebook({ still }) {
               aria-label={item.title}
               aria-pressed={i === index}
               onClick={() => setIndex(i)}
-              disabled={still}
+              
             >
               {i + 1}
               {answers[item.id] && ' · ✓'}
@@ -90,7 +92,7 @@ export function Rulebook({ still }) {
               glyph={glyph}
               label={label}
               choice={choice}
-              disabled={still || !!choice}
+              disabled={!!choice}
               stamp={stamp}
               board={board}
             />
@@ -104,7 +106,7 @@ export function Rulebook({ still }) {
             {!done && (
               <button
                 type="button"
-                disabled={still}
+                
                 onClick={() =>
                   setIndex(lunchCases.findIndex((item) => !answers[item.id]))
                 }
@@ -115,7 +117,7 @@ export function Rulebook({ still }) {
           </>
         )}
       </SceneLeaf>
-      <SceneLeaf theme="rules" className="trial-board">
+      <SceneLeaf index={1} theme="rules" className="trial-board">
         <BookTitle as="h2">The lunch table</BookTitle>
         <Closet
           recommended={current.clothes}
@@ -151,7 +153,7 @@ export function Rulebook({ still }) {
               {trialScore(answers)} / {lunchCases.length}
             </strong>
             <button
-              disabled={still}
+              
               onClick={() => {
                 setAnswers({})
                 setIndex(0)

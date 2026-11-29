@@ -1,4 +1,4 @@
-# North Shore Yearbook · v25
+# North Shore Yearbook · v26
 
 Explore the characters and scenes of *Mean Girls* (2004) through a fan-made Burn Book. Wide screens show two leaves. Narrow screens show one.
 
@@ -32,7 +32,7 @@ Explore scene props and type `FETCH`, `BURN`, `WEDNESDAY` or `OCT3` outside form
 
 ## Architecture
 
-- `src/components/book/chapters.js` defines the stable chapter registry. `src/pages/Reader.jsx` renders the book and `src/hooks/usePageFlip.js` manages turns. Its two-frame start phase displays stationary print layers with explicit leaf IDs from `src/utils/flipFaces.js`. `src/components/book/StillLeaf.jsx` renders exactly one paper preview for each face. A fully prepared target mounts after the turn.
+- `src/components/book/chapters.js` defines the stable chapter registry. `src/pages/Reader.jsx` renders the book and `src/hooks/usePageFlip.js` manages turns. Its two-frame start phase displays stationary print layers with explicit leaf IDs from `src/utils/flipFaces.js`. `LeafView` and `LeafFrame` render the same leaf in live and still modes. The 350 ms preparation gate chooses a fade when a turn resource misses its deadline.
 - `src/design/` contains palette, type and ornament styles. `HintNote.jsx` renders the shared instructions. `src/components/navigation/` implements the themed ribbon and dialog.
 - `src/data/eggs.js` defines the eight objects. `src/design/Egg.jsx` supplies the button and `src/utils/eggs.js` migrates and updates the saved list without duplicates.
 - `src/components/field/Forecast.jsx` requests forecasts. The reducer and the pure `deriveScene()` in `src/utils/forecastStudio.js` keep city, view, time and weather synchronized.
@@ -60,7 +60,7 @@ Put your credentials in a local `.env.local` file using the names in `.env.examp
 - `npm run images` rebuilds responsive film variants from locally credited originals. See [photo quality](PHOTO_QUALITY.md) and [asset notes](ASSETS_NEEDED.md).
 - `npm run images:audit` checks the camera print width budgets at 2×. It reports the rest of the manifest with estimated component widths. `scripts/image-audit.mjs --measurements=...` accepts actual browser records.
 - In development, append `&layout=1` to a chapter link or visit `/#/glossary?layout=1`. On mobile turn the leaf to inspect both sides. The overlay reports occupied height, body words and horizontal spill. See the [v24 browser audit](docs/V24_RELEASE.md) and the [earlier full-book audit](docs/LAYOUT_AUDIT.md).
-- For a development-only turn diagnostic, append `&flipslow=10&flipdebug=1` to a chapter URL. See [v25 diagnostics and checks](docs/V25_RELEASE.md).
+- For a development-only turn diagnostic, append `&flipslow=10&flipdebug=1&flipfreeze=0.75` to a chapter URL. See [v26 diagnostics and checks](docs/V26_RELEASE.md).
 - For film dialogue see [quotes](QUOTES_TO_VERIFY.md). The guides, instructions and scripted previews use original text.
 
 This is an independent fan project. The film, stills and clips belong to their respective rights holders.

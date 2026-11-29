@@ -39,7 +39,7 @@ function ClosetPiece({ id, active, still, pink, change, destination }) {
     <button
       {...drag}
       type="button"
-      className="closet-piece"
+      className="closet-piece" data-enter=""
       disabled={still}
       aria-label={(active ? 'Remove ' : 'Add ') + clothes[id][0]}
     >

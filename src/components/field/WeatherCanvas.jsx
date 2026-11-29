@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createField, stepField, drawField } from './weather-canvas'
 
 // TV ekranının içindeki tek <canvas>. Davranış kuralları:
@@ -6,10 +6,10 @@ import { createField, stepField, drawField } from './weather-canvas'
 // - ekran görünür değilken (IntersectionObserver) veya sekme gizliyken döngü iptal
 // - reduced-motion veya still (sayfa çevirme kopyası): tek statik kare
 // - unmount olunca her şey temizlenir
-export function WeatherCanvas({ layers, lite = false, reduced = false, still = false }) {
+function ActiveSky({ layers, lite = false, reduced = false }) {
   const canvas = useRef(null)
   // layers bir nesne; effect'in gereksiz yeniden başlamaması için anahtarını kullanırız.
-  const key = JSON.stringify(layers) + lite + reduced + still
+  const key = JSON.stringify(layers) + lite + reduced
 
   useEffect(() => {
     const el = canvas.current
@@ -29,7 +29,7 @@ export function WeatherCanvas({ layers, lite = false, reduced = false, still = f
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       field = createField(layers, w, h, lite)
       // Statik kare: bir kez adımla ve çiz; döngü gerekmez.
-      if (reduced || still) {
+      if (reduced) {
         stepField(field, 0.016, w, h, layers.windy)
         drawField(ctx, field, layers, w, h)
       }
@@ -43,7 +43,7 @@ export function WeatherCanvas({ layers, lite = false, reduced = false, still = f
       drawField(ctx, field, layers, w, h)
       raf = requestAnimationFrame(frame)
     }
-    const animated = !reduced && !still
+    const animated = !reduced
     function sync() {
       const shouldRun = animated && visible && !document.hidden
       if (shouldRun && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
@@ -67,4 +67,13 @@ export function WeatherCanvas({ layers, lite = false, reduced = false, still = f
   }, [key])
 
   return <canvas ref={canvas} className="tv-canvas" aria-hidden="true" />
+}
+
+// The studio gradient and cloud art are present before hydration and in stills.
+export function WeatherCanvas({ still, ...props }) {
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    if (!still) setMounted(true)
+  }, [still])
+  return !still && mounted ? <ActiveSky {...props} /> : null
 }

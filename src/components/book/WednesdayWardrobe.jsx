@@ -1,3 +1,4 @@
+import { useStill } from '../book/stillMode'
 import { Closet } from '../field/Closet'
 import './fashion-jury.css'
 import { useState, useEffect, useRef } from 'react'
@@ -16,7 +17,8 @@ const portraits = {
   karen: 'karen-smith',
 }
 
-export function WednesdayWardrobe({ still }) {
+export function WednesdayWardrobe() {
+  const still = useStill()
   const { calm } = useStyle()
   const [index, setIndex] = useState(0)
   const [rated, setRated] = useState(false)
@@ -43,7 +45,7 @@ export function WednesdayWardrobe({ still }) {
 
   return (
     <>
-      <SceneLeaf theme="pink" className="jury-room">
+      <SceneLeaf index={0} theme="pink" className="jury-room">
         <BookTitle>The Fitting Room</BookTitle>
         <div
           className="jury-stage"
@@ -68,7 +70,7 @@ export function WednesdayWardrobe({ still }) {
           <button
             onClick={() => choose(index - 1)}
             aria-label="Previous outfit"
-            disabled={still}
+            
           >
             ‹
           </button>
@@ -76,7 +78,7 @@ export function WednesdayWardrobe({ still }) {
           <button
             onClick={() => choose(index + 1)}
             aria-label="Next outfit"
-            disabled={still}
+            
           >
             ›
           </button>
@@ -93,7 +95,7 @@ export function WednesdayWardrobe({ still }) {
               aria-label={item.name}
               aria-pressed={i === index}
               onClick={() => choose(i)}
-              disabled={still}
+              
             >
               <img
                 src={asset(item.id)}
@@ -113,16 +115,16 @@ export function WednesdayWardrobe({ still }) {
             setRated(true)
             setSnapshot(false)
           }}
-          disabled={still || (rated && show < jury.length)}
+          disabled={rated && show < jury.length}
         >
           Rate this outfit
         </button>
       </SceneLeaf>
-      <SceneLeaf theme="pink" className="jury-panel">
+      <SceneLeaf index={1} theme="pink" className="jury-panel">
         <BookTitle as="h2">The Fashion Jury</BookTitle>
         <div className="jury-judges">
           {jury.map((judge, i) => (
-            <div className={'jury-judge judge-' + judge.id} key={judge.id}>
+            <div className={'jury-judge judge-' + judge.id} data-enter="" key={judge.id}>
               <MediaSlot
                 id={portraits[judge.id] + '/portrait'}
                 caption={judge.name}

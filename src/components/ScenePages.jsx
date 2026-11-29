@@ -1,3 +1,4 @@
+import { useStill } from './book/stillMode'
 import { Egg } from '../design/Egg'
 import { BookTitle } from './extras/Title'
 import { useContext, useState } from 'react'
@@ -11,7 +12,7 @@ import { cameraSizes } from '../data/printBudget'
 function Rig() {
   const { quality } = useContext(QualityContext)
   return (
-    <div className="winter-rig" aria-hidden="true">
+    <div className="winter-rig" data-loop="" aria-hidden="true">
       <i className="velvet wing-left" />
       <i className="velvet wing-right" />
       <i className="follow-spot" />
@@ -37,9 +38,10 @@ function Rig() {
     </div>
   )
 }
-function Leaf({ children, leafRef, variant = '' }) {
+function Leaf({ index, children, leafRef, variant = '' }) {
   return (
     <SceneLeaf
+      index={index}
       theme="winter"
       className={'winter-leaf ' + variant}
       leafRef={leafRef}
@@ -62,13 +64,14 @@ function Print({ id, caption, annotated = false }) {
     />
   )
 }
-export function ScenePages({ still }) {
+export function ScenePages() {
+  const still = useStill()
   const { ringBell } = useOutletContext()
   const [cue, setCue] = useState(0)
   const frames = ['audience', 'track-stops', 'cady-singing', 'audience-joins']
   return (
     <>
-      <Leaf>
+      <Leaf index={0}>
         <p className="ticket-line">North Shore High · Auditorium</p>
         <BookTitle as="h1">Winter Talent Show</BookTitle>
         <Print
@@ -86,7 +89,7 @@ export function ScenePages({ still }) {
           id="bell"
           className="stage-bell stage-egg"
           onClick={ringBell}
-          disabled={still}
+          
         >
           <svg
             viewBox="0 0 24 24"
@@ -100,7 +103,7 @@ export function ScenePages({ still }) {
           <span aria-hidden="true">Stage bell</span>
         </Egg>
       </Leaf>
-      <Leaf variant="viewfinder">
+      <Leaf index={1} variant="viewfinder">
         <BookTitle as="h2">Through Mom’s lens</BookTitle>
         <div className="cam-shell">
           <span>● REC · {cue + 1}/4</span>

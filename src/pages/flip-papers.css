@@ -1,34 +1,50 @@
-/* The 3D chain is translucent only inside the individual paper faces. */
 .flip-papers,
-.flip-layer,
-.flip-under {
+.flip-base,
+.flip-stage,
+.cut-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.flip-papers {
-  z-index: 4;
+.flip-papers[data-phase='prep'] {
+  visibility: hidden;
 }
-.flip-layer {
-  perspective: 1300px;
-  perspective-origin: 50% 43%;
-}
-.flip-under {
+.flip-base,
+.flip-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.flip-papers[data-phase='start'] .flip-under {
+.flip-metrics {
+  position: absolute;
+  inset: 0 0 auto;
   visibility: hidden;
+}
+.flip-slot,
+.face {
+  min-inline-size: 0;
+}
+.flip-slot > .leaf-set,
+.face > .leaf-set {
+  display: block;
+  block-size: 100%;
+}
+.flip-slot .leaf,
+.face .leaf {
+  box-sizing: border-box;
+  block-size: 100%;
+}
+.surface[data-paper-phase='run'] {
+  block-size: var(--paper-height, auto);
 }
 .surface[data-paper-phase='run']:not([data-paper-turn='fade'])
   > .leaf-set
   > .leaf {
   visibility: hidden;
 }
-.flip-under.is-fade {
+.flip-base.is-fade {
   opacity: 0;
 }
-.flip-papers[data-phase='run'] .flip-under.is-fade {
+.flip-papers[data-phase='run'] .flip-base.is-fade {
   animation: paper-crossfade var(--paper-fade, 0.15s) linear both;
 }
 @keyframes paper-crossfade {
@@ -36,30 +52,23 @@
     opacity: 1;
   }
 }
-.turning-sheet,
-.stationary {
+
+/* Keep compositing properties inside a face so the sheet stays 3D. */
+.flip-stage {
+  perspective: 1800px;
+}
+.flipper {
   position: absolute;
-  inset-block: 0;
-  inline-size: 50%;
-}
-.forward .stationary,
-.backward .turning-sheet {
-  inset-inline-start: 0;
-}
-.forward .turning-sheet,
-.backward .stationary {
-  inset-inline-end: 0;
-}
-.turning-sheet {
+  inset: 0 0 0 50%;
   transform-style: preserve-3d;
-  transform: rotateY(0deg);
-  transform-origin: left;
+  transform-origin: left center;
 }
-.backward .turning-sheet {
-  transform-origin: right;
+[data-direction='backward'] .flipper {
+  inset: 0 50% 0 0;
+  transform-origin: right center;
   --end-angle: 180deg;
 }
-.flip-layer[data-phase='run'] .turning-sheet {
+[data-phase='run'] .flipper {
   animation: paper-turn var(--flip-duration, 0.75s) var(--ease-paper) both;
 }
 @keyframes paper-turn {
@@ -73,162 +82,71 @@
 .face {
   position: absolute;
   inset: 0;
-  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: paint;
 }
-.face.reverse {
+.face.back {
   transform: rotateY(180deg);
-  visibility: hidden;
 }
-.flip-layer[data-phase='run'] .face.reverse {
-  visibility: visible;
-}
-.face::after {
-  content: '';
+.flip-shade {
   position: absolute;
   inset: 0;
+  z-index: 4;
   pointer-events: none;
   box-shadow: inset 7px 0 13px #5b2f4133;
-}
-.half,
-.still-set {
-  position: relative;
-  block-size: 100%;
-  min-block-size: 0;
-}
-.desk .still-set {
-  display: block;
-}
-.desk .still-set > .still-print {
-  block-size: 100%;
-  min-block-size: 0;
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-start;
-  overflow: hidden;
-  gap: clamp(8px, 2cqi, 16px);
-  background: var(--paper, #fae8ce);
-  color: var(--ink, #54253e);
-}
-.desk .still-print .printed-title {
-  color: inherit;
-}
-.still-photo {
-  inline-size: 100%;
-  max-block-size: 48%;
-  object-fit: contain;
-}
-.desk .still-set[data-chapter='spring-fling'] > .still-print {
-  background: radial-gradient(at 30% 13%, #4f3c70, #26213f 54%, #191a33);
-  color: #ffe4a7;
-}
-.still-dance {
-  block-size: 2rem;
-  display: flex;
-  justify-content: end;
-}
-.still-crown {
-  min-block-size: 100px;
-  display: grid;
-  place-items: center;
-}
-.still-crown svg {
-  inline-size: 90px;
-  block-size: 75px;
-}
-.still-prom-prints {
-  display: flex;
-  gap: 5px;
-  overflow: hidden;
-}
-.still-prom-prints img {
-  inline-size: 18%;
-  block-size: 85px;
-  object-fit: cover;
-}
-.desk .still-set[data-chapter='forecast'] > .still-print {
-  background: #fae1ef;
-  color: #552243;
-}
-.still-tv {
-  display: grid;
-  place-items: center;
-  padding: 12px;
-  background: #34243e;
-  color: #fff0e6;
-  min-block-size: 220px;
-  border: 5px solid #5b3950;
-  border-radius: 12px;
-}
-.still-tv img {
-  inline-size: min(74%, 220px);
-  max-block-size: 200px;
-  object-fit: contain;
-}
-.still-outlook {
-  min-block-size: 140px;
-  display: grid;
-  place-items: center;
-  background: #f1c5dd;
-  border-radius: 8px;
-}
-@media (max-width: 690px) {
-  .flip-under {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .turning-sheet {
-    inline-size: 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flip-papers[data-phase='run'] .flip-under.is-fade {
-    animation-duration: var(--paper-fade, 0.15s) !important;
-  }
-}
-
-.surface[data-paper-phase] {
-  block-size: var(--paper-height, auto);
-}
-@supports (interpolate-size: allow-keywords) {
-  .surface:not([data-cover='true']) {
-    interpolate-size: allow-keywords;
-  }
-  .surface:not([data-opening='true']) {
-    transition: block-size 0.16s ease-out;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .surface:not([data-opening='true']) {
-    transition: none;
-  }
 }
 .corner {
   min-inline-size: 44px;
   min-block-size: 44px;
 }
 
-.desk[data-quality='lite'] .surface {
-  transition: none;
+.flip-label {
+  position: absolute;
+  z-index: 6;
+  inset: 4px auto auto 5px;
+  padding: 4px 7px;
+  outline: 2px solid var(--debug-ink, #f0ad54);
+  background: #231526;
+  color: white;
+  font: 700 13px monospace;
+  pointer-events: none;
 }
-
-.flip-papers[data-phase='reveal'] .flip-under {
-  animation: live-paper-in 0.16s ease-out both;
+[data-flip-face='base-left'],
+[data-flip-face='base-right'],
+[data-flip-face='base'] {
+  --debug-ink: #8ee8a1;
 }
-@keyframes live-paper-in {
-  from {
-    opacity: 1;
+[data-flip-face='front'] {
+  --debug-ink: #78e6ff;
+}
+[data-flip-face='back'] {
+  --debug-ink: #ff8fbb;
+}
+[data-flip-face='shade'] {
+  --debug-ink: #ff8b62;
+}
+[data-frozen] [data-phase='run'] :is(.flipper, .flip-base.is-fade, .scene-cut) {
+  animation-play-state: paused;
+  animation-delay: var(--freeze-delay);
+  animation-timing-function: linear;
+}
+@media (max-width: 690px) {
+  .flip-base,
+  .flip-metrics {
+    grid-template-columns: minmax(0, 1fr);
   }
-  to {
-    opacity: 0;
+  .flip-papers[data-direction] .flipper {
+    inset: 0;
   }
-}
-.desk[data-quality='lite'] .flip-papers[data-phase='reveal'] .flip-under {
-  animation: none;
-  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .flip-papers[data-phase='reveal'] .flip-under {
-    animation: none;
-    opacity: 0;
+  .flip-papers[data-phase='run'] .flip-base.is-fade {
+    animation-duration: var(--paper-fade, 0.15s) !important;
   }
+}
+
+.flip-slot .leaf > *,
+.face .leaf > * {
+  pointer-events: none;
 }

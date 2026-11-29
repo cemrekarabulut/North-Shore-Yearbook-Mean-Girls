@@ -1,3 +1,5 @@
+import { useStill } from '../book/stillMode'
+import { LeafFrame } from '../book/LeafFrame'
 import { Link } from 'react-router-dom'
 import { BookTitle } from '../extras/Title'
 import { Calculator } from '../extras/Calculator'
@@ -6,10 +8,11 @@ import { FilmImage } from '../book/FilmImage'
 import { Doodle, Tape } from '../../design/ornaments'
 import './faculty.css'
 
-export function FacultySpread({ still }) {
+export function FacultySpread() {
+  const still = useStill()
   return (
     <>
-      <article className="leaf faculty-room faculty-chalk">
+      <LeafFrame index={0} className="faculty-room faculty-chalk">
         <BookTitle>Faculty Lounge</BookTitle>
         <div className="staff-board">
           <Doodle name="chalk" />
@@ -20,7 +23,7 @@ export function FacultySpread({ still }) {
           >
             <path d="M38 94H285m-217 13V11m0 0-7 9m7-9 7 9m210 74-10-7m10 7-10 7" />
             <path
-              className="staff-curve"
+              className="staff-curve" data-enter=""
               pathLength="1"
               d="M79 28Q159 139 249 28"
             />
@@ -35,8 +38,8 @@ export function FacultySpread({ still }) {
           priority
           sizes="(max-width: 690px) 72vw, 365px"
         />
-      </article>
-      <article className="leaf faculty-room faculty-cork">
+      </LeafFrame>
+      <LeafFrame index={1} className="faculty-room faculty-cork">
         <BookTitle as="h2">Staff desk</BookTitle>
         <div className="faculty-pins">
           <Link to="/characters/sharon-norbury">
@@ -53,7 +56,7 @@ export function FacultySpread({ still }) {
           </Link>
         </div>
         <Calculator still={still} />
-      </article>
+      </LeafFrame>
     </>
   )
 }

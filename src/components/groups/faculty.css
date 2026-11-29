@@ -100,7 +100,6 @@
 .faculty-cork .chalk-calc {
   margin: 0;
 }
-[data-still='true'] .staff-curve,
 [data-quality='lite'] .staff-curve {
   animation: none;
 }

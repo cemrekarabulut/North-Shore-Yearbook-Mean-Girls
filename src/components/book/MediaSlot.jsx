@@ -18,7 +18,7 @@ export function MediaSlot({
     full = photo?.variants.at(-1)
   const [failed, setFailed] = useState('')
   return (
-    <figure className={'media-slot film-slot ' + className}>
+    <figure data-enter="" className={'media-slot film-slot ' + className}>
       {photo && failed !== full.src ? (
         <div
           className="native-print"

@@ -113,11 +113,6 @@ export function Layout() {
             >
               Skip to book content
             </a>
-            <StickyBookmark
-              chapter={currentChapter}
-              pathname={pathname}
-              search={search}
-            />
             <CalendarBanner />
             <SecretEffect
               effect={secrets.effect}
@@ -125,14 +120,16 @@ export function Layout() {
               calm={style.calm}
             />
             {cover ? (
-              <main id="book-content" ref={content} tabIndex={-1}>
+              <main className="cover-book-frame" id="book-content" ref={content} tabIndex={-1}>
+                <StickyBookmark chapter={currentChapter} pathname={pathname} search={search} />
                 <h1 className="sr-only">North Shore Yearbook</h1>
                 <Outlet
                   context={{ ringBell: sound ? paper.chime : undefined }}
                 />
               </main>
             ) : (
-              <div className="volume">
+              <div className="volume book-frame">
+                <StickyBookmark chapter={currentChapter} pathname={pathname} search={search} />
                 <div className="spine-label">
                   <Link className="book-spine-ribbon" to="/">
                     Burn Book

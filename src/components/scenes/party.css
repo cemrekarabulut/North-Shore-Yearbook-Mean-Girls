@@ -41,8 +41,7 @@
   font-size: .9rem;
   color: #ffe2c8;
 }
-[data-quality='lite'] .haunted-margin svg,
-[data-still='true'] .haunted-margin svg { animation: none }
+[data-quality='lite'] .haunted-margin svg { animation: none }
 [data-paused='true'] .haunted-margin svg { animation-play-state: paused }
 @media (prefers-reduced-motion: reduce) {
   .haunted-margin svg { animation: none }

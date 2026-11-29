@@ -1,5 +1,7 @@
+import { useStill } from '../book/stillMode'
 import { useState } from 'react'
 export function Clip({ video, title, source = 'Paramount Movies' }) {
+  const still = useStill()
   const [playing, setPlaying] = useState(false)
   return (
     <section className="clip-insert" aria-label={title + ' clip'}>
@@ -10,7 +12,7 @@ export function Clip({ video, title, source = 'Paramount Movies' }) {
       >
         {playing ? 'Close film clip' : 'Play film clip ▷'}
       </button>
-      {playing && (
+      {playing && !still && (
         <iframe
           src={'https://www.youtube-nocookie.com/embed/' + video}
           title={title}

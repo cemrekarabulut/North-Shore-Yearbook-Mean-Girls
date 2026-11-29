@@ -1,4 +1,4 @@
-@layer theme, tokens, base, components, spreads, utilities;
+@layer theme, tokens, base, components, spreads, utilities, still;
 @import './design/tokens.css' layer(tokens);
 @import './design/materials.css' layer(components);
 @import './design/typography.css' layer(components);
@@ -292,10 +292,10 @@ summary {
   justify-content: center;
   gap: 1.15rem;
 }
-.leaf:first-child {
+.leaf[data-leaf-index='0'] {
   box-shadow: inset -16px 0 20px -17px #4f2935;
 }
-.leaf:nth-child(2) {
+.leaf[data-leaf-index='1'] {
   box-shadow: inset 16px 0 20px -17px #4f2935;
 }
 .margin-heart {
@@ -440,8 +440,8 @@ summary {
   .surface {
     display: block;
   }
-  .surface.show-left > .leaf-set > .leaf:nth-child(2),
-  .surface.show-right > .leaf-set > .leaf:first-child {
+  .desk .surface.show-left > .leaf-set > .leaf[data-leaf-index='1'],
+  .desk .surface.show-right > .leaf-set > .leaf[data-leaf-index='0'] {
     display: none;
   }
   .leaf {
@@ -520,12 +520,6 @@ summary {
 /* Scrapbook pages share physical dimensions, while stock and ink vary by chapter. */
 .leaf-set {
   display: contents;
-}
-[data-still='true'] *,
-[data-still='true'] *::before,
-[data-still='true'] *::after {
-  animation: none !important;
-  transition: none !important;
 }
 [data-mood='pink'] {
   --stock: #f9dbe7;
@@ -1693,19 +1687,3 @@ summary {
 }
 
 .film-slot .native-print {aspect-ratio: var(--print-ratio, auto)}
-
-
-/* Attributes only exist in development. Labels do not participate in layout. */
-[data-flip-debug] [data-flip-face] { outline: 2px solid #78f1d9; outline-offset: -2px; }
-[data-flip-debug] [data-flip-face]::before {
-  content: attr(data-flip-face);
-  position: absolute;
-  z-index: 10;
-  inset: 3px auto auto 4px;
-  padding: 3px 6px;
-  font: 700 13px monospace;
-  color: white;
-  background: #231526;
-  pointer-events: none;
-}
-[data-flip-debug] > .leaf-set > .leaf { outline: 2px dashed #f0ad54; outline-offset: -3px; }

@@ -1,3 +1,5 @@
+import { useStill } from '../book/stillMode'
+import { LeafFrame } from '../book/LeafFrame'
 import { useEffect, useRef, useState } from 'react'
 import { useStyle } from '../extras/Style'
 import { TmdbCredit } from '../reel/TmdbCredit'
@@ -18,7 +20,8 @@ const credits = [
   ['Movieclips · Selected clip sources', 'https://www.youtube.com/@MOVIECLIPS'],
 ]
 
-export default function EndCredits({ still }) {
+export default function EndCredits() {
+  const still = useStill()
   const { calm, found, collectPostCredit } = useStyle()
   const [paused, setPaused] = useState(false)
   const [opened, setOpened] = useState(false)
@@ -44,7 +47,7 @@ export default function EndCredits({ still }) {
   }, [still, calm, paused, ended])
   return (
     <>
-      <article className="leaf credits-screen">
+      <LeafFrame index={0} className="credits-screen">
         <h1>End credits</h1>
         <div
           className="credits-roll"
@@ -70,7 +73,7 @@ export default function EndCredits({ still }) {
         {!calm && (
           <button
             type="button"
-            disabled={still}
+            
             onClick={() => {
               if (ended) {
                 roll.current.scrollTop = 0
@@ -82,14 +85,14 @@ export default function EndCredits({ still }) {
             {ended ? 'Roll again' : paused ? 'Resume credits' : 'Pause credits'}
           </button>
         )}
-      </article>
-      <article className="leaf credits-after">
+      </LeafFrame>
+      <LeafFrame index={1} className="credits-after">
         <h2>Behind the film strip</h2>
         <CreditExtras still={still} />
         <button
           type="button"
           className="credits-ticket-button"
-          disabled={still}
+          
           aria-expanded={opened}
           onClick={() => {
             setOpened((value) => !value)
@@ -102,7 +105,7 @@ export default function EndCredits({ still }) {
             : 'Peel the ticket'}
         </button>
         {opened && (
-          <aside className="credits-reveal" role="status">
+          <aside className="credits-reveal" data-enter="" role="status">
             <strong>Reserved for tomorrow</strong>
             <p>
               The yearbook crew is still picking glitter out of the cafeteria
@@ -111,7 +114,7 @@ export default function EndCredits({ still }) {
           </aside>
         )}
         <p className="the-end">THE END.</p>
-      </article>
+      </LeafFrame>
     </>
   )
 }

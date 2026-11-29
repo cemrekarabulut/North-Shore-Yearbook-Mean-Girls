@@ -1,3 +1,5 @@
+import { useStill } from '../book/stillMode'
+import { LeafFrame } from '../book/LeafFrame'
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { BookTitle } from '../extras/Title'
@@ -29,7 +31,7 @@ const chapterGroups = sections.flatMap(({ name, links }) => {
 
 function ChapterGuide() {
   return (
-    <article className="leaf contents-v24 contents-guide">
+    <LeafFrame index={0} className="contents-v24 contents-guide">
       <header>
         <Tape />
         <BookTitle as="h1">Contents</BookTitle>
@@ -52,13 +54,14 @@ function ChapterGuide() {
                 const frame = media?.find((key) => manifest[key])
                 return (
                   <li
+                    data-enter=""
                     key={id}
                     style={{
                       '--i': index,
                       '--ticket-tilt': ticketAngle(index) + 'deg',
                     }}
                   >
-                    <Link className="contents-print" to={spreadLink(id)}>
+                    <Link className="contents-print" data-enter="" to={spreadLink(id)}>
                       {frame ? (
                         <FilmImage id={frame} sizes="64px" alt="" />
                       ) : (
@@ -79,12 +82,13 @@ function ChapterGuide() {
           </section>
         ))}
       </div>
-    </article>
+    </LeafFrame>
   )
 }
 
 function PlasticHero() {
   const { calm } = useStyle()
+  const still = useStill()
   const frame = useRef(0)
   const last = useRef(null)
   function cancel() {
@@ -93,7 +97,7 @@ function PlasticHero() {
   }
   useEffect(() => cancel, [])
   function tilt(event) {
-    if (calm || !matchMedia('(hover: hover) and (pointer: fine)').matches)
+    if (still || calm || !matchMedia('(hover: hover) and (pointer: fine)').matches)
       return
     last.current = [event.currentTarget, event.clientX, event.clientY]
     if (frame.current) return
@@ -112,7 +116,7 @@ function PlasticHero() {
   }
   return (
     <Link
-      className="contents-hero quiz-hero"
+      className="contents-hero quiz-hero" data-loop=""
       to="/quiz"
       onPointerMove={tilt}
       onPointerLeave={reset}
@@ -121,16 +125,16 @@ function PlasticHero() {
         <strong>Which Plastic are you?</strong>
         <small>{questions.length} questions</small>
       </span>
-      <span className="contents-orbit" aria-hidden="true">
+      <span className="contents-orbit" data-loop="" aria-hidden="true">
         <Sparkle />
-        <span className="orbit-wheel">
+        <span className="orbit-wheel" data-loop="">
           {portraits.map((id, index) => (
             <span
               key={id}
               className="orbit-position"
               style={{ '--orbit-angle': 90 * index + 'deg' }}
             >
-              <span className="orbit-face">
+              <span className="orbit-face" data-loop="">
                 <FilmImage id={id + '/portrait'} sizes="38px" alt="" />
               </span>
             </span>
@@ -189,7 +193,7 @@ function IndexLeaf({ still }) {
   const calendar = useBookCalendar()
   const daily = wordOfTheDay(calendar.key, glossary)
   return (
-    <article className="leaf contents-v24 contents-index">
+    <LeafFrame index={1} className="contents-v24 contents-index">
       <section className="contents-index-list" data-audit-stack="">
         <BookTitle as="h2">Class Index</BookTitle>
         <ul>
@@ -219,7 +223,7 @@ function IndexLeaf({ still }) {
       <div className="contents-highlights" data-audit-stack="">
         <PlasticHero />
         <Link className="contents-hero dictionary-hero" to="/glossary">
-          <span className="dictionary-hero-card">
+          <span className="dictionary-hero-card" data-loop="">
             <strong>The Plastics Dictionary</strong>
             {daily && <small>Word of the day · {daily.term}</small>}
           </span>
@@ -229,11 +233,12 @@ function IndexLeaf({ still }) {
         </Link>
       </div>
       <ListingCards still={still} />
-    </article>
+    </LeafFrame>
   )
 }
 
-export default function Contents({ still }) {
+export default function Contents() {
+  const still = useStill()
   return (
     <>
       <ChapterGuide />
