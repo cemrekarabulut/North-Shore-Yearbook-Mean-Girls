@@ -634,10 +634,23 @@
   stroke-dasharray: 1;
 }
 .graph-line path {
-  animation: draw-target 3.5s infinite alternate;
+  animation: draw-target 3.5s both;
 }
 .trophy {
-  animation: trophy-shine 4s ease-in-out infinite;
+  position: relative;
+}
+.trophy::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background: radial-gradient(circle at 48% 28%, #fff7ad, transparent 45%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-quality='cinematic'] .trophy::after {
+    animation: trophy-shine 4s ease-in-out infinite;
+  }
 }
 @keyframes minute-hand {
   to {
@@ -669,8 +682,8 @@
 }
 @keyframes trophy-shine {
   45% {
-    filter: brightness(1.35);
-    transform: rotate(-6deg);
+    opacity: 0.85;
+    transform: rotate(-6deg) scale(1.2);
   }
 }
 .world-roster .world-cards {margin-block:auto}

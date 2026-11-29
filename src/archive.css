@@ -15,7 +15,13 @@
   }
   .loading-dot {
     @apply inline-block size-2.5 rounded-full bg-berry;
-    animation: pulse 0.8s alternate infinite;
+    animation: archive-pulse 0.8s alternate infinite;
+  }
+  @keyframes archive-pulse {
+    to { opacity: 0.45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loading-dot { animation: none; }
   }
   .empty {
     @apply rounded-2xl border border-dashed border-rule px-5 py-6 text-muted;

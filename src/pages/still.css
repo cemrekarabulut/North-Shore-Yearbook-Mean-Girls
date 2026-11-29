@@ -1,33 +1,10 @@
-/* Legacy motion selectors are unlayered. This one layered override stops
-   idle motion even when component CSS is lazy-loaded after the reader. */
+/* Paper copies show settled artwork immediately, including entrance pieces. */
 @layer still {
+  :is([data-still], [data-flip-measure]) .leaf,
   :is([data-still], [data-flip-measure]) *,
   :is([data-still], [data-flip-measure]) *::before,
-  :is([data-still], [data-flip-measure]) *::after,
-  :is([data-still], [data-flip-measure]) [data-loop] {
-    animation-play-state: paused !important;
-    animation-delay: 0s !important;
-    animation-duration: 0s !important;
-    animation-iteration-count: 1 !important;
+  :is([data-still], [data-flip-measure]) *::after {
+    animation-name: none !important;
     transition: none !important;
   }
-  :is([data-still], [data-flip-measure]) [data-enter],
-  :is([data-still], [data-flip-measure]) [data-enter]::before,
-  :is([data-still], [data-flip-measure]) [data-enter]::after {
-    animation-play-state: running !important;
-    animation-fill-mode: both !important;
-    animation-duration: 1ms !important;
-  }
-  :is([data-still], [data-flip-measure]) [data-loop],
-  :is([data-still], [data-flip-measure]) [data-loop]::before,
-  :is([data-still], [data-flip-measure]) [data-loop]::after {
-    animation: none !important;
-  }
-}
-
-/* Browser measurement compares settled positions, even for an animated print. */
-[data-flip-measure] *,
-[data-flip-measure] *::before,
-[data-flip-measure] *::after {
-  animation-name: none !important;
 }

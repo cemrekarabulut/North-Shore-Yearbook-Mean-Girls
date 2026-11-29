@@ -7,7 +7,12 @@ export function LeafFrame({ index, className = '', children, ...props }) {
   const selected = useContext(LeafIndexContext)
   if (selected !== null && selected !== index) return null
   return (
-    <article {...props} data-leaf-index={index} className={'leaf ' + className}>
+    <article
+      {...props}
+      data-leaf-index={index}
+      data-active="false"
+      className={'leaf ' + className}
+    >
       {children}
     </article>
   )

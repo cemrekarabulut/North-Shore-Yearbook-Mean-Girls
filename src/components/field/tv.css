@@ -259,15 +259,6 @@
 [data-still="true"] .weather-outlook svg {
   animation: none;
 }
-[data-paused="true"]
-  :is(
-    .studio-clouds i,
-    .studio-lightning,
-    .weather-window,
-    .weather-outlook svg
-  ) {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
   .weather-leaf
     :is(

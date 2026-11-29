@@ -104,6 +104,7 @@ function PlasticHero() {
     frame.current = requestAnimationFrame(() => {
       frame.current = 0
       const [card, x, y] = last.current
+      if (card.closest('.leaf')?.dataset.active !== 'true') return
       const { left, top, width, height } = card.getBoundingClientRect()
       card.style.setProperty('--rx', (0.5 - (y - top) / height) * 7 + 'deg')
       card.style.setProperty('--ry', ((x - left) / width - 0.5) * 8 + 'deg')
@@ -121,6 +122,7 @@ function PlasticHero() {
       onPointerMove={tilt}
       onPointerLeave={reset}
     >
+      <span className="quiz-ring" aria-hidden="true" />
       <span>
         <strong>Which Plastic are you?</strong>
         <small>{questions.length} questions</small>

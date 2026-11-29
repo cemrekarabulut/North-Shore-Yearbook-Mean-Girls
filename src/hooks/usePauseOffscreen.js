@@ -7,7 +7,7 @@ export function usePauseOffscreen(page, route) {
       for (const entry of entries)
         entry.target.dataset.paused = String(!entry.isIntersecting)
     })
-    const selector = '.leaf-set > article,.profile-folio,.cover-stage,.dictionary-index'
+    const selector = '.profile-folio,.cover-stage,.dictionary-index'
     const root = ref.current
     function observeTree(node) {
       if (node.nodeType !== 1) return

@@ -214,6 +214,7 @@ export default function Reader({
           spread={spreads[livePage - 1]}
           mode={measurement === 'still' ? 'still' : 'live'}
           measure={!!measurement}
+          active={flip?.stage !== 'run'}
           debug={debug}
           role="live"
           z={0}

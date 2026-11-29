@@ -447,9 +447,6 @@
 .profile-folio[data-world='kevin-gnapoor'] .profile-label {
   letter-spacing: 0.08em;
 }
-.profile-folio[data-paused='true'] .profile-label svg {
-  animation-play-state: paused;
-}
 [data-quality='lite']
   .profile-folio
   :is(.profile-label svg, .janis-ink, .regina-stamp-slip b) {

@@ -22,7 +22,7 @@ export function usePointerAccent(variable, amplitude) {
       if (
         still || calm ||
         event.pointerType !== 'mouse' ||
-        leaf.closest('[data-still="true"], [data-paused="true"]')
+        leaf.dataset.active !== 'true'
       )
         return
       pending.current = { leaf, x: event.clientX }
@@ -30,6 +30,7 @@ export function usePointerAccent(variable, amplitude) {
       frame.current = requestAnimationFrame(() => {
         frame.current = null
         const { leaf: current, x } = pending.current
+        if (current.dataset.active !== 'true') return
         const bounds = current.getBoundingClientRect()
         if (bounds.width)
           current.style.setProperty(

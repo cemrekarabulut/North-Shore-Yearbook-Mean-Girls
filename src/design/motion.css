@@ -51,9 +51,6 @@
 [data-quality='lite'] [data-paper-drag] {
   transition: none;
 }
-[data-paused='true'] :is([data-arrival-piece], .paper-invite) {
-  animation-play-state: paused;
-}
 @media (prefers-reduced-motion: reduce) {
   :is([data-arrival-piece], .paper-invite) {
     opacity: 1;

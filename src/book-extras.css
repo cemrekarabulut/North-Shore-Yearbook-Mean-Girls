@@ -494,12 +494,6 @@
 .desk[data-wednesday='true'] .graph-leaf svg {
   color: #4a273b;
 }
-[data-paused='true'],
-[data-paused='true'] *,
-[data-paused='true'] *::before,
-[data-paused='true'] *::after {
-  animation-play-state: paused !important;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .paper-confetti,

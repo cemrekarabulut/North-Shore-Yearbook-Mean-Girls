@@ -35,3 +35,28 @@ All three transitions were below the 50 FPS target at p95. The forward turn regi
 4. When trying to reproduce a personal stutter, keep the tab in the foreground and record the motion setting, browser, viewport and device pixel ratio. Paste the JSON into the conversation. If the clipboard is unavailable, copy the text under **Report JSON** instead.
 
 The HUD is lazy-loaded in development and is omitted from the production output. Unsupported observer types appear as a dash. The frame sampler skips hidden-tab intervals.
+
+## Milestone 2. Leaf activity and animation loops
+
+The Reader enables its visible live leaves through `data-active`. One CSS layer pauses the leaf, its decorations and descendants when that flag is false. Forecast canvas and the clock, Friendship playback, scene tours and the existing End credits timer subscribe to the same activity. The fade and the turning paper keep their own timing. Turning copies use settled CSS and keep their paper dimensions. Inactive live leaves with measured dimensions use `content-visibility: auto` with those measurements as their starting intrinsic size. [Intrinsic size behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/contain-intrinsic-size)
+
+Contents uses a static border and a rotating highlight on keyboard focus or hover in Full. Party passes and Film Reel use moving texture layers. Crown shards and the trophy use painted highlights. `crown-crack` and `draw-target` finish once and retain their last stroke frame. The Node test parses the project CSS and checks the animated properties of each declared infinite keyframe sequence.
+
+The following is **M1 → A (central activity) → B (loop changes)**. The same Full mode scenarios ran at 1363 × 936 CSS px, DPR 1, on the Chromium development preview. See the preceding section for collection details.
+
+| Scenario | FPS at p95 | Long tasks ≥50 ms | Long frames | CLS | Non-compositor peak |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Contents | 59.5 → 59.9 → 59.9 | 0 → 0 → 1 | 0 → 0 → 3 | 0.0044 → 0.0044 → 0.0061 | 0 → 0 → 0 |
+| Spring Fling | 59.5 → 59.9 → 59.9 | 0 → 0 → 0 | 0 → 0 → 0 | 0.0208 → 0.0208 → 0.0000 | 0 → 0 → 0 |
+| Forecast | 59.5 → 59.9 → 59.9 | 0 → 0 → 2 | 1 → 1 → 2 | 0.0387 → 0.0387 → 0.0384 | 0 → 0 → 0 |
+| Lunch Table | 59.9 → 59.9 → 59.5 | 0 → 0 → 0 | 0 → 1 → 0 | 0.0115 → 0.0362 → 0.0115 | 1 → 1 → 0 |
+| Faculty | 59.5 → 59.9 → 59.9 | 0 → 0 → 0 | 0 → 0 → 0 | 0.0046 → 0.0042 → 0.0042 | 1 → 1 → 1 |
+| Friendship Threads | 59.5 → 59.9 → 59.9 | 0 → 0 → 0 | 0 → 0 → 0 | 0.0042 → 0.0042 → 0.0042 | 2 → 2 → 2 |
+| End credits | 30.0 → 59.9 → 59.9 | 0 → 0 → 2 | 1 → 1 → 2 | 0.0740 → 0.0148 → 0.0141 | 0 → 0 → 0 |
+| Forward · Art Freaks → Faculty | 29.9 → 29.9 → 30.0 | 0 → 0 → 0 | 1 → 1 → 0 | 0.0000 → 0.0000 → 0.0000 | 1 → 0 → 0 |
+| Back · Forecast → Lunch Table Trial | 29.9 → 1.0 → 30.0 | 0 → 0 → 0 | 0 → 0 → 0 | 0.0000 → 0.0000 → 0.0000 | 1 → 0 → 0 |
+| Jump · Contents → Spring Fling | 30.1 → 59.5 → 30.0 | 0 → 0 → 0 | 0 → 0 → 0 | 0.4014 → 0.4014 → 0.4014 | 0 → 0 → 0 |
+
+The three Full turns still measured about 30 FPS at p95 in B. One short A sample registered a roughly one-second gap on the backward turn even though no long tasks were reported. The short transition windows can vary substantially on this preview. The Contents to Spring Fling jump again shifted by 0.4014 at commit. All sampled Calm spreads reported zero running non-compositor loops. Browser checks also confirmed the inactive live leaves and canvas-free faces during a frozen turn, a single active leaf at 390 CSS px on either side, and quiz border focus, Reel marquee and crown interactions.
+
+[After A JSON](measurements/v27-after-activity.json) · [After B JSON](measurements/v27-after-motion.json) · [Calm inventories](measurements/v27-motion-calm.json)

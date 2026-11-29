@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T13:51:51.682Z",
+  "generatedAt": "2026-11-29T17:51:45.155Z",
   "stacks": {
     "framer-motion": "^14.14.0",
     "react": "^19.3.1",
@@ -10,40 +10,40 @@
   },
   "node": "v24.22.3",
   "tests": {
-    "total": 120,
-    "passed": 120,
+    "total": 123,
+    "passed": 123,
     "failed": 0,
-    "files": 31
+    "files": 32
   },
   "bundle": {
     "initialJs": {
-      "rawKb": 300.4,
-      "gzipKb": 98.8
+      "rawKb": 300.5,
+      "gzipKb": 98.9
     },
     "initialCss": {
-      "rawKb": 73.9,
-      "gzipKb": 19.5
+      "rawKb": 74.3,
+      "gzipKb": 19.6
     },
     "allJs": {
-      "rawKb": 680.9,
-      "gzipKb": 235.7
+      "rawKb": 682,
+      "gzipKb": 236.2
     },
     "chunks": 55,
     "largest": [
       {
-        "file": "index-DAmuOr8m.js",
-        "rawKb": 300.4,
-        "gzipKb": 98.8,
+        "file": "index-BT36eBFE.js",
+        "rawKb": 300.5,
+        "gzipKb": 98.9,
         "initial": true
       },
       {
-        "file": "features-animation-C-7vTANk.js",
+        "file": "features-animation-YWX-2aAE.js",
         "rawKb": 88.7,
         "gzipKb": 32.3,
         "initial": false
       },
       {
-        "file": "BurnBook-Degb5Nfu.js",
+        "file": "BurnBook-Dr4rqQJh.js",
         "rawKb": 54.6,
         "gzipKb": 17.6,
         "initial": false
@@ -55,9 +55,9 @@
         "initial": false
       },
       {
-        "file": "Forecast-CM2dh2jp.js",
-        "rawKb": 20.5,
-        "gzipKb": 8.3,
+        "file": "Forecast-BLNq_t3y.js",
+        "rawKb": 19.9,
+        "gzipKb": 8.2,
         "initial": false
       }
     ]

@@ -1,4 +1,4 @@
-import { useStill } from '../book/stillMode'
+import { useActiveLeaf, useStill } from '../book/stillMode'
 import { LeafFrame } from '../book/LeafFrame'
 import { useEffect, useRef, useState } from 'react'
 import { useStyle } from '../extras/Style'
@@ -22,19 +22,19 @@ const credits = [
 
 export default function EndCredits() {
   const still = useStill()
+  const visible = useActiveLeaf(0)
   const { calm, found, collectPostCredit } = useStyle()
   const [paused, setPaused] = useState(false)
   const [opened, setOpened] = useState(false)
   const [ended, setEnded] = useState(false)
   const roll = useRef(null)
   useEffect(() => {
-    if (still || calm || paused || ended) return
+    if (still || calm || paused || ended || !visible) return
     const node = roll.current
     const timer = setInterval(() => {
       if (
         !node ||
         document.hidden ||
-        node.closest('.leaf')?.dataset.paused === 'true' ||
         node.matches(':focus-within, :hover') ||
         !node.clientHeight
       )
@@ -44,7 +44,7 @@ export default function EndCredits() {
       else node.scrollTop += 1
     }, 38)
     return () => clearInterval(timer)
-  }, [still, calm, paused, ended])
+  }, [still, calm, paused, ended, visible])
   return (
     <>
       <LeafFrame index={0} className="credits-screen">

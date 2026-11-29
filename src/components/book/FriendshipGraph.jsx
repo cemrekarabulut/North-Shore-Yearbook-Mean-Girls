@@ -1,6 +1,6 @@
-import { useStill } from '../book/stillMode'
+import { useActiveLeaf, useStill } from '../book/stillMode'
 import { BookTitle } from '../extras/Title'
-import { useState, useEffect, useRef, useContext } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import { Link } from 'react-router-dom'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import {
@@ -90,7 +90,7 @@ function yarn(a, b, type) {
 }
 export function FriendshipGraph() {
   const still = useStill()
-  const ref = useRef(null)
+  const active = useActiveLeaf()
   const [minute, setMinute] = useState(0),
     [play, setPlay] = useState(false)
   const reduced = useReducedMotion(),
@@ -103,19 +103,12 @@ export function FriendshipGraph() {
     setPlay(false)
   }
   useEffect(() => {
-    if (!play || still) return
+    if (!play || still || !active) return
     const timer = setInterval(() => {
-      if (
-        document.hidden ||
-        !Array.from(ref.current?.parentElement.children || []).some(
-          (el) => el.dataset.paused !== 'true' && el.getClientRects().length,
-        )
-      )
-        return
       setMinute((m) => Math.min(97, m + 1))
     }, 450)
     return () => clearInterval(timer)
-  }, [play, still])
+  }, [play, still, active])
   useEffect(() => {
     if (minute === 97) setPlay(false)
   }, [minute])
@@ -128,7 +121,7 @@ export function FriendshipGraph() {
   )
   return (
     <>
-      <SceneLeaf index={0} theme="board" leafRef={ref}>
+      <SceneLeaf index={0} theme="board">
         <BookTitle as="h1">
           Friendship Threads
         </BookTitle>

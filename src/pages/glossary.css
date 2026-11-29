@@ -379,9 +379,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.dictionary[data-paused='true'] :is(.dictionary-daily, .dictionary-empty svg) {
-  animation-play-state: paused;
-}
 .desk[data-quality='lite']
   .dictionary
   :is(

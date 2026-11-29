@@ -188,9 +188,6 @@
     }
   }
 }
-:is([data-paused='true'], [data-still='true']) .yearbook-egg::after {
-  animation-play-state: paused;
-}
 [data-quality='lite'] .yearbook-egg,
 [data-quality='lite'] .yearbook-egg > *,
 [data-quality='lite'] .yearbook-egg[data-found='false']::after,

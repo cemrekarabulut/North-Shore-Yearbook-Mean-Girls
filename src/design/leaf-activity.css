@@ -1,0 +1,21 @@
+@layer activity {
+  .leaf {
+    contain: layout paint style;
+  }
+
+  /* Only measured live leaves can be skipped without changing the layout box. */
+  .leaf[data-active='false'][data-measured] {
+    content-visibility: auto;
+    contain-intrinsic-size: auto var(--leaf-width) auto var(--leaf-height);
+  }
+
+  /* Pseudo-elements must have their own selector, outside :is(). */
+  :is(.leaf:not([data-active='true']), [data-paused='true']),
+  :is(.leaf:not([data-active='true']), [data-paused='true']) *,
+  :is(.leaf:not([data-active='true']), [data-paused='true'])::before,
+  :is(.leaf:not([data-active='true']), [data-paused='true'])::after,
+  :is(.leaf:not([data-active='true']), [data-paused='true']) *::before,
+  :is(.leaf:not([data-active='true']), [data-paused='true']) *::after {
+    animation-play-state: paused !important;
+  }
+}

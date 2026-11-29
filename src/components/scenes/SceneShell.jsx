@@ -1,3 +1,4 @@
+import { useActiveLeaf } from '../book/stillMode'
 import { LeafFrame } from '../book/LeafFrame'
 import { useContext, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
@@ -12,23 +13,15 @@ export function useTour(count, still, seconds = 5) {
   const { quality } = useContext(QualityContext)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
+  const visible = useActiveLeaf()
   const active = playing && !still && !reduced && quality !== 'lite'
   useEffect(() => {
-    if (!active) return
+    if (!active || !visible) return
     const timer = setInterval(() => {
-      const leaves = ref.current?.parentElement?.children
-      if (
-        document.hidden ||
-        !leaves ||
-        !Array.from(leaves).some(
-          (el) => el.dataset.paused !== 'true' && el.getClientRects().length,
-        )
-      )
-        return
       setIndex((n) => (n + 1) % count)
     }, seconds * 1000)
     return () => clearInterval(timer)
-  }, [active, count, seconds])
+  }, [active, count, seconds, visible])
   function select(n) {
     setIndex(n)
     setPlaying(false)

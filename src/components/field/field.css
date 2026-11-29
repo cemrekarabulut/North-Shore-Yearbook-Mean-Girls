@@ -310,7 +310,7 @@
 }
 .crown-crack {
   stroke-dasharray: 1;
-  animation: crown-crack 7s infinite;
+  animation: crown-crack 7s both;
 }
 .fling-shard {
   position: absolute;
@@ -318,7 +318,9 @@
   left: 49%;
   width: 12px;
   height: 18px;
-  background: linear-gradient(120deg, #fbf1c6, #d7a54b 55%, #fbe79c);
+  background:
+    radial-gradient(at 25% 22%, #fffbd6 0, transparent 56%),
+    linear-gradient(120deg, #fbf1c6, #d7a54b 55%, #fbe79c);
   clip-path: polygon(10% 0, 100% 30%, 44% 100%);
   transform: translate(var(--x), var(--y)) rotate(var(--turn));
   animation: shard-flight 7s infinite;
@@ -367,7 +369,6 @@
   90% {
     opacity: 1;
     transform: translate(var(--x), var(--y)) rotate(var(--turn));
-    filter: brightness(1.45);
   }
   100% {
     opacity: 0;

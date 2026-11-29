@@ -1,0 +1,1853 @@
+{
+  "full": [
+    {
+      "name": "contents",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "contents:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 59.51790496974506,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 1
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0.0043759490305340185,
+          "maxShift": 0.0043759490305340185,
+          "animations": {
+            "running": 12,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 0,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [
+            {
+              "at": 479.6000000000349,
+              "phase": "idle",
+              "value": 0.0043759490305340185,
+              "sources": [
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            }
+          ],
+          "images": {
+            "count": 16,
+            "rgbaBytes": 149392
+          }
+        },
+        "spreads": {
+          "contents:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 59.51790496974506,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 1
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.0043759490305340185,
+            "maxShift": 0.0043759490305340185,
+            "animations": {
+              "running": 12,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 479.6000000000349,
+                "phase": "idle",
+                "value": 0.0043759490305340185,
+                "sources": [
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              }
+            ],
+            "images": {
+              "count": 16,
+              "rgbaBytes": 149392,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/plastics/group/df94bce03866-480.webp",
+                  "width": 64,
+                  "height": 43
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/art-freaks/group/a6136c408013-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/faculty/group/a3d1c02a198c-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/george-house/group/5f463942716b-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/aaron/group/a68434ad5124-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/the-guys/group/30f80d122266-192.webp",
+                  "width": 64,
+                  "height": 42
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-invite/01/fc9ce647400c-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/halloween/arrival/b65e9ad1eb86-192.webp",
+                  "width": 64,
+                  "height": 48
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/winter/stage/76f9e3329a65-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/on-stage/eb7058b60031-192.webp",
+                  "width": 64,
+                  "height": 48
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/pink/group/2a5e41fd89d8-192.webp",
+                  "width": 64,
+                  "height": 33
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-invite/06/3934ec5e4049-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-480.webp",
+                  "width": 38,
+                  "height": 38
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+                  "width": 38,
+                  "height": 54
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+                  "width": 38,
+                  "height": 55
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/cady-heron/portrait/fbc38e72c92a-192.webp",
+                  "width": 38,
+                  "height": 51
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    },
+    {
+      "name": "spring-fling",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "spring-fling:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 60.01500375093773,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0.020783220667867253,
+          "maxShift": 0.020783220667867253,
+          "animations": {
+            "running": 2,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 0,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [
+            {
+              "at": 565.4000000000233,
+              "phase": "idle",
+              "value": 0.020783220667867253,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > small.prom-credit"
+              ]
+            }
+          ],
+          "images": {
+            "count": 7,
+            "rgbaBytes": 1430796
+          }
+        },
+        "spreads": {
+          "spring-fling:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 60.01500375093773,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.020783220667867253,
+            "maxShift": 0.020783220667867253,
+            "animations": {
+              "running": 2,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 565.4000000000233,
+                "phase": "idle",
+                "value": 0.020783220667867253,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > small.prom-credit"
+                ]
+              }
+            ],
+            "images": {
+              "count": 7,
+              "rgbaBytes": 1430796,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/on-stage/eb7058b60031-480.webp",
+                  "width": 405,
+                  "height": 303
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/crowd/1a4e38b15f1e-480.webp",
+                  "width": 430,
+                  "height": 288
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-192.webp",
+                  "width": 132,
+                  "height": 132
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+                  "width": 132,
+                  "height": 189
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+                  "width": 132,
+                  "height": 191
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 132,
+                  "height": 163
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 132,
+                  "height": 167
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    },
+    {
+      "name": "forecast",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "forecast:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 60.0120024004801,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 1,
+          "cls": 0.038732108397330156,
+          "maxShift": 0.021023802653802916,
+          "animations": {
+            "running": 16,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 0,
+          "peakNonCompositorLoops": 0,
+          "entries": [
+            {
+              "at": 526.7999999999884,
+              "phase": "idle",
+              "type": "long-animation-frame",
+              "duration": 970.2999999999884,
+              "blocking": 0
+            }
+          ],
+          "shifts": [
+            {
+              "at": 469.19999999995343,
+              "phase": "idle",
+              "value": 0.0043759490305340185,
+              "sources": [
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            },
+            {
+              "at": 518.5,
+              "phase": "idle",
+              "value": 0.021023802653802916,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > p.forecast-advice"
+              ]
+            },
+            {
+              "at": 1496.5999999999767,
+              "phase": "idle",
+              "value": 0.013332356712993224,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > h2.printed-title",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > div.forecast-tools:nth-of-type(3)",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > p.forecast-advice",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > a.forecast-credit"
+              ]
+            }
+          ],
+          "images": {
+            "count": 1,
+            "rgbaBytes": 128104
+          }
+        },
+        "spreads": {
+          "forecast:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 60.0120024004801,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 1,
+            "cls": 0.038732108397330156,
+            "maxShift": 0.021023802653802916,
+            "animations": {
+              "running": 16,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [
+              {
+                "at": 526.7999999999884,
+                "phase": "idle",
+                "type": "long-animation-frame",
+                "duration": 970.2999999999884,
+                "blocking": 0
+              }
+            ],
+            "shifts": [
+              {
+                "at": 469.19999999995343,
+                "phase": "idle",
+                "value": 0.0043759490305340185,
+                "sources": [
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              },
+              {
+                "at": 518.5,
+                "phase": "idle",
+                "value": 0.021023802653802916,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > p.forecast-advice"
+                ]
+              },
+              {
+                "at": 1496.5999999999767,
+                "phase": "idle",
+                "value": 0.013332356712993224,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > h2.printed-title",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > div.forecast-tools:nth-of-type(3)",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > p.forecast-advice",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > a.forecast-credit"
+                ]
+              }
+            ],
+            "images": {
+              "count": 1,
+              "rgbaBytes": 128104,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-invite/06/3934ec5e4049-256.webp",
+                  "width": 239,
+                  "height": 134
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    },
+    {
+      "name": "lunch-table",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "lunch-table:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 59.026069847515984,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 1
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 1,
+          "cls": 0.03615009596278417,
+          "maxShift": 0.031774146932250155,
+          "animations": {
+            "running": 10,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 1,
+          "peakNonCompositorLoops": 0,
+          "entries": [
+            {
+              "at": 512.2000000000116,
+              "phase": "idle",
+              "type": "long-animation-frame",
+              "duration": 997.2999999999884,
+              "blocking": 0
+            }
+          ],
+          "shifts": [
+            {
+              "at": 480.8999999999651,
+              "phase": "idle",
+              "value": 0.0043759490305340185,
+              "sources": [
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            },
+            {
+              "at": 511,
+              "phase": "idle",
+              "value": 0.031774146932250155,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > div.lunch-pass:nth-of-type(3)",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > section.clip-insert",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > div.refusal-drop:nth-of-type(2) > ol.paper-film-strip > li:nth-of-type(5)",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > button.yearbook-egg"
+              ]
+            }
+          ],
+          "images": {
+            "count": 8,
+            "rgbaBytes": 416416
+          }
+        },
+        "spreads": {
+          "lunch-table:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 59.026069847515984,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 1
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 1,
+            "cls": 0.03615009596278417,
+            "maxShift": 0.031774146932250155,
+            "animations": {
+              "running": 10,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 1,
+            "peakNonCompositorLoops": 0,
+            "entries": [
+              {
+                "at": 512.2000000000116,
+                "phase": "idle",
+                "type": "long-animation-frame",
+                "duration": 997.2999999999884,
+                "blocking": 0
+              }
+            ],
+            "shifts": [
+              {
+                "at": 480.8999999999651,
+                "phase": "idle",
+                "value": 0.0043759490305340185,
+                "sources": [
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              },
+              {
+                "at": 511,
+                "phase": "idle",
+                "value": 0.031774146932250155,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > div.lunch-pass:nth-of-type(3)",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > section.clip-insert",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > div.refusal-drop:nth-of-type(2) > ol.paper-film-strip > li:nth-of-type(5)",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > button.yearbook-egg"
+                ]
+              }
+            ],
+            "images": {
+              "count": 8,
+              "rgbaBytes": 416416,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/cady-heron/portrait/fbc38e72c92a-192.webp",
+                  "width": 64,
+                  "height": 87
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 60,
+                  "height": 74
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-192.webp",
+                  "width": 60,
+                  "height": 60
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-refusal/01/c295a59dfda2-256.webp",
+                  "width": 180,
+                  "height": 101
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-refusal/02/860dd77375b1-192.webp",
+                  "width": 179,
+                  "height": 101
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-refusal/03/0739112154c7-192.webp",
+                  "width": 179,
+                  "height": 101
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-refusal/04/cfc39feb1ca6-192.webp",
+                  "width": 179,
+                  "height": 101
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-refusal/06/a585533d7f94-192.webp",
+                  "width": 179,
+                  "height": 101
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    },
+    {
+      "name": "faculty",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "faculty:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 60.0120024004801,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0.004169259197108456,
+          "maxShift": 0.004169259197108456,
+          "animations": {
+            "running": 4,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 1,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [
+            {
+              "at": 448.79999999998836,
+              "phase": "idle",
+              "value": 0.004169259197108456,
+              "sources": [
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            }
+          ],
+          "images": {
+            "count": 3,
+            "rgbaBytes": 364820
+          }
+        },
+        "spreads": {
+          "faculty:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 60.0120024004801,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.004169259197108456,
+            "maxShift": 0.004169259197108456,
+            "animations": {
+              "running": 4,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 1,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 448.79999999998836,
+                "phase": "idle",
+                "value": 0.004169259197108456,
+                "sources": [
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              }
+            ],
+            "images": {
+              "count": 3,
+              "rgbaBytes": 364820,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/faculty/group/a3d1c02a198c-400.webp",
+                  "width": 365,
+                  "height": 205
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/sharon-norbury/portrait/597fd400fdb3-192.webp",
+                  "width": 105,
+                  "height": 78
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/ron-duvall/portrait/8e5cbb33df62-192.webp",
+                  "width": 105,
+                  "height": 78
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    },
+    {
+      "name": "friendship",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "friendship:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 60.01200240048009,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0.0042037075026793835,
+          "maxShift": 0.0042037075026793835,
+          "animations": {
+            "running": 8,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 2,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [
+            {
+              "at": 479.5,
+              "phase": "idle",
+              "value": 0.0042037075026793835,
+              "sources": [
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            }
+          ],
+          "images": {
+            "count": 7,
+            "rgbaBytes": 1305600
+          }
+        },
+        "spreads": {
+          "friendship:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 60.01200240048009,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.0042037075026793835,
+            "maxShift": 0.0042037075026793835,
+            "animations": {
+              "running": 8,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 2,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 479.5,
+                "phase": "idle",
+                "value": 0.0042037075026793835,
+                "sources": [
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              }
+            ],
+            "images": {
+              "count": 7,
+              "rgbaBytes": 1305600,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/cady-heron/portrait/fbc38e72c92a-192.webp",
+                  "width": 192,
+                  "height": 262
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-192.webp",
+                  "width": 192,
+                  "height": 192
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+                  "width": 192,
+                  "height": 276
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+                  "width": 192,
+                  "height": 279
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/aaron-samuels/portrait/92d4a0f1adc4-192.webp",
+                  "width": 192,
+                  "height": 209
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 192,
+                  "height": 238
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 192,
+                  "height": 244
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    },
+    {
+      "name": "end-credits",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "end-credits:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 120,
+            "fps": 60.01500375093774,
+            "fpsAtP95": 59.880239520957105,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000273,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 1,
+          "cls": 0.014842884007873843,
+          "maxShift": 0.010466934977339824,
+          "animations": {
+            "running": 4,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 0,
+          "peakNonCompositorLoops": 0,
+          "entries": [
+            {
+              "at": 507.80000000004657,
+              "phase": "idle",
+              "type": "long-animation-frame",
+              "duration": 995.1999999999534,
+              "blocking": 0
+            }
+          ],
+          "shifts": [
+            {
+              "at": 467.5,
+              "phase": "idle",
+              "value": 0.0043759490305340185,
+              "sources": [
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            },
+            {
+              "at": 1501.9000000000233,
+              "phase": "idle",
+              "value": 0.010466934977339824,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > div.credits-roll",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > section.credit-card:nth-of-type(2)",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > button.credits-ticket-button",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > section.credit-card:nth-of-type(3)",
+                "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > h1"
+              ]
+            }
+          ],
+          "images": {
+            "count": 1,
+            "rgbaBytes": 124800
+          }
+        },
+        "spreads": {
+          "end-credits:0": {
+            "frames": {
+              "samples": 120,
+              "fps": 60.01500375093774,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 1,
+            "cls": 0.014842884007873843,
+            "maxShift": 0.010466934977339824,
+            "animations": {
+              "running": 4,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [
+              {
+                "at": 507.80000000004657,
+                "phase": "idle",
+                "type": "long-animation-frame",
+                "duration": 995.1999999999534,
+                "blocking": 0
+              }
+            ],
+            "shifts": [
+              {
+                "at": 467.5,
+                "phase": "idle",
+                "value": 0.0043759490305340185,
+                "sources": [
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              },
+              {
+                "at": 1501.9000000000233,
+                "phase": "idle",
+                "value": 0.010466934977339824,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > div.credits-roll",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > section.credit-card:nth-of-type(2)",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > button.credits-ticket-button",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(2) > section.credit-card:nth-of-type(3)",
+                  "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > h1"
+                ]
+              }
+            ],
+            "images": {
+              "count": 1,
+              "rgbaBytes": 124800,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/tmdb-logo.svg",
+                  "width": 208,
+                  "height": 150
+                }
+              ]
+            }
+          }
+        },
+        "turns": []
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "name": "forward",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "faculty:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 12,
+            "fps": 60.03001500750386,
+            "fpsAtP95": 59.88023952095548,
+            "p50": 16.699999999999818,
+            "p95": 16.700000000000728,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0.02946896527633376,
+          "maxShift": 0.02946896527633376,
+          "animations": {
+            "running": 5,
+            "nonCompositor": 1,
+            "nonCompositorLoops": 0,
+            "top": [
+              {
+                "selector": "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > div.staff-board > svg:nth-of-type(2) > path.staff-curve:nth-of-type(2)",
+                "name": "write-staff",
+                "iterations": 1,
+                "properties": [
+                  "strokeDashoffset"
+                ]
+              }
+            ]
+          },
+          "peakNonCompositor": 1,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [
+            {
+              "at": 1396.5,
+              "phase": "idle",
+              "value": 0.02946896527633376,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1)",
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            }
+          ],
+          "images": {
+            "count": 3,
+            "rgbaBytes": 364508
+          }
+        },
+        "spreads": {
+          "art-freaks:0": {
+            "frames": {
+              "samples": 3,
+              "fps": 60.12024048096181,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.59999999999991,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 1,
+            "cls": 0,
+            "maxShift": 0,
+            "animations": {
+              "running": 17,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [
+              {
+                "at": 46.70000000001164,
+                "phase": "idle",
+                "type": "long-animation-frame",
+                "duration": 53,
+                "blocking": 0
+              }
+            ],
+            "shifts": [],
+            "images": {
+              "count": 4,
+              "rgbaBytes": 574160,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/art-freaks/group/a6136c408013-400.webp",
+                  "width": 374,
+                  "height": 210
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/props/art-freaks.webp",
+                  "width": 200,
+                  "height": 200
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 100,
+                  "height": 123
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 100,
+                  "height": 127
+                }
+              ]
+            }
+          },
+          "faculty:0": {
+            "frames": {
+              "samples": 12,
+              "fps": 60.03001500750386,
+              "fpsAtP95": 59.88023952095548,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000728,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.02946896527633376,
+            "maxShift": 0.02946896527633376,
+            "animations": {
+              "running": 5,
+              "nonCompositor": 1,
+              "nonCompositorLoops": 0,
+              "top": [
+                {
+                  "selector": "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > div.staff-board > svg:nth-of-type(2) > path.staff-curve:nth-of-type(2)",
+                  "name": "write-staff",
+                  "iterations": 1,
+                  "properties": [
+                    "strokeDashoffset"
+                  ]
+                }
+              ]
+            },
+            "peakNonCompositor": 1,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 1396.5,
+                "phase": "idle",
+                "value": 0.02946896527633376,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1)",
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              }
+            ],
+            "images": {
+              "count": 3,
+              "rgbaBytes": 364508,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/faculty/group/a3d1c02a198c-480.webp",
+                  "width": 365,
+                  "height": 205
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/sharon-norbury/portrait/597fd400fdb3-480.webp",
+                  "width": 104,
+                  "height": 78
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/ron-duvall/portrait/8e5cbb33df62-192.webp",
+                  "width": 105,
+                  "height": 78
+                }
+              ]
+            }
+          }
+        },
+        "turns": [
+          {
+            "from": "art-freaks:0",
+            "to": "faculty:0",
+            "kind": "flip",
+            "direction": "forward",
+            "phaseTimes": {
+              "flip-prep": 57.899999999965075,
+              "flip-run": 113,
+              "flip-commit": 975.8999999999651
+            },
+            "completedAt": 1395.399999999965,
+            "frames": {
+              "samples": 20,
+              "fps": 14.817009927396649,
+              "fpsAtP95": 29.94011976047937,
+              "p50": 16.699999999999818,
+              "p95": 33.399999999999636,
+              "over33": 2
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 1,
+            "cls": 0,
+            "maxShift": 0,
+            "animations": {
+              "running": 2,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [
+              {
+                "at": 378.29999999998836,
+                "phase": "flip-run",
+                "type": "long-animation-frame",
+                "duration": 1021.2000000000116,
+                "blocking": 0
+              }
+            ],
+            "shifts": [],
+            "images": {
+              "count": 11,
+              "rgbaBytes": 1512828,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/art-freaks/group/a6136c408013-400.webp",
+                  "width": 374,
+                  "height": 210
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/props/art-freaks.webp",
+                  "width": 200,
+                  "height": 200
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 100,
+                  "height": 123
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 100,
+                  "height": 127
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/art-freaks/group/a6136c408013-400.webp",
+                  "width": 374,
+                  "height": 210
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/props/art-freaks.webp",
+                  "width": 200,
+                  "height": 200
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/sharon-norbury/portrait/597fd400fdb3-480.webp",
+                  "width": 104,
+                  "height": 78
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/ron-duvall/portrait/8e5cbb33df62-192.webp",
+                  "width": 105,
+                  "height": 78
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 100,
+                  "height": 123
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 100,
+                  "height": 127
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/faculty/group/a3d1c02a198c-480.webp",
+                  "width": 365,
+                  "height": 205
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "backward",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "rulebook:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 0,
+            "fps": null,
+            "fpsAtP95": null,
+            "p50": null,
+            "p95": null,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0.4669096345889431,
+          "maxShift": 0.4669096345889431,
+          "animations": {
+            "running": 10,
+            "nonCompositor": 1,
+            "nonCompositorLoops": 0,
+            "top": [
+              {
+                "selector": "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > div.hint-reserve:nth-of-type(3) > svg.hint-arrow > path",
+                "name": "hint-arrow",
+                "iterations": 1,
+                "properties": [
+                  "strokeDashoffset"
+                ]
+              }
+            ]
+          },
+          "peakNonCompositor": 1,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [
+            {
+              "at": 1517.0999999999767,
+              "phase": "idle",
+              "value": 0.4669096345889431,
+              "sources": [
+                "#book-content > section.reader > div.spread:nth-of-type(1)",
+                "#root > div.desk > div.volume:nth-of-type(2)"
+              ]
+            }
+          ],
+          "images": {
+            "count": 1,
+            "rgbaBytes": 368720
+          }
+        },
+        "spreads": {
+          "forecast:0": {
+            "frames": {
+              "samples": 4,
+              "fps": 26.666666666666668,
+              "fpsAtP95": 14.992503748125875,
+              "p50": 33.29999999999973,
+              "p95": 66.70000000000027,
+              "over33": 3
+            },
+            "longTasks": 1,
+            "longAnimationFrames": 1,
+            "cls": 0,
+            "maxShift": 0,
+            "animations": {
+              "running": 16,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [
+              {
+                "at": 105.70000000001164,
+                "phase": "idle",
+                "type": "longtask",
+                "duration": 54
+              },
+              {
+                "at": 82.09999999997672,
+                "phase": "idle",
+                "type": "long-animation-frame",
+                "duration": 84.70000000001164,
+                "blocking": 8.9
+              }
+            ],
+            "shifts": [],
+            "images": {
+              "count": 1,
+              "rgbaBytes": 128104,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-invite/06/3934ec5e4049-256.webp",
+                  "width": 239,
+                  "height": 134
+                }
+              ]
+            }
+          },
+          "rulebook:0": {
+            "frames": {
+              "samples": 0,
+              "fps": null,
+              "fpsAtP95": null,
+              "p50": null,
+              "p95": null,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.4669096345889431,
+            "maxShift": 0.4669096345889431,
+            "animations": {
+              "running": 10,
+              "nonCompositor": 1,
+              "nonCompositorLoops": 0,
+              "top": [
+                {
+                  "selector": "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > div.hint-reserve:nth-of-type(3) > svg.hint-arrow > path",
+                  "name": "hint-arrow",
+                  "iterations": 1,
+                  "properties": [
+                    "strokeDashoffset"
+                  ]
+                }
+              ]
+            },
+            "peakNonCompositor": 1,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 1517.0999999999767,
+                "phase": "idle",
+                "value": 0.4669096345889431,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1)",
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              }
+            ],
+            "images": {
+              "count": 1,
+              "rgbaBytes": 368720,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/pink/group/2a5e41fd89d8-480.webp",
+                  "width": 419,
+                  "height": 220
+                }
+              ]
+            }
+          }
+        },
+        "turns": [
+          {
+            "from": "forecast:0",
+            "to": "rulebook:0",
+            "kind": "flip",
+            "direction": "backward",
+            "phaseTimes": {
+              "flip-prep": 160.20000000001164,
+              "flip-run": 257.0999999999767,
+              "flip-commit": 1098.7000000000116
+            },
+            "completedAt": 1515.899999999965,
+            "frames": {
+              "samples": 18,
+              "fps": 13.17426626655932,
+              "fpsAtP95": 0.9837678307919331,
+              "p50": 16.699999999999818,
+              "p95": 1016.5,
+              "over33": 4
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0,
+            "maxShift": 0,
+            "animations": {
+              "running": 1,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [],
+            "images": {
+              "count": 1,
+              "rgbaBytes": 368720,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/pink/group/2a5e41fd89d8-480.webp",
+                  "width": 419,
+                  "height": 220
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "jump",
+      "report": {
+        "support": {
+          "long-animation-frame": true,
+          "longtask": true,
+          "layout-shift": true
+        },
+        "viewport": {
+          "width": 1363,
+          "height": 936,
+          "dpr": 1
+        },
+        "quality": "cinematic",
+        "current": {
+          "spread": "spring-fling:0",
+          "phase": "idle",
+          "frames": {
+            "samples": 0,
+            "fps": null,
+            "fpsAtP95": null,
+            "p50": null,
+            "p95": null,
+            "over33": 0
+          },
+          "longTasks": 0,
+          "longAnimationFrames": 0,
+          "cls": 0,
+          "maxShift": 0,
+          "animations": {
+            "running": 2,
+            "nonCompositor": 0,
+            "nonCompositorLoops": 0,
+            "top": []
+          },
+          "peakNonCompositor": 0,
+          "peakNonCompositorLoops": 0,
+          "entries": [],
+          "shifts": [],
+          "images": {
+            "count": 7,
+            "rgbaBytes": 1430796
+          }
+        },
+        "spreads": {
+          "contents:0": {
+            "frames": {
+              "samples": 29,
+              "fps": 60.01655629139075,
+              "fpsAtP95": 59.880239520957105,
+              "p50": 16.699999999999818,
+              "p95": 16.700000000000273,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0,
+            "maxShift": 0,
+            "animations": {
+              "running": 12,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [],
+            "images": {
+              "count": 16,
+              "rgbaBytes": 149392,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/plastics/group/df94bce03866-480.webp",
+                  "width": 64,
+                  "height": 43
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/art-freaks/group/a6136c408013-400.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/faculty/group/a3d1c02a198c-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/george-house/group/5f463942716b-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/aaron/group/a68434ad5124-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/the-guys/group/30f80d122266-192.webp",
+                  "width": 64,
+                  "height": 42
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-invite/01/fc9ce647400c-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/halloween/arrival/b65e9ad1eb86-192.webp",
+                  "width": 64,
+                  "height": 48
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/winter/stage/76f9e3329a65-192.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/on-stage/eb7058b60031-192.webp",
+                  "width": 64,
+                  "height": 48
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/pink/group/2a5e41fd89d8-192.webp",
+                  "width": 64,
+                  "height": 33
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/lunch-invite/06/3934ec5e4049-256.webp",
+                  "width": 64,
+                  "height": 36
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-480.webp",
+                  "width": 38,
+                  "height": 38
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+                  "width": 38,
+                  "height": 54
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+                  "width": 38,
+                  "height": 55
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/cady-heron/portrait/fbc38e72c92a-192.webp",
+                  "width": 38,
+                  "height": 51
+                }
+              ]
+            }
+          },
+          "spring-fling:0": {
+            "frames": {
+              "samples": 0,
+              "fps": null,
+              "fpsAtP95": null,
+              "p50": null,
+              "p95": null,
+              "over33": 0
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0,
+            "maxShift": 0,
+            "animations": {
+              "running": 2,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [],
+            "images": {
+              "count": 7,
+              "rgbaBytes": 1430796,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/on-stage/eb7058b60031-480.webp",
+                  "width": 405,
+                  "height": 303
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/crowd/1a4e38b15f1e-480.webp",
+                  "width": 430,
+                  "height": 288
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-480.webp",
+                  "width": 132,
+                  "height": 132
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+                  "width": 132,
+                  "height": 189
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+                  "width": 132,
+                  "height": 191
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 132,
+                  "height": 163
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 132,
+                  "height": 167
+                }
+              ]
+            }
+          }
+        },
+        "turns": [
+          {
+            "from": "contents:0",
+            "to": "spring-fling:0",
+            "kind": "cut",
+            "direction": "jump",
+            "phaseTimes": {
+              "flip-prep": 486.1000000000349,
+              "flip-run": 570.5,
+              "flip-commit": 1291.9000000000233
+            },
+            "completedAt": 1906.9000000000233,
+            "frames": {
+              "samples": 25,
+              "fps": 17.65038124823496,
+              "fpsAtP95": 59.52380952380888,
+              "p50": 16.699999999999818,
+              "p95": 16.800000000000182,
+              "over33": 1
+            },
+            "longTasks": 0,
+            "longAnimationFrames": 0,
+            "cls": 0.4013734139465311,
+            "maxShift": 0.4013734139465311,
+            "animations": {
+              "running": 0,
+              "nonCompositor": 0,
+              "nonCompositorLoops": 0,
+              "top": []
+            },
+            "peakNonCompositor": 0,
+            "peakNonCompositorLoops": 0,
+            "entries": [],
+            "shifts": [
+              {
+                "at": 1905.8000000000466,
+                "phase": "flip-commit",
+                "value": 0.4013734139465311,
+                "sources": [
+                  "#book-content > section.reader > div.spread:nth-of-type(1)",
+                  "#root > div.desk > div.volume:nth-of-type(2)"
+                ]
+              }
+            ],
+            "images": {
+              "count": 7,
+              "rgbaBytes": 1430796,
+              "images": [
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/on-stage/eb7058b60031-480.webp",
+                  "width": 405,
+                  "height": 303
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/crowd/1a4e38b15f1e-480.webp",
+                  "width": 430,
+                  "height": 288
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-480.webp",
+                  "width": 132,
+                  "height": 132
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+                  "width": 132,
+                  "height": 189
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+                  "width": 132,
+                  "height": 191
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+                  "width": 132,
+                  "height": 163
+                },
+                {
+                  "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+                  "width": 132,
+                  "height": 167
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

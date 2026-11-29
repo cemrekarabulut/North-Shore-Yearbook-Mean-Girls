@@ -58,6 +58,7 @@
 }
 .reel-marquee {
   position: relative;
+  overflow: hidden;
   border-block: 1px solid #bf9458;
   padding: 0.8rem 1rem 1rem;
   background: linear-gradient(110deg, #541c30, #33202a);
@@ -65,8 +66,9 @@
 .reel-marquee::after {
   content: '';
   position: absolute;
-  inset: auto 0 -3px;
+  inset: auto 0 0 -14px;
   height: 5px;
+  pointer-events: none;
   background: radial-gradient(circle, #ffdc96 1.5px, transparent 2px) 0 0 / 14px
     5px;
 }
@@ -489,7 +491,7 @@
 }
 @keyframes marquee-travel {
   to {
-    background-position: 14px 0;
+    transform: translateX(14px);
   }
 }
 @keyframes projector-light {
@@ -503,9 +505,7 @@
 }
 @keyframes reel-dust {
   to {
-    background-position:
-      7px 14px,
-      9px 17px;
+    transform: translate(9px, 17px);
   }
 }
 @keyframes thread-strip {
@@ -524,23 +524,23 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .desk[data-quality='cinematic'] [data-still='false'] .reel-leaf::after {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .reel-leaf::after {
     animation: projector-light 4s ease-in-out infinite;
   }
-  .desk[data-quality='cinematic'] [data-still='false'] .reel-marquee::after {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .reel-marquee::after {
     animation: marquee-travel 1.5s linear infinite;
   }
-  .desk[data-quality='cinematic'] [data-still='false'] .reel-marquee::before {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .reel-marquee::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: -18px -10px 0;
     pointer-events: none;
     background:
       radial-gradient(circle, #ffe0aa40 1px, transparent 2px) 0 0/49px 61px,
       radial-gradient(circle, #ffe0aa25 1px, transparent 2px) 0 0/37px 53px;
     animation: reel-dust 4s ease-in-out infinite alternate;
   }
-  .desk[data-quality='cinematic'] [data-still='false'] .leader-count {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .leader-count {
     display: grid;
     position: absolute;
     right: 0.6rem;
@@ -570,34 +570,30 @@
     animation-fill-mode: forwards;
   }
   .desk[data-quality='cinematic']
-    [data-still='false']
+    .leaf-set:not([data-still])
     .reel-strip[data-multiple='true']
     .reel-strip-group {
     display: flex;
     animation: thread-strip 28s linear infinite;
   }
   .desk[data-quality='cinematic']
-    [data-still='false']
+    .leaf-set:not([data-still])
     .reel-strip[data-multiple='true']
     .reel-strip-track {
     overflow: hidden;
   }
-  .desk[data-quality='cinematic'] [data-still='false'] .reel-strip .reel-pause {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .reel-strip .reel-pause {
     display: block;
   }
-  .desk .leaf-set .reel-strip[data-paused-strip='true'] .reel-strip-group,
-  .desk .leaf-set .reel-leaf[data-paused='true'] *,
-  .desk .leaf-set .reel-leaf[data-paused='true']::after,
-  .desk .leaf-set .reel-leaf[data-paused='true'] *::before,
-  .desk .leaf-set .reel-leaf[data-paused='true'] *::after {
+  .desk .leaf-set .reel-strip[data-paused-strip='true'] .reel-strip-group {
     animation-play-state: paused !important;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .desk[data-quality='cinematic'] [data-still='false'] .reel-dvd {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .reel-dvd {
     transition: transform 0.35s;
   }
-  .desk[data-quality='cinematic'] [data-still='false'] .reel-dvd:hover {
+  .desk[data-quality='cinematic'] .leaf-set:not([data-still]) .reel-dvd:hover {
     transform: perspective(500px) rotateY(-12deg) rotateX(3deg);
   }
 }

@@ -1,4 +1,4 @@
-import { useStill } from '../book/stillMode'
+import { useActiveLeaf, useStill } from '../book/stillMode'
 import { useEffect, useReducer, useRef } from 'react'
 import { useStyle } from '../extras/Style'
 import { TvSet, WeatherOutlook } from './TvSet'
@@ -42,7 +42,8 @@ export default function Forecast() {
   const request = useRef(0)
   const cacheRef = useRef(cache)
   cacheRef.current = cache
-  const now = useVisibleMinute(!still)
+  const active = useActiveLeaf()
+  const now = useVisibleMinute(active)
   const { status, place, live, view } = office
 
   function select(next) {

@@ -251,7 +251,7 @@
     transform: translateY(-4px);
   }
 }
-:is([data-quality='lite'], [data-still='true'], [data-paused='true'])
+:is([data-quality='lite'], [data-still='true'])
   .prom-prop
   .prom-tiara {
   animation: none;
