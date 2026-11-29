@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T18:10:43.896Z",
+  "generatedAt": "2026-11-29T18:37:56.882Z",
   "stacks": {
     "framer-motion": "^14.14.0",
     "react": "^19.3.1",
@@ -31,19 +31,19 @@
     "chunks": 55,
     "largest": [
       {
-        "file": "index-BGEiubcl.js",
+        "file": "index-BQYubXwN.js",
         "rawKb": 300.7,
         "gzipKb": 99,
         "initial": true
       },
       {
-        "file": "features-animation-DoODxfGS.js",
+        "file": "features-animation-BVmHS_cU.js",
         "rawKb": 88.7,
         "gzipKb": 32.3,
         "initial": false
       },
       {
-        "file": "BurnBook-D-0yzSsP.js",
+        "file": "BurnBook-286Cy95v.js",
         "rawKb": 54.6,
         "gzipKb": 17.6,
         "initial": false
@@ -55,7 +55,7 @@
         "initial": false
       },
       {
-        "file": "Forecast-WzOuKGyG.js",
+        "file": "Forecast-Cqxdh-Xq.js",
         "rawKb": 19.9,
         "gzipKb": 8.2,
         "initial": false
