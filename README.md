@@ -1,17 +1,29 @@
-# North Shore Yearbook · v27
+# North Shore Yearbook
 
-Explore the characters and scenes of *Mean Girls* (2004) through a fan-made Burn Book. Wide screens show two leaves. Narrow screens show one.
+**SE 3355 Web Programming midterm project by Cemre Karabulut.**
+
+An interactive *Mean Girls* (2004) wiki presented as a Burn Book. Browse the Characters, Cast & Credits and Soundtrack directories, search the yearbook, and open character or actor details. The book shows two leaves on wide screens and one on narrow screens.
+
+Built with React 19, Vite, Tailwind CSS, React Router and Framer Motion.
 
 ## Run locally
 
 Use Node.js 22.12 or newer.
 
 ```sh
+git clone https://github.com/cemrekarabulut/North-Shore-Yearbook-Mean-Girls.git
+cd North-Shore-Yearbook-Mean-Girls
 npm ci
 npm run dev
 ```
 
+Open the local URL printed by Vite.
+
 `npm test` runs the Node tests. `npm run build` checks them, generates the Making of data, and writes the deployable app into `dist/`. `npm run preview` serves that production build locally.
+
+## Deploy on Vercel
+
+Import this repository as a Vite project. The build command is `npm run build`, and the output directory is `dist`. For live Film Reel data, configure either `VITE_TMDB_TOKEN` or `VITE_TMDB_API_KEY` in the project environment. Set `VITE_SITE_URL` to the production URL when it is available.
 
 ## Open the book
 
@@ -59,12 +71,12 @@ Put your credentials in a local `.env.local` file using the names in `.env.examp
 
 ## Images and layout checks
 
-- `npm run images` rebuilds responsive film variants from locally credited originals. See [photo quality](PHOTO_QUALITY.md) and [asset notes](ASSETS_NEEDED.md).
+- The ready-to-use film images are in `public/`. Regenerating them with `npm run images` requires the original `photo-inbox/` kept separately.
 - `npm run images:audit` checks the camera print width budgets at 2×. It reports the rest of the manifest with estimated component widths. `scripts/image-audit.mjs --measurements=...` accepts actual browser records.
-- In development, append `&layout=1` to a chapter link or visit `/#/glossary?layout=1`. On mobile turn the leaf to inspect both sides. The overlay reports occupied height, body words and horizontal spill. See the [v24 browser audit](docs/V24_RELEASE.md) and the [earlier full-book audit](docs/LAYOUT_AUDIT.md).
-- For a development-only turn diagnostic, append `&flipslow=10&flipdebug=1&flipfreeze=0.75` to a chapter URL. See [v26 diagnostics and checks](docs/V26_RELEASE.md).
+- In development, append `&layout=1` to a chapter link or visit `/#/glossary?layout=1`. On mobile turn the leaf to inspect both sides. The overlay reports occupied height, body words and horizontal spill.
+- For a development-only turn diagnostic, append `&flipslow=10&flipdebug=1&flipfreeze=0.75` to a chapter URL.
 - For the development-only Performance HUD, open `/?perf=1#/?chapter=contents`. Use **Reset** before an interaction and **Copy report** after it. See the [baseline and reproduction steps](docs/PERFORMANCE.md).
-- In development, open `/?flipperf=1#/?chapter=forecast` to label browser long tasks by page-turn phase in the console. See the [v27 performance notes](PERFORMANCE_V27_TURN.md).
+- In development, open `/?flipperf=1#/?chapter=forecast` to label browser long tasks by page-turn phase in the console.
 - For film dialogue see [quotes](QUOTES_TO_VERIFY.md). The guides, instructions and scripted previews use original text.
 
 This is an independent fan project. The film, stills and clips belong to their respective rights holders.
