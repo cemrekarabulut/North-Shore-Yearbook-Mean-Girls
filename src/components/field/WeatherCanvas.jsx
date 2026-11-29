@@ -16,10 +16,23 @@ function ActiveSky({ layers, lite = false, reduced = false }) {
     if (!el) return
     const ctx = el.getContext('2d')
     if (!ctx) return
+    const surface = el.closest('.surface')
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    let w = 0, h = 0, field = null, raf = 0, last = 0, visible = true
+    let w = 0,
+      h = 0,
+      field = null,
+      raf = 0,
+      last = 0,
+      visible = true
+    let turning = surface?.hasAttribute('data-paper-phase') ?? false
+    let needsResize = true
 
     function resize() {
+      if (turning) {
+        needsResize = true
+        return
+      }
+      needsResize = false
       const box = el.getBoundingClientRect()
       if (!box.width || !box.height) return
       w = box.width
@@ -36,7 +49,7 @@ function ActiveSky({ layers, lite = false, reduced = false }) {
     }
     function frame(now) {
       raf = 0
-      if (!field) return
+      if (!field || turning || surface?.hasAttribute('data-paper-phase')) return
       const dt = Math.min((now - last) / 1000 || 0.016, 0.05)
       last = now
       stepField(field, dt, w, h, layers.windy)
@@ -45,20 +58,45 @@ function ActiveSky({ layers, lite = false, reduced = false }) {
     }
     const animated = !reduced
     function sync() {
-      const shouldRun = animated && visible && !document.hidden
-      if (shouldRun && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
-      if (!shouldRun && raf) { cancelAnimationFrame(raf); raf = 0 }
+      const shouldRun = animated && visible && !document.hidden && !turning
+      if (shouldRun && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(frame)
+      }
+      if (!shouldRun && raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
     }
 
+    // Stop scheduling frames entirely until the outgoing leaf is visible again.
+    const turnObserver =
+      surface &&
+      new MutationObserver(() => {
+        turning = surface.hasAttribute('data-paper-phase')
+        if (!turning && needsResize) resize()
+        sync()
+      })
+    turnObserver?.observe(surface, {
+      attributes: true,
+      attributeFilter: ['data-paper-phase'],
+    })
     resize()
-    const sizeObserver = new ResizeObserver(() => { resize(); sync() })
+    const sizeObserver = new ResizeObserver(() => {
+      resize()
+      sync()
+    })
     sizeObserver.observe(el)
-    const viewObserver = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync() })
+    const viewObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
     viewObserver.observe(el)
     document.addEventListener('visibilitychange', sync)
     sync()
     return () => {
       if (raf) cancelAnimationFrame(raf)
+      turnObserver?.disconnect()
       sizeObserver.disconnect()
       viewObserver.disconnect()
       document.removeEventListener('visibilitychange', sync)

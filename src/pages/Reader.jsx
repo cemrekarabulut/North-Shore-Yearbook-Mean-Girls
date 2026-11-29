@@ -3,7 +3,7 @@ import { MarginNote } from '../components/extras/Title'
 import { Sticker, Tape } from '../design/ornaments'
 import { SceneCut } from '../components/extras/Effects'
 import { useStyle } from '../components/extras/Style'
-import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
+import { lazy, memo, Suspense, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { LeafView } from '../components/book/Leaves'
 import { spreads } from '../components/book/chapters'
@@ -15,9 +15,12 @@ const LayoutAudit = import.meta.env.DEV
   ? lazy(() => import('../dev/LayoutAudit'))
   : null
 
+// Reuse mounted paper content when only the enclosing animation phase changes.
+const PaperLeaf = memo(LeafView)
+
 function FaceLeaf({ face, role, debug, z }) {
   return (
-    <LeafView
+    <PaperLeaf
       spread={face.spread}
       leaf={face.leafIndex}
       mode={face.mode}
@@ -52,13 +55,16 @@ function FlipPapers({ flip, single, debug, calm, scale, finished }) {
       data-direction={direction}
       onAnimationEnd={animationEnd}
     >
-      <div className="flip-metrics" inert aria-hidden="true">
-        <LeafView
-          spread={to}
-          leaf={single ? options.toLeaf : null}
-          mode="still"
-        />
-      </div>
+      {/* Yalnızca --paper-height ölçmek için gerekir; ölçüm prep'te biter, run'da yer tutmasın. */}
+      {flip.stage === 'prep' && (
+        <div className="flip-metrics" inert aria-hidden="true">
+          <PaperLeaf
+            spread={to}
+            leaf={single ? options.toLeaf : null}
+            mode="still"
+          />
+        </div>
+      )}
       <div
         className={'flip-base ' + (flip.kind === 'fade' ? 'is-fade' : '')}
         style={{ zIndex: flipZ.base }}

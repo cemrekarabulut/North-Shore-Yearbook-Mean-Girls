@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T13:05:15.453Z",
+  "generatedAt": "2026-11-29T13:17:27.108Z",
   "stacks": {
     "framer-motion": "^14.14.0",
     "react": "^19.3.1",
@@ -17,7 +17,7 @@
   },
   "bundle": {
     "initialJs": {
-      "rawKb": 300.2,
+      "rawKb": 300.3,
       "gzipKb": 98.8
     },
     "initialCss": {
@@ -25,25 +25,25 @@
       "gzipKb": 19.5
     },
     "allJs": {
-      "rawKb": 680.4,
-      "gzipKb": 235.5
+      "rawKb": 680.9,
+      "gzipKb": 235.7
     },
     "chunks": 55,
     "largest": [
       {
-        "file": "index-Uro4spUq.js",
-        "rawKb": 300.2,
+        "file": "index-BOkDHuR1.js",
+        "rawKb": 300.3,
         "gzipKb": 98.8,
         "initial": true
       },
       {
-        "file": "features-animation-7teqSI44.js",
+        "file": "features-animation-K6jqBtfm.js",
         "rawKb": 88.7,
         "gzipKb": 32.3,
         "initial": false
       },
       {
-        "file": "BurnBook-D0SgretX.js",
+        "file": "BurnBook-DjDlkX8X.js",
         "rawKb": 54.6,
         "gzipKb": 17.6,
         "initial": false
@@ -55,9 +55,9 @@
         "initial": false
       },
       {
-        "file": "Forecast-Cppvdt70.js",
-        "rawKb": 20.2,
-        "gzipKb": 8.2,
+        "file": "Forecast-BQhT6vvE.js",
+        "rawKb": 20.5,
+        "gzipKb": 8.3,
         "initial": false
       }
     ]

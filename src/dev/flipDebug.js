@@ -1,5 +1,6 @@
 export function flipDebugOptions(params) {
-  if (!import.meta.env.DEV) return { debug: false, scale: 1, freeze: null }
+  if (!import.meta.env.DEV)
+    return { debug: false, perf: false, scale: 1, freeze: null }
   const outer = new URLSearchParams(window.location.search)
   const read = (name) => params.get(name) ?? outer.get(name)
   const scale = Number(read('flipslow'))
@@ -11,6 +12,7 @@ export function flipDebugOptions(params) {
   return {
     freeze,
     debug: read('flipdebug') === '1',
+    perf: read('flipperf') === '1',
     scale: scale >= 1 ? Math.min(scale, 20) : 1,
   }
 }

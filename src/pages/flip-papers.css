@@ -150,3 +150,18 @@
 .face .leaf > * {
   pointer-events: none;
 }
+
+/* Kasma azaltma (V27)
+   Tur sırasında alttaki canlı yaprak gizlidir ama sonsuz animasyonları çalışmaya
+   devam ederdi; ana iş parçacığı kâğıt dönerken bunlarla yarışıyordu. Kâğıt
+   kopyaları zaten data-still ile durgundur, burada yalnızca canlı yaprak durur. */
+.surface[data-paper-phase='run'] > .leaf-set *,
+.surface[data-paper-phase='run'] > .leaf-set *::before,
+.surface[data-paper-phase='run'] > .leaf-set *::after {
+  animation-play-state: paused !important;
+}
+/* Dönen sayfa, animasyon başlamadan kendi katmanına alınır. */
+.flip-papers[data-phase='prep'] .flipper,
+.flip-papers[data-phase='run'] .flipper {
+  will-change: transform;
+}

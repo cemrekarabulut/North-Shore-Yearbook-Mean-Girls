@@ -1,6 +1,12 @@
 import { useStyle } from '../components/extras/Style'
 import { isTyping, navigationKind } from '../utils/extras'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  startTransition,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { spreads, resolvePage } from '../components/book/chapters'
 import { turnResources } from '../components/book/turnResources'
@@ -22,7 +28,7 @@ function useSinglePage() {
 
 export function usePageFlip() {
   const [params, setParams] = useSearchParams()
-  const { debug, scale, freeze } = flipDebugOptions(params)
+  const { debug, perf, scale, freeze } = flipDebugOptions(params)
   const single = useSinglePage()
   const page = resolvePage(params)
   const side = single && params.get('side') === 'right' ? 1 : 0
@@ -92,9 +98,25 @@ export function usePageFlip() {
 
   function finish() {
     if (freeze !== null || turnPhase(flip?.stage, 'ended') !== 'commit') return
-    setShown(flip.to)
-    setFlip(null)
+    // Keep the finished paper visible until the live destination can commit.
+    startTransition(() => {
+      setShown(flip.to)
+      setFlip(null)
+    })
   }
+
+  useEffect(() => {
+    if (!import.meta.env.DEV || !perf) return
+    let active = true
+    let stop
+    import('../dev/flipPerf').then(({ watchTurns }) => {
+      if (active) stop = watchTurns()
+    })
+    return () => {
+      active = false
+      stop?.()
+    }
+  }, [perf])
 
   useEffect(() => {
     if (flip?.stage !== 'run' || freeze !== null) return
@@ -136,6 +158,7 @@ export function usePageFlip() {
         ? { layout: '1' }
         : {}),
       ...(freeze !== null ? { flipfreeze: String(freeze) } : {}),
+      ...(perf ? { flipperf: '1' } : {}),
       ...(debug ? { flipdebug: '1' } : {}),
       ...(scale > 1 ? { flipslow: String(scale) } : {}),
       ...(single && target % 2 ? { side: 'right' } : {}),

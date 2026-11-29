@@ -1,4 +1,4 @@
-# North Shore Yearbook · v26
+# North Shore Yearbook · v27
 
 Explore the characters and scenes of *Mean Girls* (2004) through a fan-made Burn Book. Wide screens show two leaves. Narrow screens show one.
 
@@ -61,6 +61,7 @@ Put your credentials in a local `.env.local` file using the names in `.env.examp
 - `npm run images:audit` checks the camera print width budgets at 2×. It reports the rest of the manifest with estimated component widths. `scripts/image-audit.mjs --measurements=...` accepts actual browser records.
 - In development, append `&layout=1` to a chapter link or visit `/#/glossary?layout=1`. On mobile turn the leaf to inspect both sides. The overlay reports occupied height, body words and horizontal spill. See the [v24 browser audit](docs/V24_RELEASE.md) and the [earlier full-book audit](docs/LAYOUT_AUDIT.md).
 - For a development-only turn diagnostic, append `&flipslow=10&flipdebug=1&flipfreeze=0.75` to a chapter URL. See [v26 diagnostics and checks](docs/V26_RELEASE.md).
+- In development, open `/?flipperf=1#/?chapter=forecast` to label browser long tasks by page-turn phase in the console. See the [v27 performance notes](PERFORMANCE_V27_TURN.md).
 - For film dialogue see [quotes](QUOTES_TO_VERIFY.md). The guides, instructions and scripted previews use original text.
 
 This is an independent fan project. The film, stills and clips belong to their respective rights holders.
