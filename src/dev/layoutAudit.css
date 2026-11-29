@@ -1,0 +1,22 @@
+.desk:has(.layout-audit) .surface > .leaf-set > .leaf {
+  outline: 1px dashed #7beaff;
+  outline-offset: -2px;
+}
+.desk:has(.layout-audit) .surface > .leaf-set > .leaf > :not([aria-hidden]) {
+  outline: 1px dashed #b59d665c;
+}
+.layout-audit {
+  position: fixed;
+  z-index: 50;
+  right: 0.45rem;
+  bottom: 0.45rem;
+  background: #172439;
+  color: #fff;
+  border-radius: 0.45rem;
+  padding: 0.45rem;
+  pointer-events: none;
+  font: 0.8rem monospace;
+}
+.layout-audit [data-issue='true'] {
+  color: #ffd98d;
+}

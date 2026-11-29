@@ -1,0 +1,1 @@
+{"rewrites":[{"source":"/((?!assets/|media/|robots\\.txt$|favicon\\.svg$).*)","destination":"/index.html"}]}

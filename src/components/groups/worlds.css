@@ -1,0 +1,686 @@
+
+/* Keep the article as a direct child of each leaf-set for the physical page turn. */
+.desk .surface .leaf-set > .world,
+.desk .half .leaf-set > .world {
+  color: var(--world-ink);
+  background: var(--texture), var(--paper);
+  font-family: var(--body), sans-serif;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-start;
+  gap: clamp(0.6rem, 1.35vw, 1.05rem);
+  position: relative;
+  container-type: inline-size;
+  padding: clamp(1.1rem, 3.1vw, 2.75rem);
+}
+.world {
+  --texture: repeating-linear-gradient(0deg, transparent 0 24px, #fff3 25px);
+  --shift: 0px;
+  --tilt: -2deg;
+}
+.world[data-world='plastics'] {
+  --texture:
+    radial-gradient(ellipse at 0 10%, #c8cbea90, transparent 49%),
+    linear-gradient(135deg, #fffbec88, transparent 60%);
+}
+.world[data-world='art-freaks'] {
+  --texture:
+    repeating-linear-gradient(-8deg, #bd77c00d 0 2px, transparent 2px 5px),
+    linear-gradient(155deg, #17151d, #382d40);
+  --tilt: 3deg;
+}
+.world[data-world='faculty'] {
+  --texture:
+    repeating-linear-gradient(0deg, transparent 0 22px, #77744f24 22px 23px),
+    linear-gradient(100deg, #ede2c7, #dacbaa);
+}
+.world[data-world='george-house'] {
+  --texture:
+    repeating-linear-gradient(90deg, #cb888440 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(45deg, transparent 0 15px, #fff5 16px 17px);
+}
+.world[data-world='aaron'] {
+  --texture:
+    repeating-linear-gradient(90deg, transparent 0 18px, #6a90a538 18px 19px),
+    repeating-linear-gradient(0deg, transparent 0 18px, #6a90a538 18px 19px),
+    linear-gradient(135deg, #ead5a9, #f2e9df 70%);
+  --tilt: 1deg;
+}
+.world[data-world='the-guys'] {
+  --texture:
+    repeating-linear-gradient(-38deg, #86b4ee12 0 2px, transparent 3px 13px),
+    linear-gradient(125deg, #12233e, #263f69);
+}
+.leaf-set > .world::before,
+.leaf-set > .world::after {
+  display: none;
+}
+.world h1,
+.world h2,
+.world h3 {
+  color: inherit;
+  margin: 0;
+}
+.world h1 {
+  font:
+    700 clamp(1.85rem, 10.8cqi, 3.9rem)/0.95 var(--display),
+    serif;
+  letter-spacing: -0.045em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.world[data-world='plastics'] h1 {
+  rotate: -3deg;
+  text-shadow:
+    2px 3px var(--second),
+    4px 5px var(--fourth);
+}
+.world[data-world='art-freaks'] h1 {
+  animation: ink-register 6s steps(1) infinite;
+}
+.world[data-world='aaron'] h1,
+.world[data-world='the-guys'] h1 {
+  text-transform: uppercase;
+}
+.world h2 {
+  font:
+    400 clamp(1.9rem, 3.3vw, 3rem)/1 var(--script),
+    cursive;
+  rotate: -2deg;
+}
+.world .opening-copy {
+  font-size: 1.04rem;
+  line-height: 1.5;
+  max-width: 40ch;
+  z-index: 1;
+}
+.world-shoot {
+  padding-block-end: 2.75rem;
+  position: relative;
+  margin: 0.4rem 0 0.7rem;
+  transform: translateX(var(--shift));
+  transition: transform 0.16s ease-out;
+}
+.world .hero-print {
+  width: 90%;
+  margin: 0 auto;
+  rotate: var(--tilt);
+  background: #fff3e3;
+  color: #45283a;
+  animation: paper-drop 0.65s backwards;
+  box-shadow: 3px 7px 14px #23112b36;
+}
+.world .hero-print .awaiting-print {
+  aspect-ratio: 1.85;
+  min-height: 7rem;
+}
+.world .hero-print::before {
+  background: var(--fourth);
+  opacity: 0.78;
+  animation: tape-stick 0.4s 0.4s backwards;
+}
+.world[data-world='art-freaks'] .hero-print {
+  clip-path: polygon(
+    0 3%,
+    22% 0,
+    50% 2%,
+    77% 0,
+    100% 2%,
+    99% 75%,
+    100% 98%,
+    71% 100%,
+    38% 98%,
+    1% 100%
+  );
+  background: #ddd6d3;
+}
+.world[data-world='faculty'] .hero-print {
+  border-left: 0.65rem solid #385c4c;
+}
+.world[data-world='george-house'] .hero-print {
+  border: 6px double #ab7859;
+}
+.world .prop-sticker {
+  position: absolute;
+  pointer-events: none;
+  right: -0.25rem;
+  bottom: 0;
+  width: clamp(40px, 5.5cqi, 62px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  padding: 3px;
+  background: #ffeedd;
+  rotate: 9deg;
+  box-shadow: 2px 4px 5px #32172e55;
+  animation: paper-drop 0.6s 0.45s backwards;
+}
+.world-air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.world-air .light-rake {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    var(--third) 48%,
+    transparent 61%
+  );
+  opacity: 0.13;
+  animation: air-sweep 11s ease-in-out infinite alternate;
+}
+.world-air .print-dots {
+  position: absolute;
+  inset: -5%;
+  background: radial-gradient(var(--accent) 1px, transparent 1.6px) 0 0/13px
+    13px;
+  opacity: 0.13;
+  animation: grain-shift 12s infinite alternate;
+}
+.world-air .margin-line {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--accent);
+  opacity: 0.45;
+  animation: line-glow 5s infinite alternate;
+}
+.world-air span {
+  position: absolute;
+  left: calc(4% + var(--n) * 27%);
+  top: calc(4% + var(--n) * 25%);
+  color: var(--accent);
+  font-size: 1.85rem;
+  opacity: 0.45;
+  animation: world-drift 5s calc(var(--n) * -0.8s) infinite alternate;
+}
+.world-cards {
+  display: grid;
+  gap: 0.8rem;
+}
+.world-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(60px, 25%) 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem;
+  background: #fff8e9;
+  color: #342331;
+  box-shadow: 2px 4px 6px #160e2122;
+  border-left: 4px solid var(--accent);
+  animation: note-arrive 0.5s calc(0.32s + var(--i) * 0.12s) backwards;
+}
+.world-card:nth-child(even) {
+  border-color: var(--second);
+}
+.world-card h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font:
+    600 clamp(1.15rem, 2.2vw, 1.65rem)/1.04 var(--script),
+    serif;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.world-card p {
+  font:
+    400 0.96rem/1.32 var(--body),
+    sans-serif;
+  margin: 0.15rem 0;
+}
+.world .close-print {
+  margin: 0;
+  padding: 0.18rem;
+  rotate: -3deg;
+}
+.close-print .awaiting-print {
+  aspect-ratio: 0.85;
+  min-height: 0;
+  padding: 0.2rem;
+}
+.close-print .awaiting-print span {
+  font:
+    400 0.85rem/1.1 var(--body),
+    sans-serif;
+}
+.close-print .awaiting-print small,
+.close-print figcaption:not(:has(small)) {
+  display: none;
+}
+.close-print figcaption {
+  font-size: 0.8rem;
+}
+.margin-signature {
+  position: relative;
+  height: 2.6rem;
+  color: var(--accent);
+  pointer-events: none;
+}
+.wand-trail,
+.chalk-memo,
+.date-prop,
+.equalizer,
+.fridge-note,
+.zine-stroke {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 100%;
+  font:
+    1.6rem var(--script),
+    cursive;
+}
+.wand-trail i {
+  animation: line-glow 1.4s infinite alternate;
+}
+.wand-trail i:nth-child(2) {
+  animation-delay: -0.7s;
+}
+.wand-trail b {
+  animation: butterfly 4s ease-in-out infinite alternate;
+}
+.zine-stroke i {
+  height: 0.65rem;
+  width: 42%;
+  background: linear-gradient(3deg, var(--second), var(--accent));
+  clip-path: polygon(0 40%, 99% 0, 75% 50%, 100% 72%, 0 100%);
+  transform-origin: left;
+  animation: ink-pen 5s infinite;
+}
+.zine-stroke b {
+  animation: world-drift 2.8s infinite alternate;
+}
+.chalk-memo {
+  background: #2f5246;
+  padding: 0.2rem 0.6rem;
+  color: #f5e8bc;
+  width: fit-content;
+  rotate: -2deg;
+}
+.chalk-memo span {
+  animation: chalk-note 5s infinite;
+}
+.chalk-memo b {
+  color: #ffda82;
+  animation: tape-stick 3.8s infinite;
+}
+.fridge-note {
+  width: 4rem;
+  justify-content: center;
+  background: var(--third);
+  color: #704746;
+  box-shadow: 2px 3px 3px #55263744;
+  transform-origin: top;
+  animation: note-swing 4s ease-in-out infinite alternate;
+}
+.fridge-note i {
+  position: absolute;
+  top: -3px;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: #ad5264;
+  border-radius: 50%;
+}
+.date-prop i,
+.date-prop b {
+  background: #fcf3df;
+  color: #263e52;
+  border-top: 3px solid #bd6650;
+  padding: 2px 0.4rem;
+  font: 700 1.3rem var(--display);
+}
+.date-prop b {
+  animation: day-turn 5s infinite;
+}
+.date-prop span {
+  animation: chalk-note 6s infinite;
+}
+.equalizer i {
+  display: block;
+  width: 0.7rem;
+  height: 1.8rem;
+  background: linear-gradient(var(--second) 0 15%, var(--accent) 15%);
+  transform-origin: bottom;
+  animation: levels 0.85s ease-in-out infinite alternate;
+}
+.quality-switch button {
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #69384a;
+  background: #ffebd9;
+  color: #4b2334;
+}
+.quality-switch button[aria-pressed='true'] {
+  background: #652b47;
+  color: white;
+}
+.quality-switch legend {
+  font: 1.4rem var(--font-hand);
+}
+.desk[data-wednesday='true'] .world .margin-line {
+  border: 3px double #cd709a;
+}
+.desk[data-calendar='october3'] .world .margin-line {
+  border: 3px double #d59b39;
+}
+@keyframes draw-target {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes air-sweep {
+  to {
+    transform: translateX(13%) rotate(6deg);
+  }
+}
+@keyframes grain-shift {
+  to {
+    transform: translate(4px, 6px);
+  }
+}
+@keyframes line-glow {
+  to {
+    opacity: 0.25;
+  }
+}
+@keyframes world-drift {
+  to {
+    transform: translate(3px, -8px) rotate(7deg);
+  }
+}
+@keyframes paper-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-22px) rotate(-5deg);
+  }
+}
+@keyframes note-arrive {
+  from {
+    opacity: 0;
+    transform: translate(7px, 14px) rotate(3deg);
+  }
+}
+@keyframes tape-stick {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(1.4);
+  }
+  25%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes butterfly {
+  to {
+    transform: translate(30px, -9px) rotate(15deg);
+  }
+}
+@keyframes ink-pen {
+  0%,
+  15% {
+    transform: scaleX(0.06);
+  }
+  55%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes chalk-note {
+  0%,
+  12% {
+    opacity: 0.2;
+    transform: translateX(-3px);
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes ink-register {
+  0%,
+  94%,
+  100% {
+    transform: translateX(0);
+  }
+  95%,
+  97% {
+    transform: translateX(1px);
+  }
+}
+@keyframes note-swing {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes day-turn {
+  0%,
+  75%,
+  100% {
+    transform: none;
+  }
+  85% {
+    transform: rotateX(76deg);
+  }
+}
+@keyframes levels {
+  from {
+    transform: scaleY(0.22);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.desk[data-quality='lite'] .world *,
+.desk[data-quality='lite'] .world *::before,
+.desk[data-quality='lite'] .world *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .world *,
+  .world *::before,
+  .world *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 690px) {
+  .world .hero-print {
+    width: 91%;
+  }
+  .world-card {
+    gap: 0.65rem;
+  }
+  .world .opening-copy {
+    font-size: 1rem;
+  }
+}
+.world .hero-print .native-print {
+  position: relative;
+}
+.world[data-world='art-freaks'] .world-card {
+  rotate: -1deg;
+  color: #292130;
+  background: repeating-linear-gradient(0deg, #e2d6df 0 3px, #e6dce6 4px);
+  border-bottom: 3px dashed #503d56;
+}
+.world[data-world='art-freaks'] .world-card:nth-child(even) {
+  rotate: 1deg;
+}
+.world[data-world='faculty'] .world-card {
+  box-shadow:
+    inset 0 3px var(--second),
+    2px 4px 5px #35413733;
+  background: repeating-linear-gradient(0deg, #f4edce 0 23px, #eddcbf 24px);
+}
+.world[data-world='george-house'] .world-card {
+  border: 4px double #a67d70;
+  border-radius: 2px 8px;
+  background: #fff2d9;
+}
+.world[data-world='aaron'] .world-card {
+  grid-template-columns: 1fr;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.world[data-world='aaron'] .close-print {
+  width: min(70%, 190px);
+  margin: 0 auto;
+  rotate: 4deg;
+}
+.world[data-world='the-guys'] .world-card {
+  box-shadow: 4px 4px var(--third);
+  border-top: 3px solid var(--accent);
+  transform: skewY(-1deg);
+}
+.world .hero-print .awaiting-print {
+  border: 1px dashed var(--accent);
+  background: linear-gradient(125deg, #fff3df, #eee1d4);
+}
+.world .hero-print .awaiting-print span {
+  font:
+    1.35rem var(--script),
+    cursive;
+}
+.hotspot-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 3px;
+  color: #482437;
+}
+.hotspot-names a {
+  align-content: center;
+  min-height: 44px;
+  font: 1.05rem var(--font-hand);
+  text-decoration: underline;
+}
+
+.wall-clock {
+  display: block;
+  width: 1.55rem;
+  aspect-ratio: 1;
+  border: 2px solid #d6c494;
+  border-radius: 50%;
+  background: #f7e8c5;
+  position: relative;
+}
+.wall-clock::after {
+  content: '';
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 2px;
+  height: 40%;
+  background: #345340;
+  transform-origin: bottom;
+  animation: minute-hand 12s steps(12) infinite;
+}
+.school-bell {
+  font-style: normal;
+  transform-origin: top;
+  animation: bell-ring 3.5s infinite;
+}
+.school-bell::before {
+  content: '🔔';
+  font-size: 1.05rem;
+}
+.school-bell {
+  font-size: 0;
+}
+.home-curtain {
+  position: absolute;
+  inset-inline-start: min(100%, 5rem);
+  top: 0;
+  width: 3rem;
+  height: 2.3rem;
+  background: repeating-linear-gradient(90deg, #be8a83, #f6ceac 9px);
+  border-top: 3px solid #82625a;
+  clip-path: polygon(0 0, 100% 0, 88% 90%, 72% 100%, 48% 85%, 22% 100%, 0 90%);
+  transform-origin: top;
+  animation: note-swing 6s infinite alternate;
+}
+.calc-screen {
+  overflow: hidden;
+  height: 1.15em;
+  background: #bcceac;
+  color: #263b3c;
+  border: 2px solid #56645c;
+  font: 1rem/1em monospace;
+  padding: 0 0.3rem;
+}
+.calc-screen em {
+  display: block;
+  font-style: normal;
+  animation: calc-count 5s steps(1) infinite;
+}
+.graph-line {
+  width: 3rem;
+  height: 1.4rem;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-dasharray: 1;
+}
+.graph-line path {
+  animation: draw-target 3.5s infinite alternate;
+}
+.trophy {
+  animation: trophy-shine 4s ease-in-out infinite;
+}
+@keyframes minute-hand {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes calc-count {
+  33% {
+    transform: translateY(-1em);
+  }
+  66%,
+  100% {
+    transform: translateY(-2em);
+  }
+}
+@keyframes bell-ring {
+  8%,
+  23% {
+    transform: rotate(12deg);
+  }
+  15%,
+  31% {
+    transform: rotate(-12deg);
+  }
+  40%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes trophy-shine {
+  45% {
+    filter: brightness(1.35);
+    transform: rotate(-6deg);
+  }
+}
+.world-roster .world-cards {margin-block:auto}
+.world-card details summary,.world-sidenote summary {cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:.84rem}
+
+.world[data-world='plastics'] .world-header {
+  box-shadow: inset 0 2px #ffe2e9;
+}
+
+.world[data-world="george-house"] .margin-signature {overflow: clip; padding-inline-end: 3rem}
+
+.world-card .profile-blurb {font-size: .84rem; line-height: 1.35; margin: .12rem 0 0}

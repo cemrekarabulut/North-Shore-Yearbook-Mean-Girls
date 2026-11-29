@@ -1,0 +1,16 @@
+.garment {width:100%;height:auto;max-width:82px;overflow:visible;filter:drop-shadow(1px 3px 1px #32162e50)}
+.garment path {fill:var(--garment,#bd93d4);stroke:#523159;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.garment[data-pink=true] {--garment:#f68bbf}
+.garment .garment-shine {fill:none;stroke:#fff9ed;stroke-width:3;opacity:.65}
+.closet-board,.closet-rail {display:flex;flex-wrap:wrap;justify-content:center;gap:.28rem;padding:.35rem;min-height:54px}
+.closet-board {background:repeating-linear-gradient(#ffe8ef 0 19px,#e6b4d1 20px);border:2px solid #a5537e;border-radius:.45rem}
+.closet-board>span,.closet-board>.closet-piece {width:clamp(48px,16%,79px)}
+.closet .closet-piece {min-height:44px;min-width:44px;width:44px;padding:.14rem;border:0;background:#ffedf2;border-radius:.35rem}
+.closet-board .closet-piece {animation:closet-snap .28s both}
+.closet-rail {flex-wrap:nowrap;overflow:auto;justify-content:flex-start}
+.closet-meter {display:flex;align-items:center;gap:.5rem;font-size:.8rem}
+.closet-meter meter {flex:1;accent-color:#bd426f}
+.closet-tint {margin:.25rem 0}
+[data-quality=lite] .closet-piece,[data-still=true] .closet-piece {animation:none}
+@keyframes closet-snap {from{transform:scale(.84);opacity:.4}70%{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.closet-piece{animation:none!important}}

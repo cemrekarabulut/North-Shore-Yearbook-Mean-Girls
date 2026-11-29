@@ -1,0 +1,171 @@
+.desk .leaf-set > .faculty-room {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.9rem, 4cqi, 1.5rem);
+  padding: clamp(1.1rem, 5cqi, 2.6rem);
+  color: #263e39;
+}
+.desk .leaf-set > .faculty-chalk {
+  background: linear-gradient(135deg, #f4e8c9, #f2e5c9 58%, #dfd0a6);
+}
+.desk .leaf-set > .faculty-cork {
+  background:
+    radial-gradient(#79573928 1px, transparent 1.5px) 0 0/6px 6px,
+    #e2cba2;
+}
+.faculty-room .printed-title {
+  font:
+    700 clamp(1.8rem, 10cqi, 3.25rem)/1 'Spectral',
+    serif;
+  margin: 0;
+  color: #263e39;
+}
+.staff-board {
+  position: relative;
+  border: 0.55rem ridge #926240;
+  border-block-end-width: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  background: #274740;
+  color: #f3ead1;
+  box-shadow: var(--shadow-contact), var(--shadow-ambient);
+}
+.staff-board > .paper-symbol {
+  position: absolute;
+  inset: auto 0.42rem 0.05rem auto;
+  color: #f8dfbb;
+}
+.staff-board > svg:not(.paper-symbol) {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 140px;
+}
+.staff-board path {
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+.staff-board text {
+  fill: currentColor;
+  font-family: var(--font-hand);
+  font-size: 19px;
+}
+.staff-curve {
+  stroke-dasharray: 1;
+  animation: write-staff 0.9s 0.18s both;
+}
+@keyframes write-staff {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.faculty-chalk .film-slot {
+  max-inline-size: 100%;
+  padding: 0.4rem;
+  background: #f9ebd8;
+}
+.faculty-pins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.42rem, 3cqi, 0.9rem);
+}
+.faculty-pins a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  padding: 0.55rem 0.2rem;
+  color: #3c3027;
+  background: #fff0d9;
+  box-shadow: var(--shadow-contact), var(--shadow-ambient);
+  min-block-size: 44px;
+  text-align: center;
+}
+.faculty-pins img {
+  width: min(100%, 6.75rem);
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: var(--print-position, center 25%);
+}
+.faculty-pins strong {
+  font: 700 1.18rem var(--font-hand);
+}
+.faculty-pins .paper-tape {
+  position: absolute;
+  inset: -0.4rem auto auto;
+}
+.faculty-cork .chalk-calc {
+  margin: 0;
+}
+[data-still='true'] .staff-curve,
+[data-quality='lite'] .staff-curve {
+  animation: none;
+}
+[data-paused='true'] .staff-curve {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-curve {
+    animation: none;
+  }
+}
+
+.faculty-room {
+  min-block-size: clamp(31rem, 72svh, 42rem);
+}
+.staff-board > svg:not(.paper-symbol) {
+  max-block-size: 105px;
+}
+.faculty-chalk .film-slot {
+  inline-size: min(100%, 345px);
+  margin-inline: auto;
+}
+.faculty-cork .faculty-calculator {
+  gap: 0.3rem;
+  padding: 0.52rem 0.65rem;
+}
+.faculty-calculator form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem;
+  align-items: end;
+}
+.faculty-calculator label {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  color: #fff4dc;
+}
+.faculty-calculator input {
+  width: 100%;
+  min-block-size: 44px;
+  padding: 0.23rem 0.42rem;
+  border-radius: 0.2rem;
+  color: #1d382f;
+  background: #edf0d8;
+}
+.faculty-calculator form output {
+  grid-column: 1/-1;
+}
+.faculty-calculator form output[hidden] {
+  display: none;
+}
+.calc-keypad summary {
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  color: #fff0e2;
+  text-decoration: underline;
+}
+.calc-keypad > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-block: 0.4rem;
+}
+.calc-keypad > .calc-examples {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}

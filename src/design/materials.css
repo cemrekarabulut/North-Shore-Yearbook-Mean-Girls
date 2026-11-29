@@ -1,0 +1,100 @@
+/* Opt in as each spread migrates to the new paper system. */
+.world-surface {
+  container-type: inline-size;
+  color: var(--ink);
+  background: var(--paper);
+  background-image: var(--stock, none);
+  background-size: var(--stock-size, auto);
+}
+[data-material='graph'] {
+  --stock:
+    repeating-linear-gradient(90deg, transparent 0 23px, #7a749522 23px 24px),
+    repeating-linear-gradient(0deg, transparent 0 23px, #7a749522 23px 24px);
+}
+[data-material='lined'] {
+  --stock: repeating-linear-gradient(
+    0deg,
+    transparent 0 25px,
+    #7a749526 25px 26px
+  );
+}
+[data-material='copy'] {
+  --stock: radial-gradient(#90829042 0.6px, transparent 0.8px);
+  --stock-size: 4px 4px;
+}
+[data-material='kraft'] {
+  --stock: repeating-linear-gradient(
+    115deg,
+    #6e50350b 0 1px,
+    transparent 1px 5px
+  );
+}
+[data-material='glossy'] {
+  --stock: linear-gradient(136deg, #ffffff70, transparent 45%, #ffffff18);
+}
+.paper-cut[data-tear='top'] {
+  clip-path: var(--tear-top);
+}
+.paper-cut[data-tear='bottom'] {
+  clip-path: var(--tear-bottom);
+}
+.paper-cut[data-tear='side'] {
+  clip-path: var(--tear-side);
+}
+
+.paper-tape {
+  display: block;
+  inline-size: min(28%, 5rem);
+  block-size: var(--space-4);
+  background: var(--paper-tape);
+  transform: rotate(var(--paper-angle, -3deg));
+}
+.paper-symbol {
+  display: inline-block;
+  inline-size: 1.8em;
+  block-size: 1.8em;
+  color: var(--accent);
+}
+.paper-pin {
+  color: var(--accent-2);
+}
+.paper-doodle {
+  color: var(--pen);
+}
+.paper-sparkle {
+  color: var(--accent-2);
+}
+.paper-note,
+.paper-sticker,
+.paper-polaroid {
+  background: var(--paper);
+  color: var(--pen);
+  box-shadow: var(--shadow-contact), var(--shadow-ambient);
+}
+.paper-note {
+  padding: var(--space-3);
+}
+.paper-sticker {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 0.4rem;
+}
+.paper-stamp {
+  color: var(--pen);
+  border: 2px solid currentColor;
+  padding: var(--space-2);
+  transform: rotate(var(--paper-angle, -2deg));
+}
+.paper-polaroid {
+  display: grid;
+  gap: var(--space-2);
+  padding: 6% 6% 18%;
+  transform: rotate(var(--paper-angle, 0deg));
+}
+.paper-film-strip {
+  --strip: #292431;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--strip);
+  border-block: var(--space-2) dotted #d5bcbc;
+}

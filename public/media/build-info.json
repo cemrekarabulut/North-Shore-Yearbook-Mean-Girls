@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-29T09:10:19.348Z",
+  "stacks": {
+    "framer-motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-router-dom": "^7.18.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
+  },
+  "node": "v24.22.3",
+  "tests": {
+    "total": 108,
+    "passed": 108,
+    "failed": 0,
+    "files": 27
+  },
+  "bundle": {
+    "initialJs": {
+      "rawKb": 296.5,
+      "gzipKb": 97.3
+    },
+    "initialCss": {
+      "rawKb": 75,
+      "gzipKb": 19.8
+    },
+    "allJs": {
+      "rawKb": 665.6,
+      "gzipKb": 228.8
+    },
+    "chunks": 50,
+    "largest": [
+      {
+        "file": "index-C84M2YEx.js",
+        "rawKb": 296.5,
+        "gzipKb": 97.3,
+        "initial": true
+      },
+      {
+        "file": "features-animation-P5R2cUJP.js",
+        "rawKb": 88.7,
+        "gzipKb": 32.3,
+        "initial": false
+      },
+      {
+        "file": "FilmImage-e8_9bCbm.js",
+        "rawKb": 54.9,
+        "gzipKb": 9,
+        "initial": false
+      },
+      {
+        "file": "BurnBook-CKwDMu4p.js",
+        "rawKb": 54.6,
+        "gzipKb": 17.6,
+        "initial": false
+      },
+      {
+        "file": "Forecast-BwMCbyf9.js",
+        "rawKb": 20.1,
+        "gzipKb": 8.2,
+        "initial": false
+      }
+    ]
+  },
+  "lighthouse": null
+}

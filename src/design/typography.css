@@ -1,0 +1,16 @@
+.world-display {
+  font-family: var(--world-display);
+  font-size: clamp(1.75rem, 10cqi, 3.75rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.world-hand {
+  font-family: var(--world-hand);
+  font-size: clamp(1.125rem, 4cqi, 1.65rem);
+  line-height: 1.2;
+}
+.world-body {
+  font-family: var(--world-body);
+  font-size: clamp(1.125rem, 3.5cqi, 1.25rem);
+  line-height: 1.45;
+}

@@ -1,0 +1,352 @@
+.jury-room,
+.jury-panel {
+  background: linear-gradient(145deg, #fbe2ed, #f5b9d2) !important;
+  color: #672445 !important;
+  gap: 0.65rem !important;
+  justify-content: flex-start !important;
+}
+.jury-room h1,
+.jury-panel h2 {
+  color: #7d2354 !important;
+  font-size: clamp(1.7rem, 3.4vw, 3rem) !important;
+  line-height: 1.05;
+}
+.jury-kicker {
+  font-size: 0.85rem;
+  margin: 0 !important;
+}
+.jury-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12;
+  background-size: cover;
+  background-position: center;
+  border: 5px double #c08c52;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 5px 13px #78264c44;
+}
+.jury-mirror {
+  position: absolute;
+  inset: 12% 20% 5% 39%;
+  border: 3px solid #f9d0ac;
+  border-radius: 48% 48% 8% 8%;
+  background: radial-gradient(#f9e4eb, #bb6b91);
+  overflow: hidden;
+  box-shadow: 0 0 14px #ffd3ba;
+}
+.jury-mirror > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.jury-curtain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  overflow: hidden;
+}
+.jury-curtain i {
+  width: 50%;
+  background: repeating-linear-gradient(
+    90deg,
+    #802247,
+    #ce608e 13%,
+    #a73160 26%
+  );
+  transform: translateX(-105%);
+}
+.jury-curtain i + i {
+  transform: translateX(105%);
+}
+.jury-curtain.is-changing i {
+  animation: jury-curtain 0.52s ease both;
+}
+.jury-curtain.is-changing i + i {
+  animation: jury-curtain-right 0.52s ease both;
+}
+@keyframes jury-curtain {
+  0%,
+  100% {
+    transform: translateX(-105%);
+  }
+  45%,
+  55% {
+    transform: translateX(0);
+  }
+}
+@keyframes jury-curtain-right {
+  0%,
+  100% {
+    transform: translateX(105%);
+  }
+  45%,
+  55% {
+    transform: translateX(0);
+  }
+}
+.jury-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+.jury-picker small,
+.jury-picker strong {
+  display: block;
+}
+.jury-room button,
+.jury-panel button {
+  border: 1px solid #a84878;
+  border-radius: 5px;
+  background: #fff4f8;
+  color: #672445;
+  min-height: 44px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+.jury-picker button {
+  font-size: 1.65rem;
+  min-width: 44px;
+}
+.jury-swatches {
+  display: flex;
+  overflow-x: auto;
+  gap: 5px;
+  padding: 4px;
+  max-width: 100%;
+}
+.jury-swatches button {
+  flex: 0 0 45px;
+  padding: 2px;
+  height: 62px;
+  overflow: hidden;
+}
+.jury-swatches img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.jury-swatches button[aria-pressed='true'] {
+  outline: 2px solid #9b245b;
+  outline-offset: 1px;
+}
+.jury-room .jury-rate {
+  background: #a52261;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 3px 0 #6b2045;
+  letter-spacing: 0.04em;
+}
+.jury-judges {
+  display: grid;
+  gap: 0.55rem;
+}
+.jury-judge {
+  display: grid;
+  grid-template-columns: minmax(60px, 26%) 1fr;
+  align-items: center;
+  gap: 0.7rem;
+  background: #fff6ed;
+  padding: 0.45rem;
+  box-shadow: 2px 3px 0 #bd719a55;
+  transform: rotate(-0.5deg);
+}
+.jury-judge:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+.jury-judge .media-slot {
+  margin: 0 !important;
+  max-width: 100%;
+  min-width: 0;
+}
+.jury-judge .media-slot img {
+  max-height: 100px;
+  object-fit: cover;
+}
+.jury-judge figcaption {
+  display: none;
+}
+.jury-note {
+  display: grid;
+  gap: 0.15rem;
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  line-height: 1.12;
+}
+.judge-regina .jury-note {
+  font-family: 'Oooh Baby', cursive;
+  font-weight: bold;
+}
+.judge-gretchen .jury-note {
+  font-family: 'Caveat', cursive;
+  color: #9a3159;
+}
+.judge-cady .jury-note {
+  color: #64464d;
+}
+.judge-karen .jury-note {
+  color: #6c4390;
+}
+.jury-score {
+  justify-self: end;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  padding: 0.2rem 0.5rem;
+  transform: rotate(-9deg);
+  font-size: 1.3rem;
+}
+.jury-final {
+  display: grid;
+  gap: 0.35rem;
+  text-align: center;
+  background: #fff7e8;
+  border: 2px dashed #bb6891;
+  padding: 0.6rem;
+}
+.jury-final strong {
+  font-size: 2rem;
+}
+.jury-keepsake {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff5f8;
+  padding: 0.4rem;
+}
+.jury-keepsake img {
+  object-fit: contain;
+}
+.jury-disclaimer {
+  font-size: 0.7rem;
+  margin: 0 !important;
+}
+.jury-room button:focus-visible,
+.jury-panel button:focus-visible {
+  outline: 3px solid #61213d;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jury-curtain i {
+    animation: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .jury-stage {
+    aspect-ratio: 1/1.05;
+  }
+  .jury-note {
+    font-size: 1.15rem;
+  }
+}
+@media print {
+  .jury-curtain,
+  .jury-swatches,
+  .jury-rate,
+  .jury-picker {
+    display: none !important;
+  }
+}
+.layer-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1199/1312;
+  overflow: hidden;
+  border: 3px double #b9875d;
+  border-radius: 5px;
+  background: #b94b77;
+}
+.layer-room {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.layer-garment {
+  position: absolute;
+  object-fit: fill;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #50203b22);
+}
+.layer-mode,
+.layer-tabs {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.layer-mode button,
+.layer-tabs button {
+  flex: 1;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+.layer-mode button[aria-pressed='true'],
+.layer-tabs button[aria-pressed='true'],
+.layer-rack button[aria-pressed='true'] {
+  background: #a52261;
+  color: white;
+  outline: 2px solid #642044;
+  outline-offset: 1px;
+}
+.layer-rack {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 5px;
+  max-width: 100%;
+}
+.layer-rack button {
+  flex: 0 0 86px;
+  display: grid;
+  place-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  line-height: 1.15;
+}
+.layer-rack img {
+  object-fit: contain;
+}
+.jury-keepsake .layer-stage {
+  width: 100px;
+  flex: none;
+}
+@media print {
+  .layer-mode,
+  .layer-tabs,
+  .layer-rack {
+    display: none !important;
+  }
+}
+
+.jury-note,
+.judge-regina .jury-note,
+.judge-gretchen .jury-note,
+.judge-cady .jury-note,
+.judge-karen .jury-note {
+  font:
+    0.88rem/1.4 'DM Sans',
+    sans-serif;
+  color: #552840;
+}
+.jury-note > strong {
+  font: 700 1.3rem/1 var(--font-hand);
+}
+.jury-stamp {
+  justify-self: start;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  padding: 0.08rem 0.35rem;
+  color: #812f4c;
+  background: #ffe8ed;
+  font-size: 0.75rem;
+}
+.jury-stamp[data-approved='true'] {
+  color: #285339;
+  background: #e5f4e6;
+}
+.jury-room .closet {width:100%}
+.jury-room .jury-swatches {align-self:stretch;width:100%}
+.jury-room .jury-swatches {contain:inline-size;overflow:auto}

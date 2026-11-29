@@ -1,0 +1,200 @@
+@property --bookmark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #9a3c67;
+}
+.bookmark-dock {
+  position: fixed;
+  z-index: 18;
+  inset-block-start: 0;
+  inset-inline-end: max(0.35rem, calc((100vw - 1050px) / 2));
+  transition: --bookmark 0.4s ease;
+}
+.sticky-bookmark {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.25rem;
+  inline-size: 49px;
+  block-size: clamp(78px, 13vw, 110px);
+  padding: 0.6rem 0.2rem;
+  background:
+    linear-gradient(120deg, #fff2, transparent 62%),
+    color-mix(in srgb, var(--bookmark) 44%, #301229);
+  color: #fff5ec;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+  font: 700 1.21rem/1 var(--font-hand);
+  filter: drop-shadow(2px 4px 4px #1f0b2b);
+}
+.sticky-bookmark::after {
+  content: "";
+  position: absolute;
+  inset: 3px 4px 17%;
+  border-inline: 1px dashed #fff8;
+  pointer-events: none;
+}
+.bookmark-dock[data-used="false"] {
+  animation: bookmark-wiggle 9s ease-in-out infinite;
+  transform-origin: top;
+}
+.bookmark-dock[data-used="false"]::after {
+  content: "";
+  position: absolute;
+  inset: 11px 8px auto;
+  aspect-ratio: 1;
+  border: 1px solid #f6bdd9;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: bookmark-ping 9s ease-out infinite;
+}
+@keyframes bookmark-ping {
+  0%,
+  18%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  16% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+@keyframes bookmark-wiggle {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: rotate(-3deg);
+  }
+}
+.sticky-bookmark:focus-visible {
+  outline: 2px solid #fff4dc;
+  outline-offset: -4px;
+}
+.sticky-bookmark:is(:hover, :focus-visible) {
+  transform: translateY(-3px);
+}
+.bookmark-hint {
+  position: absolute;
+  inset: 0.75rem 3.5rem auto auto;
+  inline-size: max-content;
+  max-inline-size: 48vw;
+  padding: 0.4rem 0.65rem;
+  background: #f8e5d2;
+  color: #642346;
+  box-shadow: var(--shadow-contact);
+  font: 700 1.1rem/1.1 var(--font-hand);
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+.nav-sheet {
+  inset: 0;
+  margin: auto;
+  inline-size: min(92vw, 54rem);
+  max-block-size: 88svh;
+  overflow: auto;
+  padding: clamp(0.8rem, 3vw, 1.6rem);
+  background: #fff0e6;
+  color: #452137;
+  border: 3px double #a54670;
+  border-radius: 0.6rem;
+}
+.nav-sheet::backdrop {
+  background: #261320bb;
+}
+.nav-sheet > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.nav-sheet h2 {
+  margin: 0;
+  font-size: clamp(1.45rem, 5vw, 2.3rem);
+}
+.nav-sheet button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 0.65rem;
+  background: #74304f;
+  color: #fff5ec;
+  border-radius: 0.35rem;
+}
+.menu-random {
+  margin-block: 0.6rem;
+}
+.menu-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+}
+.menu-sections section {
+  padding: 0.45rem;
+  background: #f7dce7;
+  border-radius: 0.35rem;
+}
+.menu-sections h3 {
+  margin: 0.3rem 0.4rem;
+  color: #722e50;
+}
+.menu-sections ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.menu-sections a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  padding: 0.28rem 0.35rem;
+  color: #4b1937;
+  overflow-wrap: anywhere;
+}
+.menu-sections a[aria-current="page"] {
+  background: #fff6ed;
+  text-decoration: underline;
+  font-weight: 700;
+}
+.menu-sections img,
+.menu-label-icon {
+  inline-size: 2.45rem;
+  block-size: 1.6rem;
+  flex: none;
+  object-fit: cover;
+}
+.menu-label-icon {
+  display: grid;
+  place-items: center;
+  color: #7f3057;
+}
+.spine-label .sound-button {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.spine-label {
+  padding-inline-end: clamp(48px, 8vw, 64px);
+}
+[data-quality="lite"] .bookmark-dock,
+[data-quality="lite"] .bookmark-dock[data-used="false"]::after {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bookmark-dock,
+  .bookmark-dock[data-used="false"]::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+.menu-secrets { display:inline-block; margin-inline-start: 12px; color:#682847; font-weight:700; }

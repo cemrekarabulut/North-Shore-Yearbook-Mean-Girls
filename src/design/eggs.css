@@ -1,0 +1,217 @@
+.desk .yearbook-egg {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+.yearbook-egg > span {
+  display: inline-grid;
+  place-items: center;
+}
+.yearbook-egg svg {
+  inline-size: 28px;
+  block-size: 28px;
+}
+.desk .yearbook-egg:focus-visible {
+  outline: 3px solid #41142e;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff4e4;
+}
+.yearbook-egg::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 30%,
+    #fff9 49%,
+    transparent 64%
+  );
+  opacity: 0;
+}
+.yearbook-egg[data-found='false']:not(:disabled)::after {
+  animation: egg-glint var(--egg-period) var(--egg-delay) ease-out infinite;
+}
+.yearbook-egg:is(:hover, :focus-visible) {
+  transform: scale(1.06);
+}
+.yearbook-egg:where([data-reward='true']) > :where(svg, span) {
+  animation: egg-wiggle 0.72s ease-out;
+}
+.desk .cover-kiss {
+  position: absolute;
+  inset: 69% 28% auto;
+  z-index: 3;
+  inline-size: 44%;
+  block-size: 18%;
+  border-radius: 48%;
+  color: transparent;
+  background: transparent;
+}
+.cover-kiss svg {
+  opacity: 0;
+}
+.cover-kiss[data-reward='true'] svg {
+  inline-size: clamp(35px, 45%, 78px);
+  block-size: auto;
+  color: #8d154c;
+  opacity: 1;
+  filter: drop-shadow(0 0 2px #ffe0e8);
+}
+.desk
+  :is(.fetch-doodle, .mouse-ears, .empty-chair, .calendar-three, .stage-egg) {
+  inline-size: fit-content;
+  background: #fff0d9;
+  color: #70244c;
+  border: 1px solid #b3698e;
+  border-radius: 0.44rem;
+  padding-inline: 8px;
+}
+.desk .fetch-doodle {
+  font: 700 1.26rem var(--font-hand);
+  transform: rotate(-7deg);
+}
+.desk .calendar-three {
+  margin-inline-start: 0.35rem;
+  font: 700 1.42rem var(--font-display);
+}
+.desk .stage-egg {
+  display: inline-flex;
+  gap: 6px;
+}
+.desk .disco-egg {
+  position: absolute;
+  inset: 0.05rem 0.35rem auto auto;
+  border-radius: 50%;
+  background: #352a55;
+  color: #ffe1b0;
+}
+.dance-lights:where(:has(.disco-egg[data-reward='true']))::after {
+  content: '';
+  position: absolute;
+  inset: -22px 0 -125px;
+  background: conic-gradient(
+    from 30deg at 84% 0%,
+    transparent,
+    #f5abc432,
+    transparent,
+    #edbd6350,
+    transparent
+  );
+  transform-origin: 84% 0%;
+  pointer-events: none;
+  animation: disco-sweep 1.8s ease-out both;
+}
+.secret-stamp {
+  display: block;
+  margin-block-start: 0.2rem;
+  font: 700 1.4rem var(--font-hand);
+  color: #ffdfb8;
+}
+.secret-stamp[data-kind='lipstick'] {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 6px;
+}
+.secret-stamp svg {
+  inline-size: 30px;
+  block-size: 30px;
+  fill: #ffd0e2;
+}
+.secret-toast {
+  max-inline-size: calc(100vw - 2rem);
+}
+.secret-sprinkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.secret-sprinkles i {
+  position: absolute;
+  inset: -12px auto auto calc(var(--i) * 8.5%);
+  inline-size: 7px;
+  block-size: 12px;
+  background: #ffd793;
+  animation: secret-sprinkle 1.5s calc(var(--i) * 36ms) ease-out both;
+}
+.secret-sprinkles i:nth-child(even) {
+  background: #ef99c3;
+}
+@layer components {
+  @keyframes egg-glint {
+    0%,
+    13%,
+    100% {
+      opacity: 0;
+      transform: translateX(-24%) scale(0.9);
+    }
+    6% {
+      opacity: 0.7;
+      transform: translateX(12%);
+    }
+  }
+  @keyframes egg-wiggle {
+    30% {
+      transform: rotate(-13deg) scale(1.18);
+    }
+    62% {
+      transform: rotate(10deg);
+    }
+  }
+  @keyframes disco-sweep {
+    0% {
+      opacity: 0;
+      transform: rotate(-17deg);
+    }
+    25%,
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(24deg);
+    }
+  }
+  @keyframes secret-sprinkle {
+    to {
+      transform: translate(3vw, 66vh) rotate(390deg);
+      opacity: 0;
+    }
+  }
+}
+:is([data-paused='true'], [data-still='true']) .yearbook-egg::after {
+  animation-play-state: paused;
+}
+[data-quality='lite'] .yearbook-egg,
+[data-quality='lite'] .yearbook-egg > *,
+[data-quality='lite'] .yearbook-egg[data-found='false']::after,
+[data-quality='lite'] .dance-lights::after {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yearbook-egg,
+  .yearbook-egg > *,
+  .yearbook-egg[data-found='false']::after,
+  .dance-lights::after {
+    animation: none;
+    transition: none;
+  }
+}
+.mouse-costume-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desk .empty-chair {
+  margin-block: 4px;
+}

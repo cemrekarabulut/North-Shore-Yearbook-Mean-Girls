@@ -1,0 +1,334 @@
+.winter-leaf {
+  --paper:
+    radial-gradient(ellipse at 40% 5%, #922d49, transparent 60%),
+    linear-gradient(120deg, #491023, #63192d 65%, #371421);
+  --ink: #fff3d9;
+  --accent: #ffdb8b;
+  --display: 'Young Serif';
+  --body: 'Spectral';
+  --tint: #d8aa60;
+  --glow: #d9eafd;
+  box-shadow:
+    inset 0 0 0 3px #d3dbe5,
+    inset 0 0 26px #e9f6ff55;
+}
+.winter-leaf.atelier,
+.winter-leaf.cue-desk {
+  --paper:
+    repeating-linear-gradient(0deg, transparent 0 23px, #a9957620 24px), #f5e7cc;
+  --ink: #482237;
+  --accent: #812742;
+}
+.winter-leaf.viewfinder {
+  --ink: #fff3d9;
+  --paper: linear-gradient(130deg, #163f3d, #102c37);
+}
+.winter-leaf .ticket-line {
+  margin-top: 0.65rem;
+  color: inherit;
+  font:
+    700 0.79rem/1.5 'Courier Prime',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.35rem;
+}
+.winter-rig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.velvet {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: repeating-linear-gradient(
+    90deg,
+    #430b1f,
+    #87213b 11%,
+    #3d0e1f 23%
+  );
+  transform: scaleX(0.025);
+  animation: part-curtain 1.1s cubic-bezier(0.45, 0.05, 0.2, 1) backwards;
+}
+.wing-left {
+  left: 0;
+  transform-origin: left;
+}
+.wing-right {
+  right: 0;
+  transform-origin: right;
+}
+@keyframes part-curtain {
+  from {
+    transform: scaleX(1);
+  }
+}
+.follow-spot {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 64%;
+  height: 76%;
+  background: linear-gradient(#fff5bc45, transparent);
+  clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  animation: spot-sweep 6s 1s alternate infinite ease-in-out;
+}
+@keyframes spot-sweep {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(19deg);
+  }
+}
+.pine-wire {
+  display: flex;
+  justify-content: space-around;
+  position: absolute;
+  top: 0;
+  left: 1%;
+  width: 98%;
+  border-bottom: 7px double #47705a;
+  border-radius: 0 0 45% 65%;
+  box-shadow: 0 2px 4px #9a823a;
+  animation: tinsel 4s infinite alternate;
+}
+@keyframes tinsel {
+  to {
+    transform: rotate(1deg) translateY(2px);
+  }
+}
+.pine-wire i {
+  width: 6px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffdc86;
+  box-shadow: 0 0 7px #ffda78;
+  animation: bulb-on 1.5s calc(0.65s + var(--n) * 0.14s) infinite alternate
+    backwards;
+}
+@keyframes bulb-on {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.bauble,
+.candy-hook {
+  position: absolute;
+  right: 4%;
+  top: 12px;
+  width: 14px;
+  height: 18px;
+  transform-origin: top;
+  animation: bauble 3s ease-in-out infinite alternate;
+}
+.bauble {
+  border-radius: 45%;
+  background: radial-gradient(at 30% 30%, #ffe6ae, #b26343 55%, #843957);
+  border-top: 4px solid #bd9565;
+}
+.candy-hook {
+  left: 3%;
+  top: auto;
+  bottom: 12%;
+  border: 4px solid #c67272;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  width: 9px;
+  height: 23px;
+  opacity: 0.6;
+}
+@keyframes bauble {
+  to {
+    transform: rotate(12deg);
+  }
+}
+.wrapped-gift {
+  position: absolute;
+  bottom: 0;
+  right: 8%;
+  width: 28px;
+  height: 18px;
+  background:
+    linear-gradient(90deg, transparent 42%, #dcbe77 43% 54%, transparent 55%),
+    #82606b;
+  border-top: 4px solid #c49861;
+}
+.snow-grain {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 4px white;
+  opacity: 0;
+  animation: winter-fall calc(5s + var(--n) * 0.22s)
+    calc(1.5s + var(--n) * 0.19s) infinite linear;
+}
+@keyframes winter-fall {
+  10%,
+  70% {
+    opacity: 0.8;
+  }
+  45% {
+    translate: 12px 220px;
+  }
+  100% {
+    translate: -8px 630px;
+    opacity: 0;
+  }
+}
+.admit-stub {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  background: #f0d9a7;
+  color: #501c2b;
+  box-shadow: 2px 3px 0 #280f19;
+  transform: rotate(-1deg);
+  border: 3px double #8c5a44;
+}
+.admit-stub div,
+.admit-stub span {
+  padding: 0.65rem;
+}
+.admit-stub strong,
+.admit-stub em {
+  display: block;
+}
+.admit-stub strong {
+  font:
+    italic 700 1.65rem Georgia,
+    serif;
+}
+.admit-stub span {
+  writing-mode: vertical-rl;
+  text-align: center;
+  border-left: 2px dashed #876c59;
+  font: 0.74rem monospace;
+}
+.winter-leaf .stage-bell,
+.winter-leaf .cue-control {
+  align-self: flex-start;
+}
+.cue-reel {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.7rem;
+  background: repeating-linear-gradient(0deg, #725d52 0 5px, #332a2a 5px 16px);
+  border: 4px solid #362d2b;
+}
+.cue-reel li {
+  padding: 0.55rem;
+  background: #eee0c8;
+  border-block: 3px solid #372c28;
+}
+.cue-reel li[data-current='true'] {
+  background: #fff3d9;
+  box-shadow: inset 4px 0 #91394d;
+}
+.cue-reel li button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: transparent;
+  color: #5e2236;
+  padding: 0.1rem 0.3rem;
+  border: 0;
+}
+.cue-reel strong {
+  font:
+    italic bold 1.45rem Georgia,
+    serif;
+}
+.cue-reel p,
+.wardrobe-ledger dd {
+  font-size: 0.96rem;
+}
+.cam-shell {
+  background: #272b32;
+  padding: 0.7rem;
+  border: 3px ridge #677375;
+  border-radius: 0.8rem;
+  color: #d4e8dc;
+}
+.cam-shell > span,
+.cam-shell > small {
+  display: block;
+  font: 0.78rem/1.6 monospace;
+}
+.cam-shell > span {
+  color: #ffb5b6;
+}
+.wardrobe-ledger {
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.wardrobe-ledger div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  border-bottom: 1px dashed #a48170;
+  padding: 0.25rem 0;
+}
+.wardrobe-ledger dt {
+  font:
+    italic bold 1rem Georgia,
+    serif;
+}
+.wardrobe-ledger dd {
+  margin: 0;
+}
+.cue-shot {
+  display: grid;
+  grid-template-columns: minmax(66px, 0.8fr) minmax(0, 1.6fr);
+  gap: 0.6rem;
+  align-items: center;
+}
+.cue-shot .film-slot {
+  padding: 2px;
+}
+.cue-shot .film-slot figcaption {
+  font-size: 0.73rem;
+}
+.wardrobe-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 23rem;
+  align-self: center;
+}
+.wardrobe-contact .native-print img {
+  max-height: 7rem;
+  width: 100%;
+  object-fit: contain;
+}
+
+.desk .leaf-set > .winter-leaf:not(.atelier):not(.cue-desk) { color: #fff3d9; }
+.desk .leaf-set > .winter-leaf.atelier,
+.desk .leaf-set > .winter-leaf.cue-desk { color: #482237; }
+
+
+/* Portrait contact sheet: eliminate the old empty reserved image area. */
+.wardrobe-contact .film-slot{height:auto;align-self:start;display:flex;flex-direction:column;gap:.35rem;margin:0;padding:.45rem;min-width:0}.wardrobe-contact .film-slot .native-print{width:100%;max-width:none;aspect-ratio:auto!important;margin:0}.wardrobe-contact .film-slot .native-print img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}.wardrobe-contact .film-slot figcaption{padding:.3rem .15rem;font-size:.85rem}.wardrobe-contact{align-items:start;max-width:100%;width:100%}
+
+.stage-console{display:grid;gap:.5rem;padding:.7rem;background:#241d27;color:#fff4d5;border:3px solid #bd9465}.stage-console>div{display:flex;flex-wrap:wrap;gap:.4rem}.stage-console button{background:#fff1df;color:#4b263e;padding:.35rem;border:1px solid #d5a976}.stage-console button[aria-pressed=true]{background:#a52f4f;color:white}.cam-shell[data-recording=true]>span{animation:recblink 1s infinite alternate}.wardrobe-contact{align-items:start}.wardrobe-contact .film-slot{height:auto!important;align-self:start}.wardrobe-contact .native-print{aspect-ratio:auto!important;height:auto!important;max-width:100%!important;width:100%!important}.wardrobe-contact .native-print img{height:auto!important;width:100%!important;max-height:none!important;object-fit:contain!important}@keyframes recblink{to{opacity:.4}}@media(prefers-reduced-motion:reduce){.cam-shell[data-recording=true]>span{animation:none}}
+
+.winter-leaf.viewfinder .camera-print {
+  inline-size:min(100%,390px);
+  max-inline-size:390px;
+}
+.winter-leaf .camera-print .native-print {
+  max-inline-size:min(100%,calc(var(--native-w) * 1px / var(--dpr, 1)));
+  margin-inline:auto;
+}

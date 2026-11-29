@@ -1,0 +1,106 @@
+.pocket-object-rack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  border: 2px dashed #b57b86;
+  border-radius: 0.45rem 0.45rem 1rem 1rem;
+  background: #eac2c5;
+  box-shadow: inset 0 8px 16px #71395638;
+  color: #562b43;
+}
+.pocket-object-rack > a,
+.pocket-object-rack summary {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  min-height: 90px;
+  padding: 0.5rem;
+  text-align: center;
+  background: #fff1e1;
+  border: 1px solid #b47c83;
+  border-radius: 0.42rem;
+  color: #562b43;
+  font-weight: bold;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.pocket-object-rack summary::-webkit-details-marker {
+  display: none;
+}
+.pocket-object-rack details[open] {
+  grid-column: 1/-1;
+}
+.pocket-object-rack details > :not(summary) {
+  margin: 0.55rem 0 0;
+}
+.pocket-object {
+  display: block;
+  position: relative;
+  width: 49px;
+  height: 35px;
+  transition: transform 0.3s ease;
+  background: #bd668a;
+  border: 2px solid #723451;
+  border-radius: 5px;
+}
+.pocket-object-rack :is(a, summary):is(:hover, :focus-visible) .pocket-object {
+  transform: translateY(-4px) rotate(-9deg);
+}
+.object-envelope {
+  background:
+    linear-gradient(148deg, transparent 48%, #8c506b 50%, transparent 52%)
+      right/51% 85% no-repeat,
+    linear-gradient(212deg, transparent 48%, #8c506b 50%, transparent 52%)
+      left/51% 85% no-repeat,
+    #e8a6b6;
+}
+.object-quiz {
+  background: repeating-linear-gradient(#fffbeb 0 6px, #dcaac3 7px 8px);
+  width: 29px;
+  transform: rotate(7deg);
+}
+.object-quiz::after {
+  content: '✓';
+  color: #7d2852;
+  font-size: 1.6rem;
+}
+.object-disc,
+.object-clock,
+.object-dial {
+  width: 35px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff3da 0 10%,
+    #8c4a72 13% 32%,
+    #e4a691 36% 48%,
+    #af6185 52%
+  );
+}
+.object-clock,
+.object-dial {
+  background: #f9eadb;
+}
+.object-clock::after,
+.object-dial::after {
+  content: '';
+  position: absolute;
+  inset: 22% 48% 46% 24%;
+  border: solid #713451;
+  border-width: 0 3px 3px 0;
+}
+.object-dial::after {
+  transform: rotate(52deg);
+  inset: 17% 51% 34% 30%;
+}
+[data-quality='lite'] .pocket-object {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pocket-object {
+    transition: none !important;
+  }
+}

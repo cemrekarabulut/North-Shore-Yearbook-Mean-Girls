@@ -1,0 +1,94 @@
+.hint-reserve {
+  position: relative;
+  isolation: isolate;
+  min-block-size: clamp(6.7rem, 26cqi, 7.65rem);
+  inline-size: min(calc(100% - 0.55rem), 22rem);
+  overflow: clip;
+  contain: paint;
+  margin-inline-start: 0.24rem;
+}
+.hint-note {
+  position: absolute;
+  inset: 0.55rem 2.6rem 0.65rem 0.32rem;
+  display: grid;
+  align-content: center;
+  padding: 0.45rem 0.6rem 0.5rem 0.8rem;
+  color: #542243;
+  border-inline-start: 2px solid
+    color-mix(in srgb, var(--accent, #a54170) 53%, #e1a4bd);
+  background:
+    linear-gradient(162deg, #fff6, transparent 67%), var(--hint-stock);
+  box-shadow: var(--shadow-contact), var(--shadow-ambient);
+  font: 600 clamp(1.25rem, 5cqi, 1.62rem)/1.08
+    var(--world-hand, var(--font-hand));
+  text-wrap: balance;
+  transform: rotate(var(--hint-angle));
+  animation: hint-slap 0.24s var(--motion-ease) both;
+}
+.hint-note[data-tone='pink'] {
+  --hint-stock: #f6c6da;
+}
+.hint-note[data-tone='yellow'] {
+  --hint-stock: #fee0a3;
+}
+.hint-note::before {
+  content: '';
+  position: absolute;
+  inset: -5px auto auto 17%;
+  inline-size: 44px;
+  block-size: 11px;
+  transform: rotate(3deg);
+  background: #f1e4bb99;
+}
+.hint-note::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0.2rem -0.16rem auto;
+  inline-size: 26%;
+  block-size: 0.3rem;
+  transform: rotate(-3deg);
+  background: #63365050;
+  filter: blur(3px);
+}
+.hint-heart {
+  position: absolute;
+  inset: 0.18rem 0.22rem auto auto;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+.hint-arrow {
+  position: absolute;
+  inset: auto 0 0.06rem auto;
+  inline-size: 2.9rem;
+  block-size: 2.2rem;
+  color: var(--pen, #842b55);
+}
+.hint-arrow path {
+  stroke-dasharray: 1;
+  animation: hint-arrow 0.48s 0.16s both;
+}
+@keyframes hint-slap {
+  from {
+    transform: scale(1.15) rotate(0deg);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.03) rotate(calc(var(--hint-angle) - 1deg));
+  }
+}
+@keyframes hint-arrow {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+[data-still='true'] :is(.hint-note, .hint-arrow path),
+[data-quality='lite'] :is(.hint-note, .hint-arrow path) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint-note,
+  .hint-arrow path {
+    animation: none;
+  }
+}

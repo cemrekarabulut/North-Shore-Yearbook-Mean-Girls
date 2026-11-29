@@ -1,0 +1,47 @@
+@layer components {
+  label {
+    @apply grid gap-2 text-sm font-bold text-muted;
+  }
+  input,
+  select,
+  textarea {
+    @apply w-full rounded-xl border border-rule bg-white px-3 py-2.5 text-base font-normal text-ink outline-none transition focus:border-berry focus:ring-1 focus:ring-berry;
+  }
+  .result-count {
+    @apply mb-4 text-sm font-bold text-muted;
+  }
+  .archive-status {
+    @apply my-4 flex flex-wrap items-center gap-2 text-sm text-muted;
+  }
+  .loading-dot {
+    @apply inline-block size-2.5 rounded-full bg-berry;
+    animation: pulse 0.8s alternate infinite;
+  }
+  .empty {
+    @apply rounded-2xl border border-dashed border-rule px-5 py-6 text-muted;
+  }
+  .notebook {
+    @apply grid gap-6 md:grid-cols-[.85fr_1.15fr];
+  }
+  .note-form {
+    @apply grid h-fit gap-4 rounded-2xl border border-rule bg-[#f9e2ea] p-5 md:p-7;
+  }
+  .notes {
+    @apply grid content-start gap-4;
+  }
+  .note-paper {
+    @apply relative grid gap-3 rounded border border-rule bg-white p-5 shadow-sm;
+    animation: paper-slide 0.5s ease-out both;
+  }
+  .note-paper::before {
+    @apply absolute -top-2 right-9 h-4 w-16 rotate-[-7deg] bg-[#e9a4c3]/70 content-[''];
+  }
+  .note-paper h2 {
+    @apply text-xl text-berry;
+  }
+  .note-paper p {
+    @apply wrap-break-word whitespace-pre-wrap;
+  }
+}
+
+

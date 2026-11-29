@@ -1,0 +1,49 @@
+.desk .leaf-set > .halloween-party {
+  gap: clamp(.5rem, 2.4cqi, .85rem);
+  background:
+    radial-gradient(ellipse at 86% 8%, #5d416a, transparent 52%),
+    linear-gradient(135deg, #321e36, #21182b);
+  color: #fff0dc;
+}
+.halloween-party :is(h1, h2, .field-kicker, q) { color: #fff0dc }
+.haunted-margin {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  max-block-size: 1.8rem;
+}
+.haunted-margin svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: #e9ad86;
+}
+.haunted-margin svg:nth-child(2) {
+  animation: haunted-sway 9s ease-in-out infinite alternate;
+}
+@keyframes haunted-sway { to { transform: rotate(10deg) translateY(3px) } }
+.halloween-party .photo-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+.halloween-party .photo-tabs button {
+  padding: .38rem .63rem;
+  border: 1px solid #b3918c;
+  background: #fff0d5;
+  color: #542b48;
+}
+.halloween-party .photo-tabs button[aria-pressed='true'] {
+  background: #a83c70;
+  color: #fff;
+}
+.halloween-party p.costume-summary {
+  margin: 0;
+  font-size: .9rem;
+  color: #ffe2c8;
+}
+[data-quality='lite'] .haunted-margin svg,
+[data-still='true'] .haunted-margin svg { animation: none }
+[data-paused='true'] .haunted-margin svg { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+  .haunted-margin svg { animation: none }
+}

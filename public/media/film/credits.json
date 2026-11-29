@@ -1,0 +1,356 @@
+{
+  "winter/stage": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://geektyrant.com/news/tina-fey-and-busy-phillips-hosting-a-mean-girls-viewing-party-on-facebook",
+    "alt": "Four dancers line up in red Santa outfits and black gloves on a snowy school stage."
+  },
+  "winter/close-up": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.vanityfair.it/article/mean-girls-film-stereotipi",
+    "alt": "Regina and Cady pose in Santa hats with their arms raised on the school stage."
+  },
+  "winter/audience": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.independent.co.uk/arts-entertainment/tv/features/amy-poehler-golden-globes-host-b1804706.html",
+    "alt": "Mrs. George holds a camcorder and extends her free hand toward the stage."
+  },
+  "halloween/arrival": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.digitalspy.com/movies/a817924/lindsay-lohan-desperate-for-mean-girls-sequel/",
+    "alt": "Cady smiles in a white bridal veil, black wig and exaggerated teeth at the party.",
+    "hotspots": {
+      "Veil": {
+        "x": 24,
+        "y": 17
+      },
+      "Teeth": {
+        "x": 44,
+        "y": 42
+      }
+    }
+  },
+  "halloween/regina": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://web.uk.com/make-a-halloween-basket-for-your-ex-and-i-ll-tell-you-how-petty-you-are-58662.html",
+    "alt": "Regina wears tall white bunny ears with pink centers and a fluffy cuff while talking to Aaron.",
+    "hotspots": {
+      "Bunny ears": {
+        "x": 79,
+        "y": 8
+      },
+      "Cuff": {
+        "x": 55,
+        "y": 91
+      }
+    }
+  },
+  "halloween/cady": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/thats-a-scary-mask-bro/",
+    "alt": "Cady walks away from the party at night, visibly upset, still wearing her bridal veil and black wig."
+  },
+  "plastics/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://uk.movies.yahoo.com/rachel-mc-adams-lindsay-lohan-mean-girls-sequel-092133171.html",
+    "alt": "Cady walks beside Karen, Regina and Gretchen in the North Shore hallway.",
+    "hotspots": {
+      "Cady": {
+        "x": 24,
+        "y": 23
+      },
+      "Karen": {
+        "x": 47,
+        "y": 25
+      },
+      "Regina": {
+        "x": 61,
+        "y": 21
+      },
+      "Gretchen": {
+        "x": 76,
+        "y": 27
+      }
+    }
+  },
+  "regina-george/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.pinterest.com/pin/153474299797794131/",
+    "alt": "Regina in a black sweater over a pink shirt.",
+    "objectPosition": "50% 25%"
+  },
+  "gretchen-wieners/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.cheatsheet.com/news/mean-girls-amanda-seyfried-based-karens-whispy-voice-another-iconic-blonde.html/",
+    "alt": "Gretchen in lavender at the lunch table.",
+    "objectPosition": "50% 28%"
+  },
+  "karen-smith/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.cheatsheet.com/news/mean-girls-amanda-seyfried-based-karens-whispy-voice-another-iconic-blonde.html/",
+    "alt": "Karen holding candy at the cafeteria table.",
+    "objectPosition": "50% 24%"
+  },
+  "cady-heron/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.independent.co.uk/life-style/people-pleasing-mental-health-issues-reason-b2949264.html",
+    "alt": "Cady wearing a pink shirt beside a collage of magazine clippings.",
+    "objectPosition": "50% 25%"
+  },
+  "art-freaks/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.altpress.com/mean-girls-best-moments-punk/",
+    "alt": "Cady, Janis and Damian sit together on the grass."
+  },
+  "janis-ian/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.esquire.com/entertainment/movies/a27319665/mean-girls-15-year-anniversary-janis-ian/",
+    "alt": "Janis outside with Damian.",
+    "objectPosition": "50% 26%"
+  },
+  "damian-leigh/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.esquire.com/entertainment/movies/a27319665/mean-girls-15-year-anniversary-janis-ian/",
+    "alt": "Damian holds a hand beside his face outdoors.",
+    "objectPosition": "50% 30%"
+  },
+  "faculty/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.vanityfair.com/hollywood/2023/02/tina-fey-and-tim-meadows-will-make-fetch-happen-again-in-mean-girls-movie-musical",
+    "alt": "Mr. Duvall and Ms. Norbury talking in school."
+  },
+  "sharon-norbury/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://vocal.media/geeks/from-prof-mcgonagall-to-ms-honey-5-of-the-best-tv-movie-teachers-ever",
+    "alt": "Ms. Norbury in glasses at the chalkboard."
+  },
+  "ron-duvall/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.businessinsider.com/mean-girls-where-are-they-now-2017-10",
+    "alt": "Mr. Duvall in his shirt and tie."
+  },
+  "george-house/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.imdb.com/title/tt0377092/mediaviewer/rm2790665728/",
+    "alt": "Mrs. George welcomes the girls into the foyer holding her dog."
+  },
+  "kylie-george/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://meangirls.fandom.com/wiki/Kylie_George",
+    "alt": "Kylie dancing in front of the television at home."
+  },
+  "june-george/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.imdb.com/title/tt0377092/mediaviewer/rm2790665728/",
+    "alt": "Mrs. George in her pink tracksuit holding her dog."
+  },
+  "aaron/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.independent.co.uk/life-style/mean-girls-day-october-3-lindsay-lohan-cady-quote-aaron-samuels-a9138116.html",
+    "alt": "Aaron turns to Cady at the desk behind him in calculus class."
+  },
+  "aaron-samuels/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://parade.com/movies/jonathan-bennett-mean-girls-day-october-3-2025-exclusive",
+    "alt": "Aaron smiles as he looks toward Cady."
+  },
+  "the-guys/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.yahoo.com/entertainment/pitch-perfect-mean-girls-cameo-140000642.html",
+    "alt": "The North Shore Mathletes at their competition desks."
+  },
+  "jason/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.imdb.com/title/tt0377092/mediaviewer/rm648596993",
+    "alt": "Jason wearing a striped shirt in the cafeteria."
+  },
+  "kevin-gnapoor/portrait": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.elle.com/culture/movies-tv/g28973/best-film-nerds/",
+    "alt": "Kevin Gnapoor in the school hallway."
+  },
+  "lunch-invite/01": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/why-dont-i-know-you/",
+    "alt": "Cady, in blue plaid, sits down beside the three girls at a crowded lunch table."
+  },
+  "lunch-invite/02": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/why-dont-i-know-you/",
+    "alt": "Regina leans across the cafeteria table and smiles at Cady."
+  },
+  "lunch-invite/03": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/why-dont-i-know-you/",
+    "alt": "Cady speaks across the table to Regina."
+  },
+  "lunch-invite/04": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/why-dont-i-know-you/",
+    "alt": "The three girls look toward Cady as students gather around the other tables."
+  },
+  "lunch-invite/05": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/on-wednesdays-wear-pink/",
+    "alt": "Cady looks toward the girls after the invitation."
+  },
+  "lunch-invite/06": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/on-wednesdays-wear-pink/",
+    "alt": "Karen looks up from the table as she explains what to wear on Wednesday.",
+    "objectPosition": "46% 36%"
+  },
+  "lunch-refusal/01": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/we-have-talk-you/",
+    "alt": "Karen and Gretchen approach the lunch table with their trays."
+  },
+  "lunch-refusal/02": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/we-have-talk-you/",
+    "alt": "Cady looks on from her seat at the table."
+  },
+  "lunch-refusal/03": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/we-have-talk-you/",
+    "alt": "Karen and Gretchen sit side by side across the table from Regina."
+  },
+  "lunch-refusal/04": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/we-have-talk-you/",
+    "alt": "Regina looks back at the girls with a furrowed brow."
+  },
+  "lunch-refusal/05": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/we-have-talk-you/",
+    "alt": "Karen leans forward to remind the table how its dress rules worked for her."
+  },
+  "lunch-refusal/06": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/we-have-talk-you/",
+    "alt": "Gretchen leans towards Regina as she tells her she cannot sit with them."
+  },
+  "map/janis-tour": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/you-got-freshmen/",
+    "alt": "Cady reads the paper map of North Shore on her way through the cafeteria."
+  },
+  "map/janis-damian": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/you-got-freshmen/",
+    "alt": "Damian and Janis look across the room from their lunch table."
+  },
+  "map/plastics": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/you-got-freshmen/",
+    "alt": "The Plastics at their cafeteria table during Janis’s tour."
+  },
+  "halloween/party-wide": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.imdb.com/title/tt0377092/mediaviewer/rm760125953/",
+    "alt": "Cady in a white veil stands beside Gretchen and Karen, who hold red cups at the Halloween party."
+  },
+  "halloween/gretchen-costume": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.imdb.com/title/tt0377092/mediaviewer/rm760125953/",
+    "alt": "Gretchen wears a pointed headband and glossy black long-sleeved outfit and holds a red cup.",
+    "hotspots": {
+      "Headband": {
+        "x": 52,
+        "y": 17
+      },
+      "Sleeve": {
+        "x": 65,
+        "y": 52
+      },
+      "Cup": {
+        "x": 51,
+        "y": 64
+      }
+    }
+  },
+  "halloween/karen-mouse": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://parade.com/news/iconic-mean-girls-star-turns-40-amanda-seyfried",
+    "alt": "Karen points to her fuzzy round ears while wearing a black sleeveless outfit.",
+    "hotspots": {
+      "Ears": {
+        "x": 66,
+        "y": 14
+      },
+      "Black top": {
+        "x": 68,
+        "y": 89
+      }
+    }
+  },
+  "pink/group": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.independent.co.uk/arts-entertainment/films/news/mean-girls-2-lindsay-lohan-wants-sequel-where-they-re-all-cheating-housewives-9752282.html",
+    "alt": "Cady, Karen, Regina and Gretchen eat together in pink at the cafeteria table."
+  },
+  "pink/first-wednesday": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.vogue.mx/articulo/camiseta-polo-de-cady-en-mean-girls-es-tendencia-en-otono-invierno-2023",
+    "alt": "Cady wears a loose pink polo beside Karen at the lunch table."
+  },
+  "winter/track-stops": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://www.bustle.com/articles/130638-how-to-do-the-mean-girls-jingle-bell-rock-dance-in-15-easy-steps",
+    "alt": "Two dancers collide in front of the snow-covered stage scenery."
+  },
+  "winter/cady-singing": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/what-a-bright-time-its-the-right-time-to-rock-the-night-away-jingle-bell-time-is-a-swell-time-to-go/",
+    "alt": "Cady sings at center stage as the other three turn toward her."
+  },
+  "winter/audience-joins": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/what-a-bright-time-its-the-right-time-to-rock-the-night-away-jingle-bell-time-is-a-swell-time-to-go/",
+    "alt": "Seen from the stage, the four dancers face rows of students and families."
+  },
+  "winter/costumes": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/what-a-bright-time-its-the-right-time-to-rock-the-night-away-jingle-bell-time-is-a-swell-time-to-go/",
+    "alt": "Gretchen, Regina, Cady and Karen stand in a row wearing Santa hats, red tops and skirts, black belts and long black gloves.",
+    "hotspots": {
+      "Gloves": {
+        "x": 16.3,
+        "y": 69
+      },
+      "Hat": {
+        "x": 40.5,
+        "y": 26
+      },
+      "Red skirt": {
+        "x": 54.7,
+        "y": 68
+      },
+      "Trim": {
+        "x": 55.6,
+        "y": 48
+      }
+    }
+  },
+  "winter/gretchen-costume": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/what-a-bright-time-its-the-right-time-to-rock-the-night-away-jingle-bell-time-is-a-swell-time-to-go/",
+    "alt": "Gretchen turns in a Santa hat and a red top edged with white trim."
+  },
+  "winter/karen-costume": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "url": "https://clip.cafe/mean-girls-2004/what-a-bright-time-its-the-right-time-to-rock-the-night-away-jingle-bell-time-is-a-swell-time-to-go/",
+    "alt": "Karen wears a Santa hat, a red outfit with white trim, a black belt and long black gloves."
+  },
+  "spring-fling/on-stage": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "original": "media/spring-film/speech.webp",
+    "alt": "Cady stands beside Principal Duvall wearing the Spring Fling crown.",
+    "objectPosition": "50% 50%"
+  },
+  "spring-fling/crowd": {
+    "credit": "Mean Girls (2004) · Paramount Pictures",
+    "original": "media/spring-film/crowd.webp",
+    "alt": "Cady faces a crowd at the school dance.",
+    "objectPosition": "50% 50%"
+  }
+}

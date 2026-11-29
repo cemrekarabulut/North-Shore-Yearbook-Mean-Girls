@@ -1,0 +1,65 @@
+[data-arrival='waiting'] [data-arrival-piece] {
+  opacity: 0;
+}
+[data-arrival='ready'] [data-arrival-piece] {
+  animation: paper-arrival var(--motion-settle) var(--motion-ease) both;
+  animation-delay: calc(var(--i, 0) * var(--motion-stagger));
+}
+@keyframes paper-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(var(--arrival-distance, 0.6rem));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.paper-invite {
+  animation: paper-invite 8s var(--motion-ease) infinite;
+}
+@keyframes paper-invite {
+  0%,
+  10%,
+  18%,
+  100% {
+    rotate: 0deg;
+  }
+  14% {
+    rotate: -3deg;
+  }
+}
+[data-paper-drag] {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  translate: var(--drag-x, 0px) var(--drag-y, 0px);
+  transition: translate var(--motion-press) var(--motion-spring);
+}
+[data-paper-drag][data-dragging='true'] {
+  cursor: grabbing;
+  scale: 1.04;
+  transition: none;
+}
+:is([data-still='true'], [data-quality='lite'])
+  :is([data-arrival-piece], .paper-invite) {
+  opacity: 1;
+  animation: none;
+}
+[data-quality='lite'] [data-paper-drag] {
+  transition: none;
+}
+[data-paused='true'] :is([data-arrival-piece], .paper-invite) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-arrival-piece], .paper-invite) {
+    opacity: 1;
+    animation: none;
+  }
+  [data-paper-drag] {
+    transition: none;
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "cast": [
+    {
+      "title": "Tina Fey",
+      "url": "https://en.wikipedia.org/wiki/Tina_Fey",
+      "role": "Mme Sharon Norbury"
+    },
+    {
+      "title": "Lacey Chabert",
+      "url": "https://en.wikipedia.org/wiki/Lacey_Chabert",
+      "role": "Gretchen Wieners"
+    },
+    {
+      "title": "Tim Meadows",
+      "url": "https://en.wikipedia.org/wiki/Tim_Meadows",
+      "role": "principal Ron Duvall"
+    },
+    {
+      "title": "Rachel McAdams",
+      "url": "https://en.wikipedia.org/wiki/Rachel_McAdams",
+      "role": "Regina George"
+    },
+    {
+      "title": "Amy Poehler",
+      "url": "https://en.wikipedia.org/wiki/Amy_Poehler",
+      "role": "June George"
+    },
+    {
+      "title": "Amanda Seyfried",
+      "url": "https://en.wikipedia.org/wiki/Amanda_Seyfried",
+      "role": "Karen Smith"
+    },
+    {
+      "title": "Lizzy Caplan",
+      "url": "https://en.wikipedia.org/wiki/Lizzy_Caplan",
+      "role": "Janis Ian"
+    },
+    {
+      "title": "Daniel Franzese",
+      "url": "https://en.wikipedia.org/wiki/Daniel_Franzese",
+      "role": "Damian Leigh"
+    },
+    {
+      "title": "Jonathan Bennett",
+      "url": "https://en.wikipedia.org/wiki/Jonathan_Bennett_(actor)",
+      "role": "Aaron Samuels"
+    },
+    {
+      "title": "Daniel DeSanto",
+      "url": "https://en.wikipedia.org/wiki/Daniel_DeSanto",
+      "role": "Jason"
+    },
+    {
+      "title": "Lindsay Lohan",
+      "url": "https://en.wikipedia.org/wiki/Lindsay_Lohan",
+      "role": "Cady Heron"
+    },
+    {
+      "title": "Rajiv Surendra",
+      "url": "https://en.wikipedia.org/wiki/Rajiv_Surendra",
+      "role": "Kevin Gnapoor"
+    },
+    {
+      "title": "Nicole Crimi",
+      "url": "https://fr.wikipedia.org/wiki/Lolita_malgr%C3%A9_moi#Distribution",
+      "role": "Kylie George"
+    }
+  ],
+  "soundtrack": [
+    {
+      "number": 1,
+      "title": "\" Dancing with Myself \" ( Generation X cover)",
+      "artist": "The Donnas",
+      "length": "3:29"
+    },
+    {
+      "number": 2,
+      "title": "\" God Is a DJ \"",
+      "artist": "Pink",
+      "length": "3:46"
+    },
+    {
+      "number": 3,
+      "title": "\" Milkshake \"",
+      "artist": "Kelis",
+      "length": "3:05"
+    },
+    {
+      "number": 4,
+      "title": "\"Sorry (Don't Ask Me)\"",
+      "artist": "All Too Much",
+      "length": "2:57"
+    },
+    {
+      "number": 5,
+      "title": "\"Built This Way\" (Slow Remix)",
+      "artist": "Samantha Ronson",
+      "length": "4:16"
+    },
+    {
+      "number": 6,
+      "title": "\" Rip Her to Shreds \" ( Blondie cover)",
+      "artist": "Boomkat",
+      "length": "4:07"
+    },
+    {
+      "number": 7,
+      "title": "\" Overdrive \"",
+      "artist": "Katy Rose",
+      "length": "2:54"
+    },
+    {
+      "number": 8,
+      "title": "\" One Way or Another \"",
+      "artist": "Blondie",
+      "length": "3:28"
+    },
+    {
+      "number": 9,
+      "title": "\" Operate \"",
+      "artist": "Peaches",
+      "length": "3:30"
+    },
+    {
+      "number": 10,
+      "title": "\"Misty Canyon\"",
+      "artist": "Anjali Bhatia",
+      "length": "4:23"
+    },
+    {
+      "number": 11,
+      "title": "\"Mean Gurl\"",
+      "artist": "Gabriel Rene",
+      "length": "3:27"
+    },
+    {
+      "number": 12,
+      "title": "\"Hated\"",
+      "artist": "Nikki Cleary",
+      "length": "2:48"
+    },
+    {
+      "number": 13,
+      "title": "\"Psyche Rock\" ( Fatboy Slim Malpaso Mix)",
+      "artist": "Pierre Henry",
+      "length": "6:32"
+    },
+    {
+      "number": 14,
+      "title": "\"The Mathlete Rap\"",
+      "artist": "Rajiv Surendra",
+      "length": "0:35"
+    }
+  ]
+}
