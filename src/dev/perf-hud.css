@@ -1,0 +1,79 @@
+.perf-hud {
+  position: fixed;
+  z-index: 10000;
+  inset: auto 0.75rem 0.75rem auto;
+  inline-size: min(24rem, calc(100vw - 1.5rem));
+  max-block-size: min(60vh, 26rem);
+  overflow: auto;
+  color: #fdf4ff;
+  background: #24182a;
+  border: 1px solid #c58bd8;
+  border-radius: 0.5rem;
+  font:
+    0.8rem / 1.4 ui-monospace,
+    monospace;
+}
+
+.perf-hud summary {
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+}
+
+.perf-hud-body {
+  padding: 0 0.65rem 0.5rem;
+}
+
+.perf-hud p,
+.perf-hud dl {
+  margin: 0.4rem 0;
+}
+
+.perf-hud-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-hud-metrics dd {
+  margin: 0;
+  text-align: end;
+}
+
+.perf-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.perf-hud button {
+  min-block-size: 2.75rem;
+  padding: 0.25rem 0.55rem;
+  color: #24182a;
+  background: #f2d7f8;
+  border-radius: 0.25rem;
+}
+
+.perf-hud :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.perf-hud textarea {
+  inline-size: 100%;
+  margin-block-start: 0.4rem;
+  background: #fff;
+  color: #24182a;
+}
+
+.perf-hud :is(ol, ul) {
+  margin: 0.3rem 0;
+  padding-inline-start: 1.6rem;
+  list-style: revert;
+}
+
+.perf-hud code {
+  display: block;
+  overflow-wrap: anywhere;
+}

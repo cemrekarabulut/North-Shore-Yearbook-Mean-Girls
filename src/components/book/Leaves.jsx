@@ -25,6 +25,7 @@ export function LeafView({
       className="leaf-set"
       data-mood={spread.theme}
       data-chapter={spread.id}
+      data-part={import.meta.env.DEV ? spread.part : undefined}
       data-still={still || undefined}
       data-flip-measure={measure || undefined}
       inert={still || undefined}

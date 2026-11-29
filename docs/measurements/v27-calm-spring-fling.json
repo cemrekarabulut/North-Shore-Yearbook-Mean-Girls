@@ -1,0 +1,250 @@
+{
+  "support": {
+    "long-animation-frame": true,
+    "longtask": true,
+    "layout-shift": true
+  },
+  "viewport": {
+    "width": 1363,
+    "height": 936,
+    "dpr": 1
+  },
+  "quality": "lite",
+  "current": {
+    "spread": "spring-fling:0",
+    "phase": "idle",
+    "frames": {
+      "samples": 120,
+      "fps": 39.57000593550089,
+      "fpsAtP95": 59.523809523812105,
+      "p50": 16.69999999999891,
+      "p95": 16.799999999999272,
+      "over33": 3
+    },
+    "longTasks": 0,
+    "longAnimationFrames": 12,
+    "cls": 0.00001844644343254235,
+    "maxShift": 0.00001844644343254235,
+    "animations": {
+      "running": 0,
+      "nonCompositor": 0,
+      "nonCompositorLoops": 0,
+      "top": []
+    },
+    "peakNonCompositor": 0,
+    "peakNonCompositorLoops": 0,
+    "entries": [
+      {
+        "at": 7770.40000000014,
+        "phase": "idle",
+        "type": "long-animation-frame",
+        "duration": 1016.1999999999534,
+        "blocking": 0
+      },
+      {
+        "at": 8803.300000000047,
+        "phase": "idle",
+        "type": "long-animation-frame",
+        "duration": 1016.8000000000466,
+        "blocking": 0
+      },
+      {
+        "at": 9836.699999999953,
+        "phase": "idle",
+        "type": "long-animation-frame",
+        "duration": 689.6000000000931,
+        "blocking": 0
+      },
+      {
+        "at": 13268.699999999953,
+        "phase": "idle",
+        "type": "long-animation-frame",
+        "duration": 300.10000000009313,
+        "blocking": 0
+      },
+      {
+        "at": 16467.90000000014,
+        "phase": "idle",
+        "type": "long-animation-frame",
+        "duration": 1016.5999999998603,
+        "blocking": 0
+      }
+    ],
+    "shifts": [
+      {
+        "at": 488.80000000004657,
+        "phase": "idle",
+        "value": 0.00001844644343254235,
+        "sources": [
+          "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > small.prom-credit"
+        ]
+      }
+    ],
+    "images": {
+      "count": 7,
+      "rgbaBytes": 1430796
+    }
+  },
+  "spreads": {
+    "spring-fling:0": {
+      "frames": {
+        "samples": 120,
+        "fps": 39.57000593550089,
+        "fpsAtP95": 59.523809523812105,
+        "p50": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "over33": 3
+      },
+      "longTasks": 0,
+      "longAnimationFrames": 12,
+      "cls": 0.00001844644343254235,
+      "maxShift": 0.00001844644343254235,
+      "animations": {
+        "running": 0,
+        "nonCompositor": 0,
+        "nonCompositorLoops": 0,
+        "top": []
+      },
+      "peakNonCompositor": 0,
+      "peakNonCompositorLoops": 0,
+      "entries": [
+        {
+          "at": 521.6999999999534,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1017.2000000001863,
+          "blocking": 0
+        },
+        {
+          "at": 1555.1999999999534,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1016.6000000000931,
+          "blocking": 0
+        },
+        {
+          "at": 2587.8000000000466,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1017.3000000000466,
+          "blocking": 0
+        },
+        {
+          "at": 3621.100000000093,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1016.3999999999069,
+          "blocking": 0
+        },
+        {
+          "at": 4653.90000000014,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1016.8999999999069,
+          "blocking": 0
+        },
+        {
+          "at": 5686.800000000047,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1017.6000000000931,
+          "blocking": 0
+        },
+        {
+          "at": 6720.300000000047,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1017.1999999999534,
+          "blocking": 0
+        },
+        {
+          "at": 7770.40000000014,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1016.1999999999534,
+          "blocking": 0
+        },
+        {
+          "at": 8803.300000000047,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1016.8000000000466,
+          "blocking": 0
+        },
+        {
+          "at": 9836.699999999953,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 689.6000000000931,
+          "blocking": 0
+        },
+        {
+          "at": 13268.699999999953,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 300.10000000009313,
+          "blocking": 0
+        },
+        {
+          "at": 16467.90000000014,
+          "phase": "idle",
+          "type": "long-animation-frame",
+          "duration": 1016.5999999998603,
+          "blocking": 0
+        }
+      ],
+      "shifts": [
+        {
+          "at": 488.80000000004657,
+          "phase": "idle",
+          "value": 0.00001844644343254235,
+          "sources": [
+            "#book-content > section.reader > div.spread:nth-of-type(1) > div.leaf-set > article.leaf:nth-of-type(1) > small.prom-credit"
+          ]
+        }
+      ],
+      "images": {
+        "count": 7,
+        "rgbaBytes": 1430796,
+        "images": [
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/on-stage/eb7058b60031-480.webp",
+            "width": 405,
+            "height": 303
+          },
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/spring-fling/crowd/1a4e38b15f1e-480.webp",
+            "width": 430,
+            "height": 288
+          },
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/regina-george/portrait/9c1763dfe93f-192.webp",
+            "width": 132,
+            "height": 132
+          },
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/gretchen-wieners/portrait/8d0fd600928f-192.webp",
+            "width": 132,
+            "height": 189
+          },
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/karen-smith/portrait/fbaed87b142e-192.webp",
+            "width": 132,
+            "height": 191
+          },
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/janis-ian/portrait/e728b8aeae33-192.webp",
+            "width": 132,
+            "height": 163
+          },
+          {
+            "src": "http://127.0.0.1:4173/media/film/optimized/damian-leigh/portrait/ddbfd68b3df9-192.webp",
+            "width": 132,
+            "height": 167
+          }
+        ]
+      }
+    }
+  },
+  "turns": []
+}

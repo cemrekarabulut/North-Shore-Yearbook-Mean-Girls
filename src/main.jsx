@@ -18,9 +18,11 @@ import {
 import { Layout } from './components/Layout'
 import { MissingPage } from './components/ui'
 import { Home, preloadReader } from './pages/Home'
-import { lazy } from 'react'
+import { lazy, Suspense } from 'react'
 import { lazyNamed } from './utils/lazyNamed'
 import { legacyFeatureLink } from './data/navigation'
+
+const PerfHud = import.meta.env.DEV ? lazy(() => import('./dev/PerfHud')) : null
 
 const Reel = lazy(() => import('./pages/Reel'))
 const Glossary = lazy(() => import('./pages/Glossary'))
@@ -167,7 +169,18 @@ if (import.meta.env.DEV && params.get('calibrate') === '1') {
         ),
       )
       .catch(() => {})
-  root.render(<App />)
+  const showPerf =
+    PerfHud && (params.get('perf') ?? new URLSearchParams(location.search).get('perf')) === '1'
+  root.render(
+    <>
+      <App />
+      {showPerf && (
+        <Suspense fallback={null}>
+          <PerfHud />
+        </Suspense>
+      )}
+    </>,
+  )
 }
 import './book-extras.css'
 import './creative.css'

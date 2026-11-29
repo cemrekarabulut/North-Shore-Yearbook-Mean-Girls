@@ -98,6 +98,7 @@ export function usePageFlip() {
 
   function finish() {
     if (freeze !== null || turnPhase(flip?.stage, 'ended') !== 'commit') return
+    if (import.meta.env.DEV) window.dispatchEvent(new Event('ns:flip-commit'))
     // Keep the finished paper visible until the live destination can commit.
     startTransition(() => {
       setShown(flip.to)
