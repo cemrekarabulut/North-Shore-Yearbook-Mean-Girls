@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="44" viewBox="0 0 1200 44" role="img" aria-label="">
+<style>
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.s{animation:tw 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.h{animation:beat 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.s,.h{animation:none}}
+</style>
+<defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#ff5fa2" stop-opacity="0"/><stop offset=".25" stop-color="#ff5fa2"/><stop offset=".75" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/></linearGradient></defs>
+<rect x="40" y="21" width="1120" height="2.5" fill="url(#l)" opacity=".55"/>
+<path d="M40 22 H1160" stroke="url(#l)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+<rect x="540" y="8" width="120" height="28" rx="14" fill="#14060f" fill-opacity=".0"/>
+<path class="h" fill="#ff5fa2" d="M600 29.2C584.8 20.4 592.8 10 600 18C607.2 10 615.2 20.4 600 29.2Z"/>
+<path class="s" style="animation-delay:0s" fill="#ffd66b" d="M560 14Q560 22 568 22Q560 22 560 30Q560 22 552 22Q560 22 560 14Z"/><path class="s" style="animation-delay:0.9s" fill="#ffd66b" d="M640 14Q640 22 648 22Q640 22 640 30Q640 22 632 22Q640 22 640 14Z"/><path class="s" style="animation-delay:1.5s" fill="#ff8fba" d="M520 17Q520 22 525 22Q520 22 520 27Q520 22 515 22Q520 22 520 17Z"/><path class="s" style="animation-delay:0.4s" fill="#ff8fba" d="M680 17Q680 22 685 22Q680 22 680 27Q680 22 675 22Q680 22 680 17Z"/>
+</svg>
