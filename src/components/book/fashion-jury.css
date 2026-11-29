@@ -15,10 +15,17 @@
   font-size: 0.85rem;
   margin: 0 !important;
 }
+/* The leaf scrolls vertically. Keep the preview and rack at their full sizes. */
+.jury-stage,
+.jury-picker,
+.jury-swatches {
+  flex-shrink: 0;
+}
 .jury-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 1.12;
+  max-block-size: clamp(17rem, 65cqi, 24rem);
   background-size: cover;
   background-position: center;
   border: 5px double #c08c52;
@@ -28,7 +35,7 @@
 }
 .jury-mirror {
   position: absolute;
-  inset: 12% 20% 5% 39%;
+  inset: 5% 18% 5% 32%;
   border: 3px solid #f9d0ac;
   border-radius: 48% 48% 8% 8%;
   background: radial-gradient(#f9e4eb, #bb6b91);
@@ -113,15 +120,18 @@
 }
 .jury-swatches {
   display: flex;
+  width: 100%;
+  min-width: 0;
+  contain: inline-size;
   overflow-x: auto;
+  overflow-y: hidden;
   gap: 5px;
   padding: 4px;
-  max-width: 100%;
 }
 .jury-swatches button {
-  flex: 0 0 45px;
+  flex: 0 0 clamp(3.125rem, 13cqi, 4rem);
+  block-size: clamp(4.25rem, 17cqi, 5rem);
   padding: 2px;
-  height: 62px;
   overflow: hidden;
 }
 .jury-swatches img {
@@ -348,5 +358,3 @@
   background: #e5f4e6;
 }
 .jury-room .closet {width:100%}
-.jury-room .jury-swatches {align-self:stretch;width:100%}
-.jury-room .jury-swatches {contain:inline-size;overflow:auto}
