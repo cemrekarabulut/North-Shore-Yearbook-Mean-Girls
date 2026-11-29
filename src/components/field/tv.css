@@ -344,7 +344,7 @@
 }
 
 .desk .leaf-set > .forecast-outlook-leaf {
-  justify-content: center;
+  justify-content: safe center;
 }
 
 /* Console keys stay readable when the calendar tints the surrounding paper. */

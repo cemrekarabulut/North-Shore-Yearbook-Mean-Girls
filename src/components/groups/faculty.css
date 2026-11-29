@@ -2,7 +2,7 @@
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   gap: clamp(0.9rem, 4cqi, 1.5rem);
   padding: clamp(1.1rem, 5cqi, 2.6rem);
   color: #263e39;

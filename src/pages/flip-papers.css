@@ -9,15 +9,10 @@
 .flip-papers[data-phase='prep'] {
   visibility: hidden;
 }
-.flip-base,
-.flip-metrics {
+.flip-base {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.flip-metrics {
-  position: absolute;
-  inset: 0 0 auto;
-  visibility: hidden;
+  grid-template-rows: minmax(0, 1fr);
 }
 .flip-slot,
 .face {
@@ -32,9 +27,6 @@
 .face .leaf {
   box-sizing: border-box;
   block-size: 100%;
-}
-.surface[data-paper-phase='run'] {
-  block-size: var(--paper-height, auto);
 }
 .surface[data-paper-phase='run']:not([data-paper-turn='fade'])
   > .leaf-set
@@ -132,8 +124,7 @@
   animation-timing-function: linear;
 }
 @media (max-width: 690px) {
-  .flip-base,
-  .flip-metrics {
+  .flip-base {
     grid-template-columns: minmax(0, 1fr);
   }
   .flip-papers[data-direction] .flipper {

@@ -39,7 +39,7 @@ function MakingOf({ still }) {
     return () => controller.abort()
   }, [still, attempt])
   return (
-    <section className="credit-card">
+    <section className="credit-card credit-build">
       <h3>Making of</h3>
       {build ? (
         <>

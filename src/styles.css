@@ -1,5 +1,6 @@
 @layer theme, tokens, base, components, spreads, utilities, still, activity;
 @import './design/leaf-activity.css';
+@import './pages/reader-geometry.css';
 @import './design/tokens.css' layer(tokens);
 @import './design/materials.css' layer(components);
 @import './design/typography.css' layer(components);
@@ -43,6 +44,9 @@ body,
 #root {
   min-height: 100%;
   margin: 0;
+}
+html {
+  scrollbar-gutter: stable;
 }
 body {
   font-family: var(--font-sans);
@@ -290,7 +294,7 @@ summary {
   min-height: clamp(410px, 62svh, 680px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
   gap: 1.15rem;
 }
 .leaf[data-leaf-index='0'] {

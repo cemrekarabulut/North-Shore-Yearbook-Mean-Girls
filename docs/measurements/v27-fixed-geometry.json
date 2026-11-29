@@ -1,0 +1,335 @@
+{
+  "pass": true,
+  "geometry": [
+    {
+      "width": 1280,
+      "checked": 18,
+      "expected": [
+        [
+          1110,
+          943.19
+        ],
+        [
+          1110,
+          877.59
+        ],
+        [
+          1110,
+          756
+        ],
+        [
+          [
+            550,
+            746
+          ],
+          [
+            550,
+            746
+          ]
+        ]
+      ],
+      "failures": []
+    },
+    {
+      "width": 390,
+      "checked": 18,
+      "expected": [
+        [
+          351,
+          939.19
+        ],
+        [
+          351,
+          873.59
+        ],
+        [
+          351,
+          752
+        ],
+        [
+          [
+            341,
+            742
+          ]
+        ]
+      ],
+      "failures": []
+    }
+  ],
+  "turns": [
+    {
+      "from": "contents",
+      "to": "spring-fling",
+      "mode": "Full",
+      "width": 1280,
+      "start": [
+        1110,
+        756
+      ],
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0,
+      "shifts": [],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "cut"
+      ]
+    },
+    {
+      "from": "cover",
+      "to": "contents",
+      "mode": "Full",
+      "width": 1280,
+      "start": null,
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0,
+      "shifts": [],
+      "phases": [],
+      "kinds": []
+    },
+    {
+      "from": "forecast",
+      "to": "rulebook",
+      "mode": "Full",
+      "width": 1280,
+      "start": [
+        1110,
+        756
+      ],
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0.000023622521639616436,
+      "shifts": [
+        {
+          "value": 0.000023622521639616436,
+          "sources": [
+            "margin-ink",
+            "paper-tape"
+          ]
+        }
+      ],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "flip"
+      ]
+    },
+    {
+      "from": "rulebook",
+      "to": "forecast",
+      "mode": "Full",
+      "width": 1280,
+      "start": [
+        1110,
+        756
+      ],
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0.000023597799859090993,
+      "shifts": [
+        {
+          "value": 0.000023597799859090993,
+          "sources": [
+            "margin-ink",
+            "paper-tape"
+          ]
+        }
+      ],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "flip"
+      ]
+    },
+    {
+      "from": "back-pocket",
+      "to": "end-credits",
+      "mode": "Full",
+      "width": 1280,
+      "start": [
+        1110,
+        756
+      ],
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0.0008070897690602537,
+      "shifts": [
+        {
+          "value": 0.0008070897690602537,
+          "sources": [
+            "margin-ink",
+            "paper-tape"
+          ]
+        }
+      ],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "flip"
+      ]
+    },
+    {
+      "from": "end-credits",
+      "to": "back-pocket",
+      "mode": "Full",
+      "width": 1280,
+      "start": [
+        1110,
+        756
+      ],
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0,
+      "shifts": [],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "flip"
+      ]
+    },
+    {
+      "from": "back-pocket",
+      "to": "end-credits",
+      "mode": "Full",
+      "width": 390,
+      "start": [
+        351,
+        752
+      ],
+      "end": [
+        351,
+        752
+      ],
+      "cls": 0.0004840912037037037,
+      "shifts": [
+        {
+          "value": 0.0004840912037037037,
+          "sources": [
+            "margin-ink"
+          ]
+        }
+      ],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "cut"
+      ]
+    },
+    {
+      "from": "contents",
+      "to": "spring-fling",
+      "mode": "Full",
+      "width": 390,
+      "start": [
+        351,
+        752
+      ],
+      "end": [
+        351,
+        752
+      ],
+      "cls": 0.0007744430121527777,
+      "shifts": [
+        {
+          "value": 0.000012199956597222221,
+          "sources": [
+            "paper-sticker world-hand"
+          ]
+        },
+        {
+          "value": 0.0007622430555555555,
+          "sources": [
+            "margin-ink"
+          ]
+        }
+      ],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "cut"
+      ]
+    },
+    {
+      "from": "contents",
+      "to": "spring-fling",
+      "mode": "Calm",
+      "width": 1280,
+      "start": [
+        1110,
+        756
+      ],
+      "end": [
+        1110,
+        756
+      ],
+      "cls": 0.0005897738338879429,
+      "shifts": [
+        {
+          "value": 0.0005897738338879429,
+          "sources": [
+            "margin-ink",
+            "paper-tape"
+          ]
+        }
+      ],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "fade"
+      ]
+    },
+    {
+      "from": "end-credits",
+      "to": "end-credits",
+      "mode": "Calm",
+      "width": 390,
+      "start": [
+        351,
+        752
+      ],
+      "end": [
+        351,
+        752
+      ],
+      "cls": 0,
+      "shifts": [],
+      "phases": [
+        "prep",
+        "run"
+      ],
+      "kinds": [
+        "fade"
+      ]
+    }
+  ]
+}

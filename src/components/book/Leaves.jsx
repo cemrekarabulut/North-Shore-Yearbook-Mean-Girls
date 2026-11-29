@@ -1,7 +1,6 @@
 import { Suspense, useLayoutEffect, useMemo, useRef } from 'react'
-import { rendererFor } from './leafLoaders'
+import { rendererForSpread } from './leafLoaders'
 import { StateScreen } from '../ui'
-import { spreads } from './chapters'
 import { World } from '../../design/World'
 import { LeafActivityContext, StillContext } from './stillMode'
 import { createLeafActivity } from './leafActivity'
@@ -16,10 +15,13 @@ export function LeafView({
   z,
   renderer,
   measure = false,
+  source = false,
   active = false,
 }) {
-  const page = spreads.indexOf(spread) + 1
-  const Render = renderer || rendererFor(page)
+  const Lazy = rendererForSpread(spread)
+  // A preloaded module can paint immediately, including in the first prep frame.
+  const Prepared = useMemo(() => Lazy.peek() || Lazy, [Lazy])
+  const Render = renderer || Prepared
   const still = mode === 'still'
   const root = useRef(null)
   const activity = useMemo(
@@ -38,6 +40,7 @@ export function LeafView({
       data-chapter={spread.id}
       data-part={import.meta.env.DEV ? spread.part : undefined}
       data-still={still || undefined}
+      data-turn-source={source || undefined}
       data-flip-measure={measure || undefined}
       inert={still || undefined}
       aria-hidden={still || undefined}

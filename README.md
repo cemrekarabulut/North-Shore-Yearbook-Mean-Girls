@@ -33,6 +33,7 @@ Explore scene props and type `FETCH`, `BURN`, `WEDNESDAY` or `OCT3` outside form
 ## Architecture
 
 - `src/components/book/chapters.js` defines the stable chapter registry. `src/pages/Reader.jsx` renders the book and `src/hooks/usePageFlip.js` manages turns. Its two-frame start phase displays stationary print layers with explicit leaf IDs from `src/utils/flipFaces.js`. `LeafView` and `LeafFrame` render the same leaf in live and still modes. The 350 ms preparation gate chooses a fade when a turn resource misses its deadline.
+- `src/pages/reader-geometry.css` sets the shared frame for all chapters. Long leaves scroll within the book. Run the geometry checks at `/tests/reader-geometry.html` in the development server.
 - `src/design/leaf-activity.css` applies the Reader’s visible-leaf activity flag to CSS animations. Canvas and timed playback subscribe to the same flag. The Node tests check that infinite keyframes use only compositor-friendly properties.
 - `src/design/` contains palette, type and ornament styles. `HintNote.jsx` renders the shared instructions. `src/components/navigation/` implements the themed ribbon and dialog.
 - `src/data/eggs.js` defines the eight objects. `src/design/Egg.jsx` supplies the button and `src/utils/eggs.js` migrates and updates the saved list without duplicates.

@@ -4,9 +4,15 @@ import { spreads } from './chapters.js'
 // Share each promise between early route discovery and React.lazy.
 function preloadLazy(load) {
   let promise
-  const start = () => promise ||= load()
+  let loaded
+  const start = () =>
+    promise ||= load().then((module) => {
+      loaded = module.default
+      return module
+    })
   const Component = lazy(start)
   Component.preload = start
+  Component.peek = () => loaded
   return Component
 }
 function preloadNamed(load, name) {
@@ -43,9 +49,11 @@ const leafRenderers = {
   contents: preloadLazy(() => import('./Contents')),
 }
 
-export function rendererFor(page) {
-  const spread = spreads[page - 1]
+export function rendererForSpread(spread) {
   return spread?.group ? GroupSpread : spread?.moment ? ScenePages : leafRenderers[spread?.id]
+}
+export function rendererFor(page) {
+  return rendererForSpread(spreads[page - 1])
 }
 export function preloadLeaf(page) {
   return rendererFor(page)?.preload()

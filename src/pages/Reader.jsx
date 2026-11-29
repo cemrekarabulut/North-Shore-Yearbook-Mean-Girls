@@ -18,7 +18,7 @@ const LayoutAudit = import.meta.env.DEV
 // Reuse mounted paper content when only the enclosing animation phase changes.
 const PaperLeaf = memo(LeafView)
 
-function FaceLeaf({ face, role, debug, z }) {
+function FaceLeaf({ face, role, debug, z, source }) {
   return (
     <PaperLeaf
       spread={face.spread}
@@ -26,6 +26,7 @@ function FaceLeaf({ face, role, debug, z }) {
       mode={face.mode}
       debug={debug}
       role={role}
+      source={source}
       z={z}
     />
   )
@@ -55,16 +56,6 @@ function FlipPapers({ flip, single, debug, calm, scale, finished }) {
       data-direction={direction}
       onAnimationEnd={animationEnd}
     >
-      {/* Yalnızca --paper-height ölçmek için gerekir; ölçüm prep'te biter, run'da yer tutmasın. */}
-      {flip.stage === 'prep' && (
-        <div className="flip-metrics" inert aria-hidden="true">
-          <PaperLeaf
-            spread={to}
-            leaf={single ? options.toLeaf : null}
-            mode="still"
-          />
-        </div>
-      )}
       <div
         className={'flip-base ' + (flip.kind === 'fade' ? 'is-fade' : '')}
         style={{ zIndex: flipZ.base }}
@@ -75,6 +66,7 @@ function FlipPapers({ flip, single, debug, calm, scale, finished }) {
               face={face}
               debug={debug}
               role={single ? 'base' : index ? 'base-right' : 'base-left'}
+              source={direction !== 'jump' && face.spread === from}
               z={flipZ.base}
             />
           </div>
@@ -88,6 +80,7 @@ function FlipPapers({ flip, single, debug, calm, scale, finished }) {
                 face={faces.front}
                 debug={debug}
                 role="front"
+                source
                 z={flipZ.flipper}
               />
               <i className="flip-shade" aria-hidden="true">
@@ -147,14 +140,18 @@ export default function Reader({
   const turning = flip?.stage === 'prep' || flip?.stage === 'run'
   const surface = useRef(null)
   useLayoutEffect(() => {
-    const element = surface.current
-    const metrics = element?.querySelector('.flip-metrics')
-    if (flip?.stage !== 'prep' || !metrics) return
-    element.style.setProperty(
-      '--paper-height',
-      Math.max(metrics.offsetHeight, 1) + 'px',
-    )
-  }, [flip?.stage])
+    if (flip?.stage !== 'prep') return
+    const root = surface.current
+    // Outgoing copies reflect the reader's position in their scrolling leaves.
+    for (const copy of root.querySelectorAll('[data-turn-source] > .leaf')) {
+      const live = root.querySelector(
+        ':scope > .leaf-set > .leaf[data-leaf-index="' +
+          copy.dataset.leafIndex +
+          '"]',
+      )
+      if (live) copy.scrollTop = live.scrollTop
+    }
+  }, [flip])
   const requestTurn = turn
   const drag = useRef(null)
   const suppressClick = useRef(false)

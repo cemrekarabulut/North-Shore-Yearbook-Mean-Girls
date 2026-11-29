@@ -17,7 +17,15 @@ export function Home() {
   const flipState = usePageFlip()
   if (!flipState.page) return <Suspense fallback={<div className="cover-stage" aria-busy="true" />}><Cover /></Suspense>
   return (
-    <Suspense fallback={<div className="reader-loading"><StateScreen kind="loading" detail="Opening the book…" /></div>}>
+    <Suspense
+      fallback={
+        <section className="reader" aria-busy="true">
+          <div className="spread surface reader-loading">
+            <StateScreen kind="loading" detail="Opening the book…" />
+          </div>
+        </section>
+      }
+    >
       <Reader {...flipState} />
     </Suspense>
   )

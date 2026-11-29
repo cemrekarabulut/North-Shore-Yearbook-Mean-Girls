@@ -36,9 +36,9 @@ test('paper previews and call-sheet states render without client services', asyn
       const calendar = { key: '2004-10-03', mode: 'ordinary', days: 0 }
       const style = { calm: false, pink: false, found: [] }
       const clean = (html) =>
-        html.replace(/ (?:data-still|inert|aria-hidden)="[^"]*"/g, '')
+        html.replace(/ (?:data-still|inert|aria-hidden|tabindex)="[^"]*"/g, '')
       for (const [n, spread] of spreads.entries()) {
-        const renderer = (await preloadLeaf(n + 1)).default
+        await preloadLeaf(n + 1)
         for (const leaf of [0, 1]) {
           const render = (mode) =>
             renderToStaticMarkup(
@@ -66,7 +66,6 @@ test('paper previews and call-sheet states render without client services', asyn
                               spread,
                               leaf,
                               mode,
-                              renderer,
                             }),
                           }),
                         ),

@@ -60,3 +60,28 @@ The following is **M1 → A (central activity) → B (loop changes)**. The same 
 The three Full turns still measured about 30 FPS at p95 in B. One short A sample registered a roughly one-second gap on the backward turn even though no long tasks were reported. The short transition windows can vary substantially on this preview. The Contents to Spring Fling jump again shifted by 0.4014 at commit. All sampled Calm spreads reported zero running non-compositor loops. Browser checks also confirmed the inactive live leaves and canvas-free faces during a frozen turn, a single active leaf at 390 CSS px on either side, and quiz border focus, Reel marquee and crown interactions.
 
 [After A JSON](measurements/v27-after-activity.json) · [After B JSON](measurements/v27-after-motion.json) · [Calm inventories](measurements/v27-motion-calm.json)
+
+## Milestone 3. Fixed book geometry
+
+The prep frame could read a zero-height hidden copy while its lazy renderer was still suspended. That temporarily reduced the painted book to its border. A second displacement came from classic scrollbar space appearing as the document height changed.
+
+The paper now uses one viewport-based height and fills the available book width. The spine and footer have fixed tracks. Size-contained leaves can scroll independently when the reading content exceeds the paper. The outgoing turn copy preserves the leaf's scroll position. The destination uses its already-loaded renderer, and the temporary measurement copy is gone. The Making of card reserves space for its fetched report.
+
+Chromium checked all 18 spreads at both 1280 and 390 CSS px. Width and height agreed across chapters for the volume, reader, paper and visible leaves. The M2 baseline used a 1363 px desktop viewport. A dash means M2 had no equivalent captured run.
+
+| Transition | Width | Mode | M2 CLS | M3 CLS |
+| --- | ---: | --- | ---: | ---: |
+| Contents → Spring Fling | 1280 | Full | 0.4014 | 0.000000 |
+| Cover → Contents | 1280 | Full | — | 0.000000 |
+| Forecast → Lunch Table Trial | 1280 | Full | 0.0000 | 0.000024 |
+| Lunch Table Trial → Forecast | 1280 | Full | — | 0.000024 |
+| Back Pocket → End credits | 1280 | Full | — | 0.000807 |
+| End credits → Back Pocket | 1280 | Full | — | 0.000000 |
+| Back Pocket → End credits | 390 | Full | — | 0.000484 |
+| Contents → Spring Fling | 390 | Full | — | 0.000774 |
+| Contents → Spring Fling | 1280 | Calm | — | 0.000590 |
+| End credits · left → right | 390 | Calm | — | 0.000000 |
+
+Every captured M3 transition stayed below 0.02 CLS. The Forecast round trip used the book's real turn controls and recorded the flip phase. The Calm variants recorded a fade.
+
+Run `npm run dev`, open `/tests/reader-geometry.html` and select **Run geometry and turn checks** to reproduce. [Raw geometry and CLS comparisons](measurements/v27-fixed-geometry.json)

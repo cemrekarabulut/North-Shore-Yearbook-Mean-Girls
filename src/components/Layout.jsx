@@ -128,7 +128,7 @@ export function Layout() {
                 />
               </main>
             ) : (
-              <div className="volume book-frame">
+              <div className="volume book-frame" data-book={pathname === '/' ? '' : undefined}>
                 <StickyBookmark chapter={currentChapter} pathname={pathname} search={search} />
                 <div className="spine-label">
                   <Link className="book-spine-ribbon" to="/">
