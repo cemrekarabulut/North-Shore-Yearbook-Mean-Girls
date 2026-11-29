@@ -134,13 +134,13 @@ function flyShard(group, origin, destination, index) {
   return animation
 }
 
-export function PopupStage({ staticPreview = false, still = false }) {
+export function PopupStage({ still = false }) {
   const { calm } = useStyle()
   const [broken, setBroken] = useState(false)
   const origin = useRef(null)
   const guestsRef = useRef([])
   const animations = useRef([])
-  const locked = staticPreview || still
+  const locked = still
 
   useEffect(() => {
     return () => animations.current.forEach((animation) => animation.cancel())
@@ -175,7 +175,7 @@ export function PopupStage({ staticPreview = false, still = false }) {
         <figure className="prom-stage">
           <FilmImage
             id="spring-fling/on-stage"
-            priority={!staticPreview}
+            priority
             sizes="(max-width:690px) 85vw, 405px"
           />
         </figure>
@@ -189,7 +189,7 @@ export function PopupStage({ staticPreview = false, still = false }) {
             disabled={locked}
             onClick={broken ? resetCrown : breakCrown}
           >
-            {broken ? 'Reset crown' : 'Break it'}
+            {locked ? 'Available after the page turns' : broken ? 'Reset crown' : 'Break it'}
           </button>
         </div>
         <small className="prom-credit">

@@ -24,6 +24,7 @@ import { legacyFeatureLink } from './data/navigation'
 
 const Reel = lazy(() => import('./pages/Reel'))
 const Glossary = lazy(() => import('./pages/Glossary'))
+const CastDetail = lazy(() => import('./pages/CastDetail'))
 const ArchivePage = lazy(() => import('./pages/ArchivePage'))
 const Quiz = lazyNamed(() => import('./pages/Quiz'), 'Quiz')
 const BurnBook = lazyNamed(() => import('./pages/BurnBook'), 'BurnBook')
@@ -119,6 +120,7 @@ function App() {
             path="search"
             element={<ArchivePage key="cast" source="cast" Page={Search} />}
           />
+          <Route path="cast/:id" element={<CastDetail />} />
           <Route path="reel" element={<Reel />} />
           <Route path="glossary/:id?" element={<Glossary />} />
           <Route path="quiz" element={<Quiz />} />

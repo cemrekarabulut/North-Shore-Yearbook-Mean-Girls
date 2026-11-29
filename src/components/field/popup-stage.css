@@ -106,6 +106,7 @@
 }
 .fling-ballroom button.prom-break {
   z-index: 1;
+  min-block-size: 44px;
   padding-inline: 1rem;
   border: 1px solid #ad7947;
   border-radius: 0.2rem;
@@ -260,3 +261,7 @@
     animation: none;
   }
 }
+
+.desk .fling-ballroom .prom-break:not(:disabled) { opacity: 1; cursor: pointer; background: linear-gradient(160deg, #fff0b5, #ebba62); }
+.desk .fling-ballroom .prom-break:focus-visible { outline: 3px solid #fff2b7; outline-offset: 4px; }
+.fling-ballroom .prom-break:disabled { cursor: wait; }

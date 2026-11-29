@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-29T09:10:19.348Z",
+  "generatedAt": "2026-11-29T12:44:11.382Z",
   "stacks": {
     "framer-motion": "^14.14.0",
     "react": "^19.3.1",
@@ -10,52 +10,52 @@
   },
   "node": "v24.22.3",
   "tests": {
-    "total": 108,
-    "passed": 108,
+    "total": 118,
+    "passed": 118,
     "failed": 0,
-    "files": 27
+    "files": 30
   },
   "bundle": {
     "initialJs": {
-      "rawKb": 296.5,
-      "gzipKb": 97.3
+      "rawKb": 299,
+      "gzipKb": 98.3
     },
     "initialCss": {
-      "rawKb": 75,
-      "gzipKb": 19.8
+      "rawKb": 73.8,
+      "gzipKb": 19.5
     },
     "allJs": {
-      "rawKb": 665.6,
-      "gzipKb": 228.8
+      "rawKb": 679.9,
+      "gzipKb": 235.3
     },
-    "chunks": 50,
+    "chunks": 55,
     "largest": [
       {
-        "file": "index-C84M2YEx.js",
-        "rawKb": 296.5,
-        "gzipKb": 97.3,
+        "file": "index-bl2B_xzq.js",
+        "rawKb": 299,
+        "gzipKb": 98.3,
         "initial": true
       },
       {
-        "file": "features-animation-P5R2cUJP.js",
+        "file": "features-animation-7uf1RNXm.js",
         "rawKb": 88.7,
         "gzipKb": 32.3,
         "initial": false
       },
       {
-        "file": "FilmImage-e8_9bCbm.js",
-        "rawKb": 54.9,
-        "gzipKb": 9,
-        "initial": false
-      },
-      {
-        "file": "BurnBook-CKwDMu4p.js",
+        "file": "BurnBook-SlGL7i2m.js",
         "rawKb": 54.6,
         "gzipKb": 17.6,
         "initial": false
       },
       {
-        "file": "Forecast-BwMCbyf9.js",
+        "file": "film-manifest-DZlMn2Nc.js",
+        "rawKb": 54.3,
+        "gzipKb": 8.6,
+        "initial": false
+      },
+      {
+        "file": "Forecast-DrDmPg0U.js",
         "rawKb": 20.1,
         "gzipKb": 8.2,
         "initial": false

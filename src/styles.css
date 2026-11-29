@@ -351,83 +351,6 @@ summary {
   border-radius: 3px;
   width: fit-content;
 }
-.flip-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-  perspective: 1600px;
-  overflow: clip;
-}
-.turning-sheet,
-.stationary {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-}
-.forward .stationary,
-.backward .turning-sheet {
-  left: 0;
-}
-.forward .turning-sheet,
-.backward .stationary {
-  right: 0;
-}
-.turning-sheet {
-  transform-style: preserve-3d;
-  animation: turn 0.72s var(--ease-paper) both;
-  transform-origin: left;
-}
-.backward .turning-sheet {
-  transform-origin: right;
-  --angle: 180deg;
-}
-.face {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  backface-visibility: hidden;
-}
-.face.reverse {
-  transform: rotateY(180deg);
-}
-.face::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    #472f3833,
-    transparent 22%,
-    #fffa 52%,
-    transparent 65%
-  );
-  animation: shade 0.72s both;
-}
-.half,
-.half .leaf {
-  height: 100%;
-  overflow: hidden;
-}
-.left-half .leaf:nth-child(2),
-.right-half .leaf:first-child {
-  display: none;
-}
-@keyframes turn {
-  to {
-    transform: rotateY(var(--angle, -180deg));
-  }
-}
-@keyframes shade {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
 .corner {
   position: absolute;
   bottom: 0;
@@ -524,9 +447,6 @@ summary {
   .leaf {
     min-height: 65svh;
   }
-  .turning-sheet {
-    width: 100%;
-  }
   .book-object {
     width: min(85vw, 54svh);
   }
@@ -542,17 +462,6 @@ summary {
     animation-iteration-count: 1 !important;
     animation-delay: 0s !important;
     transition-duration: 0.001ms !important;
-  }
-  .turning-sheet {
-    animation: crossfade 0.1s both !important;
-  }
-  .stationary {
-    display: none;
-  }
-  @keyframes crossfade {
-    to {
-      opacity: 0;
-    }
   }
 }
 .cover-texture,
@@ -611,10 +520,6 @@ summary {
 /* Scrapbook pages share physical dimensions, while stock and ink vary by chapter. */
 .leaf-set {
   display: contents;
-}
-.half .leaf-set {
-  display: block;
-  height: 100%;
 }
 [data-still='true'] *,
 [data-still='true'] *::before,
@@ -1737,9 +1642,6 @@ summary {
   }
 }
 
-/* V15: spine-anchored paper flip, edge and directional shadows. */
-.flip-layer{perspective:1300px;perspective-origin:50% 43%}.turning-sheet{transform-style:preserve-3d}.turning-sheet .face{box-shadow:inset 7px 0 13px #5b2f4133;outline:1px solid #9e756d55}.turning-sheet .face::after{background:linear-gradient(90deg,#3a172b66,transparent 24%,#ffedcb99 70%,#7b405144);pointer-events:none}.turning-sheet::after{content:'';position:absolute;inset:0 0 0 auto;width:2px;background:#c19e84;transform:translateZ(1px);pointer-events:none}.backward .turning-sheet::after{inset:0 auto 0 0}
-
 /* Physical controls can scroll within a leaf without widening the reader. */
 .desk .leaf-set > .leaf {min-width:0}
 .desk .leaf-set > .leaf :is(.jury-swatches,.closet,.closet-rail) {min-width:0;max-width:100%}
@@ -1791,3 +1693,19 @@ summary {
 }
 
 .film-slot .native-print {aspect-ratio: var(--print-ratio, auto)}
+
+
+/* Attributes only exist in development. Labels do not participate in layout. */
+[data-flip-debug] [data-flip-face] { outline: 2px solid #78f1d9; outline-offset: -2px; }
+[data-flip-debug] [data-flip-face]::before {
+  content: attr(data-flip-face);
+  position: absolute;
+  z-index: 10;
+  inset: 3px auto auto 4px;
+  padding: 3px 6px;
+  font: 700 13px monospace;
+  color: white;
+  background: #231526;
+  pointer-events: none;
+}
+[data-flip-debug] > .leaf-set > .leaf { outline: 2px dashed #f0ad54; outline-offset: -3px; }

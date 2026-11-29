@@ -3,24 +3,118 @@ import { MarginNote } from '../components/extras/Title'
 import { Sticker, Tape } from '../design/ornaments'
 import { SceneCut } from '../components/extras/Effects'
 import { useStyle } from '../components/extras/Style'
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Leaves } from '../components/book/Leaves'
 import { spreads } from '../components/book/chapters'
+import { StillLeaf } from '../components/book/StillLeaf'
+import { facesFor } from '../utils/flipFaces'
+import './flip-papers.css'
 
 const LayoutAudit = import.meta.env.DEV
   ? lazy(() => import('../dev/LayoutAudit'))
   : null
 
-function Half({ position, right }) {
+function Half({ face, debug, role }) {
   return (
-    <div className={'half ' + (right ? 'right-half' : 'left-half')}>
-      <Leaves page={Math.floor(position / 2)} still staticPreview />
+    <div className="half" data-role={role}>
+      <StillLeaf key={face.key} face={face} debug={debug} role={role} />
     </div>
   )
 }
-export default function Reader({ page, side, single, flip, turn }) {
+
+function FlipPapers({ flip, single, debug, calm, scale }) {
+  const from = spreads[Math.floor(flip.from / 2) - 1]
+  const to = spreads[Math.floor(flip.to / 2) - 1]
+  const direction =
+    flip.kind === 'flip' && flip.stage !== 'reveal'
+      ? flip.forward
+        ? 'forward'
+        : 'backward'
+      : 'jump'
+  const faces = facesFor(from, to, direction, {
+    single,
+    fromLeaf: flip.from % 2,
+    toLeaf: flip.to % 2,
+  })
+  return (
+    <div
+      className="flip-papers"
+      data-phase={flip.stage}
+      inert
+      aria-hidden="true"
+    >
+      <div className={'flip-under ' + (flip.kind === 'fade' ? 'is-fade' : '')}>
+        {faces.under.map((face) => (
+          <StillLeaf key={face.key} face={face} debug={debug} role="under" />
+        ))}
+      </div>
+      {flip.kind === 'cut' && flip.stage === 'run' && (
+        <SceneCut mood={to.theme} lite={calm} scale={scale} />
+      )}
+      {faces.front && (
+        <div className={'flip-layer ' + direction} data-phase={flip.stage}>
+          {faces.stationary && (
+            <div className="stationary">
+              <Half
+                key={faces.stationary.key}
+                face={faces.stationary}
+                debug={debug}
+                role="stationary"
+              />
+            </div>
+          )}
+          <div className="turning-sheet">
+            <div className="face">
+              <Half
+                key={faces.front.key}
+                face={faces.front}
+                debug={debug}
+                role="front"
+              />
+            </div>
+            <div className="face reverse">
+              <Half
+                key={faces.back.key}
+                face={faces.back}
+                debug={debug}
+                role="back"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default function Reader({
+  page,
+  side,
+  shownPage,
+  shownSide,
+  single,
+  flip,
+  turn,
+  debug,
+  scale,
+}) {
   const prefs = useStyle()
+  const livePage = shownPage || page
+  const liveSide = shownPage ? shownSide : side
+  const turning = flip?.stage === 'start' || flip?.stage === 'run'
+  const revealing = flip?.stage === 'reveal'
+  const surface = useRef(null)
+  useLayoutEffect(() => {
+    if (flip?.stage === 'prepare' && surface.current) {
+      // Preserve the outgoing surface box until the final paint. The content
+      // can then reflow to its natural height while the top binding stays put.
+      surface.current.style.setProperty(
+        '--paper-height',
+        surface.current.offsetHeight + 'px',
+      )
+    }
+  }, [flip?.stage])
   const requestTurn = turn
   const drag = useRef(null)
   const suppressClick = useRef(false)
@@ -57,48 +151,34 @@ export default function Reader({ page, side, single, flip, turn }) {
           </Suspense>
         )}
       <div
-        className={'spread surface ' + (side ? 'show-right' : 'show-left')}
-        data-opening={!!flip}
+        className={'spread surface ' + (liveSide ? 'show-right' : 'show-left')}
+        ref={surface}
+        data-opening={!!flip && !revealing}
+        data-paper-turn={turning ? flip.kind : undefined}
+        data-paper-phase={turning ? flip.stage : undefined}
+        data-flip-debug={debug || undefined}
+        data-flip-kind={debug ? flip?.kind : undefined}
+        style={
+          scale > 1
+            ? {
+                '--flip-duration': 0.75 * scale + 's',
+                '--paper-fade': 0.15 * scale + 's',
+              }
+            : undefined
+        }
         onPointerDown={start}
         onPointerUp={end}
         onPointerCancel={() => (drag.current = null)}
       >
-        <Leaves key={page} page={page} still={!!flip} />
-
-        {flip?.kind === 'cut' && (
-          <SceneCut
-            key={flip.to}
-            mood={spreads[page - 1].theme}
-            lite={prefs.calm}
+        <Leaves key={livePage} page={livePage} quiet={!!flip && !revealing} />
+        {(turning || revealing) && (
+          <FlipPapers
+            flip={flip}
+            debug={debug}
+            single={single}
+            calm={prefs.calm}
+            scale={scale}
           />
-        )}
-        {flip?.kind === 'flip' && (
-          <div
-            className={'flip-layer ' + (flip.forward ? 'forward' : 'backward')}
-            inert
-            aria-hidden="true"
-            key={flip.from + '-' + flip.to}
-          >
-            {!single && (
-              <div className="stationary">
-                <Half position={flip.from} right={!flip.forward} />
-              </div>
-            )}
-            <div className="turning-sheet">
-              <div className="face">
-                <Half
-                  position={flip.from}
-                  right={single ? !!(flip.from % 2) : flip.forward}
-                />
-              </div>
-              <div className="face reverse">
-                <Half
-                  position={flip.to}
-                  right={single ? !!(flip.to % 2) : !flip.forward}
-                />
-              </div>
-            </div>
-          </div>
         )}
         <button
           className="corner prev"
@@ -121,10 +201,12 @@ export default function Reader({ page, side, single, flip, turn }) {
       </div>
       <div className="reader-margin" data-scrapbook-margin="">
         <Tape />
-        <MarginNote chapter={spreads[page - 1].id} />
+        <MarginNote chapter={spreads[livePage - 1].id} />
       </div>
       <div className="page-controls">
-        <button onClick={() => requestTurn(-1)}>‹ Previous</button>
+        <button aria-disabled={!!flip} onClick={() => requestTurn(-1)}>
+          ‹ Previous
+        </button>
         <div className="page-sticker" aria-live="polite">
           <Sticker>
             {single
@@ -133,7 +215,9 @@ export default function Reader({ page, side, single, flip, turn }) {
           </Sticker>
         </div>
         {page < spreads.length || (single && !side) ? (
-          <button onClick={() => requestTurn(1)}>Turn page ›</button>
+          <button aria-disabled={!!flip} onClick={() => requestTurn(1)}>
+            Turn page ›
+          </button>
         ) : (
           <Link to="/">Close book</Link>
         )}

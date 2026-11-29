@@ -5,11 +5,12 @@ export const sources = [
   {
     id: 'wikimedia',
     name: 'Wikimedia',
-    hosts: ['en.wikipedia.org', 'fr.wikipedia.org'],
-    purpose: 'Cast list and soundtrack table.',
+    hosts: ['en.wikipedia.org', 'commons.wikimedia.org'],
+    purpose: 'English film credits, actor biographies and the soundtrack table.',
     file: 'src/services/wikimedia.js',
     usedBy: [
       ['Cast & Credits', '/credits'],
+      ['Actor call sheets', '/cast/rachel-mcadams'],
       ['Soundtrack', '/soundtrack'],
     ],
     timeoutMs: 7500,

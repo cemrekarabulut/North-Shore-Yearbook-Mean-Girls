@@ -1,0 +1,4377 @@
+{
+  "before": [
+    {
+      "label": "forward",
+      "width": 1280,
+      "before": {
+        "phase": "rest",
+        "main": "winter-show",
+        "under": [
+          [
+            0,
+            "ARTICLE",
+            "Winter Talent Show",
+            "flex"
+          ],
+          [
+            1,
+            "ARTICLE",
+            "Through Mom’s lens",
+            "flex"
+          ]
+        ],
+        "shell": null,
+        "faces": []
+      },
+      "badSelections": 14,
+      "ticks": [
+        {
+          "ms": 196,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "✎Stop trying to make fetch happen…O",
+              "grid"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · winter-show · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · winter-show · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "✎Stop trying to make fetch happen…O",
+                  "grid"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 1208,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · winter-show · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · winter-show · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 2224,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · winter-show · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · winter-show · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 3240,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · winter-show · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · winter-show · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 4258,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · winter-show · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · winter-show · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Winter Talent Show",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Through Mom’s lens",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 8323,
+          "phase": "rest",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        }
+      ]
+    },
+    {
+      "label": "backward",
+      "width": 1280,
+      "before": {
+        "phase": "rest",
+        "main": "film-reel",
+        "under": [
+          [
+            0,
+            "ARTICLE",
+            "The Film Reel",
+            "flex"
+          ],
+          [
+            1,
+            "ARTICLE",
+            "Where to watch",
+            "flex"
+          ]
+        ],
+        "shell": null,
+        "faces": []
+      },
+      "badSelections": 15,
+      "ticks": [
+        {
+          "ms": 160,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "✎Stop trying to make fetch happen…O",
+              "grid"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · film-reel · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · film-reel · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "✎Stop trying to make fetch happen…O",
+                  "none"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 1189,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · film-reel · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · film-reel · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 2187,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · film-reel · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · film-reel · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 3203,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · film-reel · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · film-reel · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 4220,
+          "phase": "flip",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": [
+            "preserve-3d",
+            "clip",
+            "7.2s",
+            "visible"
+          ],
+          "faces": [
+            [
+              "stationary · film-reel · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "front · film-reel · 0",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "The Film Reel",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Where to watch",
+                  "flex"
+                ]
+              ]
+            ],
+            [
+              "back · spring-fling · 1",
+              [
+                [
+                  0,
+                  "ARTICLE",
+                  "Spring Fling",
+                  "flex"
+                ],
+                [
+                  1,
+                  "ARTICLE",
+                  "Share the spotlight",
+                  "flex"
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "ms": 8291,
+          "phase": "rest",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        }
+      ]
+    },
+    {
+      "label": "jump",
+      "width": 1280,
+      "before": {
+        "phase": "rest",
+        "main": "plastics",
+        "under": [
+          [
+            0,
+            "ARTICLE",
+            "The Plastics",
+            "flex"
+          ],
+          [
+            1,
+            "ARTICLE",
+            "At the table",
+            "flex"
+          ]
+        ],
+        "shell": null,
+        "faces": []
+      },
+      "badSelections": 0,
+      "ticks": [
+        {
+          "ms": 95,
+          "phase": "cut",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "✎Stop trying to make fetch happen…O",
+              "grid"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        {
+          "ms": 1133,
+          "phase": "cut",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        {
+          "ms": 2123,
+          "phase": "cut",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        {
+          "ms": 3138,
+          "phase": "cut",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        {
+          "ms": 4156,
+          "phase": "cut",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        {
+          "ms": 7204,
+          "phase": "rest",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        {
+          "ms": 8231,
+          "phase": "rest",
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        }
+      ]
+    }
+  ],
+  "after": {
+    "desktop": [
+      {
+        "label": "forward",
+        "width": 1280,
+        "before": {
+          "phase": "rest",
+          "height": 956,
+          "target": null,
+          "widgets": false,
+          "main": "winter-show",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Winter Talent Show",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Through Mom’s lens",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 163,
+            "phase": "start",
+            "height": 956,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1172,
+            "phase": "start",
+            "height": 956,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1204,
+            "phase": "run",
+            "height": 956,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 2201,
+            "phase": "run",
+            "height": 956,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 4235,
+            "phase": "run",
+            "height": 956,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 8300,
+            "phase": "run",
+            "height": 956,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 9322,
+            "phase": "rest",
+            "height": 956,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "backward",
+        "width": 1280,
+        "before": {
+          "phase": "rest",
+          "height": 937,
+          "target": null,
+          "widgets": false,
+          "main": "film-reel",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "The Film Reel",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Where to watch",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 223,
+            "phase": "start",
+            "height": 937,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1238,
+            "phase": "start",
+            "height": 937,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1270,
+            "phase": "run",
+            "height": 937,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 2270,
+            "phase": "run",
+            "height": 937,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 4304,
+            "phase": "run",
+            "height": 937,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 8369,
+            "phase": "run",
+            "height": 937,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 9385,
+            "phase": "rest",
+            "height": 937,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "jump",
+        "width": 1280,
+        "before": {
+          "phase": "rest",
+          "height": 1118,
+          "target": null,
+          "widgets": false,
+          "main": "plastics",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "The Plastics",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "At the table",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 157,
+            "phase": "start",
+            "height": 1118,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 1156,
+            "phase": "start",
+            "height": 1118,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 1191,
+            "phase": "run",
+            "height": 1118,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 2185,
+            "phase": "run",
+            "height": 1118,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 4218,
+            "phase": "run",
+            "height": 1118,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 8284,
+            "phase": "rest",
+            "height": 1118,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      }
+    ],
+    "medium": [
+      {
+        "label": "forward",
+        "width": 768,
+        "before": {
+          "phase": "rest",
+          "height": 760,
+          "target": null,
+          "widgets": false,
+          "main": "winter-show",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Winter Talent Show",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Through Mom’s lens",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 28,
+            "phase": "rest",
+            "height": 760,
+            "target": null,
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 1044,
+            "phase": "start",
+            "height": 760,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1061,
+            "phase": "start",
+            "height": 760,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 2076,
+            "phase": "run",
+            "height": 760,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 4102,
+            "phase": "run",
+            "height": 760,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 8168,
+            "phase": "run",
+            "height": 760,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "winter-show",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Winter Talent Show",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Through Mom’s lens",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · winter-show · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Winter Talent Show",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · winter-show · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Through Mom’s lens",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 9190,
+            "phase": "rest",
+            "height": 760,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "backward",
+        "width": 768,
+        "before": {
+          "phase": "rest",
+          "height": 902,
+          "target": null,
+          "widgets": false,
+          "main": "film-reel",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "The Film Reel",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Where to watch",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 101,
+            "phase": "flip",
+            "height": 902,
+            "target": null,
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 1114,
+            "phase": "start",
+            "height": 902,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1139,
+            "phase": "start",
+            "height": 902,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 2147,
+            "phase": "run",
+            "height": 902,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 4180,
+            "phase": "run",
+            "height": 902,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 8246,
+            "phase": "run",
+            "height": 902,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "film-reel",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Film Reel",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Where to watch",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "stationary · film-reel · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Where to watch",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "front · film-reel · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "The Film Reel",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 9262,
+            "phase": "rest",
+            "height": 902,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "jump",
+        "width": 768,
+        "before": {
+          "phase": "rest",
+          "height": 896,
+          "target": null,
+          "widgets": false,
+          "main": "plastics",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "The Plastics",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "At the table",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 915,
+            "phase": "start",
+            "height": 896,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 927,
+            "phase": "start",
+            "height": 896,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 1941,
+            "phase": "run",
+            "height": 896,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 2950,
+            "phase": "run",
+            "height": 896,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 8033,
+            "phase": "rest",
+            "height": 896,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      }
+    ],
+    "mobile": [
+      {
+        "label": "mobile-forward",
+        "width": 360,
+        "before": {
+          "phase": "rest",
+          "height": 595,
+          "target": null,
+          "widgets": false,
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "none"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 616,
+            "phase": "start",
+            "height": 595,
+            "target": [
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "none"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1620,
+            "phase": "start",
+            "height": 595,
+            "target": [
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "none"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 2637,
+            "phase": "run",
+            "height": 595,
+            "target": [
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "none"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 3653,
+            "phase": "run",
+            "height": 595,
+            "target": [
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "none"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 9752,
+            "phase": "rest",
+            "height": 595,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "none"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "mobile-backward",
+        "width": 360,
+        "before": {
+          "phase": "rest",
+          "height": 595,
+          "target": null,
+          "widgets": false,
+          "main": "spring-fling",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "Spring Fling",
+              "none"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "Share the spotlight",
+              "flex"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 552,
+            "phase": "start",
+            "height": 595,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "none"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 1544,
+            "phase": "start",
+            "height": 595,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "none"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "0s",
+              "hidden"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 2566,
+            "phase": "run",
+            "height": 595,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "none"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 3574,
+            "phase": "run",
+            "height": 595,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "none"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "flex"
+              ]
+            ],
+            "shell": [
+              "preserve-3d",
+              "visible",
+              "7.5s",
+              "visible"
+            ],
+            "faces": [
+              [
+                "front · spring-fling · 1",
+                [
+                  [
+                    1,
+                    "ARTICLE",
+                    "Share the spotlight",
+                    "flex"
+                  ]
+                ]
+              ],
+              [
+                "back · spring-fling · 0",
+                [
+                  [
+                    0,
+                    "ARTICLE",
+                    "Spring Fling",
+                    "flex"
+                  ]
+                ]
+              ]
+            ]
+          },
+          {
+            "ms": 9680,
+            "phase": "rest",
+            "height": 595,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "none"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      },
+      {
+        "label": "mobile-jump",
+        "width": 360,
+        "before": {
+          "phase": "rest",
+          "height": 842,
+          "target": null,
+          "widgets": false,
+          "main": "plastics",
+          "under": [
+            [
+              0,
+              "ARTICLE",
+              "The Plastics",
+              "flex"
+            ],
+            [
+              1,
+              "ARTICLE",
+              "At the table",
+              "none"
+            ]
+          ],
+          "shell": null,
+          "faces": []
+        },
+        "badSelections": 0,
+        "ticks": [
+          {
+            "ms": 557,
+            "phase": "start",
+            "height": 842,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "none"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 1557,
+            "phase": "start",
+            "height": 842,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "none"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 2575,
+            "phase": "run",
+            "height": 842,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "none"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 3587,
+            "phase": "run",
+            "height": 842,
+            "target": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ]
+            ],
+            "widgets": false,
+            "main": "plastics",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "The Plastics",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "At the table",
+                "none"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          },
+          {
+            "ms": 8670,
+            "phase": "rest",
+            "height": 842,
+            "target": null,
+            "widgets": false,
+            "main": "spring-fling",
+            "under": [
+              [
+                0,
+                "ARTICLE",
+                "Spring Fling",
+                "flex"
+              ],
+              [
+                1,
+                "ARTICLE",
+                "Share the spotlight",
+                "none"
+              ]
+            ],
+            "shell": null,
+            "faces": []
+          }
+        ]
+      }
+    ],
+    "allDesktop": [
+      {
+        "label": "plastics",
+        "badSelections": 0,
+        "ticks": 7,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "art-freaks",
+        "badSelections": 0,
+        "ticks": 7,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "faculty",
+        "badSelections": 0,
+        "ticks": 7,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "george-house",
+        "badSelections": 0,
+        "ticks": 7,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "aaron",
+        "badSelections": 0,
+        "ticks": 4,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "the-guys",
+        "badSelections": 0,
+        "ticks": 4,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "friendship",
+        "badSelections": 0,
+        "ticks": 4,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "lunch-table",
+        "badSelections": 0,
+        "ticks": 4,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "halloween",
+        "badSelections": 0,
+        "ticks": 3,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "passing-notes",
+        "badSelections": 0,
+        "ticks": 5,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "rulebook",
+        "badSelections": 0,
+        "ticks": 5,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "forecast",
+        "badSelections": 0,
+        "ticks": 5,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "winter-show",
+        "badSelections": 0,
+        "ticks": 4,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "spring-fling",
+        "badSelections": 0,
+        "ticks": 4,
+        "run": true,
+        "settled": true
+      },
+      {
+        "label": "film-reel",
+        "badSelections": 0,
+        "ticks": 7,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "back-pocket",
+        "badSelections": 0,
+        "ticks": 7,
+        "run": false,
+        "settled": true
+      },
+      {
+        "label": "end-credits",
+        "badSelections": 0,
+        "ticks": 16,
+        "run": true,
+        "settled": true
+      }
+    ]
+  },
+  "responsive": [
+    {
+      "width": 360,
+      "section": "spring",
+      "viewport": 360,
+      "scroll": 345,
+      "menuTop": 7,
+      "labelInBounds": true,
+      "accent": "rgb(228, 185, 107)",
+      "crown": [
+        true,
+        44
+      ],
+      "cast": null
+    },
+    {
+      "width": 360,
+      "section": "cast",
+      "viewport": 360,
+      "scroll": 345,
+      "menuTop": 7,
+      "labelInBounds": true,
+      "accent": "rgb(161, 61, 95)",
+      "crown": null,
+      "cast": [
+        "false",
+        true,
+        true
+      ]
+    },
+    {
+      "width": 768,
+      "section": "spring",
+      "viewport": 768,
+      "scroll": 768,
+      "menuTop": 7,
+      "labelInBounds": true,
+      "accent": "rgb(228, 185, 107)",
+      "crown": [
+        true,
+        44
+      ],
+      "cast": null
+    },
+    {
+      "width": 768,
+      "section": "cast",
+      "viewport": 768,
+      "scroll": 768,
+      "menuTop": 7,
+      "labelInBounds": true,
+      "accent": "rgb(161, 61, 95)",
+      "crown": null,
+      "cast": [
+        "false",
+        true,
+        true
+      ]
+    },
+    {
+      "width": 1280,
+      "section": "spring",
+      "viewport": 1280,
+      "scroll": 1265,
+      "menuTop": 7,
+      "labelInBounds": true,
+      "accent": "rgb(228, 185, 107)",
+      "crown": [
+        true,
+        44
+      ],
+      "cast": null
+    },
+    {
+      "width": 1280,
+      "section": "cast",
+      "viewport": 1280,
+      "scroll": 1265,
+      "menuTop": 7,
+      "labelInBounds": true,
+      "accent": "rgb(161, 61, 95)",
+      "crown": null,
+      "cast": [
+        "false",
+        true,
+        true
+      ]
+    }
+  ]
+}

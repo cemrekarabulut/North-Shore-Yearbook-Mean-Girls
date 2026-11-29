@@ -105,5 +105,5 @@ export function CharacterDetail({ archive }) {
   const { id } = useParams()
   const character = characters.find((item) => item.id === id)
   if (!character) return <MissingPage />
-  return <ProfileScene key={id} character={character} archive={archive} />
+  return <ProfileScene key={id} character={character} />
 }

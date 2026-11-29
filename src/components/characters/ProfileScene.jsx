@@ -1,3 +1,4 @@
+import { actorDirectory } from '../../data/actors'
 import { Link } from 'react-router-dom'
 import { homeGroup } from '../../data/groups'
 import { characters } from '../../data/editorial'
@@ -80,10 +81,10 @@ function SceneStrip({ id }) {
   )
 }
 
-export function ProfileScene({ character, archive }) {
+export function ProfileScene({ character }) {
   const { id, name, actor } = character
   const info = profiles[id]
-  const credit = archive.records.find((record) => record.title === actor)
+  const cast = actorDirectory.find(({ name }) => name === actor)
   const quote = quotations[id]
   const group = homeGroup(id)
   const { calm } = useStyle()
@@ -131,10 +132,8 @@ export function ProfileScene({ character, archive }) {
         )}
         <p className="profile-actor">
           Played by{' '}
-          {credit ? (
-            <a href={credit.url} target="_blank" rel="noreferrer">
-              {actor}
-            </a>
+          {cast ? (
+            <Link to={'/cast/' + encodeURIComponent(cast.id)}>{actor}</Link>
           ) : (
             actor
           )}

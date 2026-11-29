@@ -1,7 +1,9 @@
 import { StateScreen } from '../components/ui'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { ArchiveStatus, PageIntro } from '../components/ui'
 import { characters } from '../data/editorial'
+import { actorDirectory } from '../data/actors'
+import { filmSource } from '../services/wikimedia'
 
 const leads = new Set([
   'regina-george',
@@ -67,7 +69,7 @@ function Collection({ title, archive, entries, filterLabel, options, source }) {
           <li key={entry.key} className="flex items-center justify-between gap-3 px-[0.85rem] py-[0.6rem] wrap-anywhere">
             <span>
               {entry.to ? (
-                <Link to={entry.to}>{entry.title}</Link>
+                <Link to={entry.to} state={entry.state}>{entry.title}</Link>
               ) : (
                 entry.title
               )}
@@ -93,10 +95,12 @@ function Collection({ title, archive, entries, filterLabel, options, source }) {
 }
 
 export function Credits({ archive }) {
+  const { search } = useLocation()
   const entries = archive.records.map((credit) => {
     const character = characters.find(
       (character) => character.actor === credit.title,
     )
+    const actor = actorDirectory.find(({ name }) => name === credit.title)
     const category = leads.has(character?.id) ? 'Main ensemble' : 'Supporting'
     return {
       key: credit.title,
@@ -104,7 +108,8 @@ export function Credits({ archive }) {
       detail: credit.role || character?.name,
       category,
       tag: category,
-      to: character && '/characters/' + character.id,
+      to: actor && '/cast/' + encodeURIComponent(actor.id) + search,
+      state: { articleTitle: credit.articleTitle },
     }
   })
   return (
@@ -114,7 +119,7 @@ export function Credits({ archive }) {
       entries={entries}
       filterLabel="Role grouping"
       options={['Main ensemble', 'Supporting']}
-      source="https://fr.wikipedia.org/wiki/Lolita_malgr%C3%A9_moi#Distribution"
+      source={filmSource}
     />
   )
 }

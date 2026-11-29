@@ -4,12 +4,7 @@ import { StateScreen } from '../ui'
 import { spreads } from './chapters'
 import { World } from '../../design/World'
 
-export function Leaves({
-  page,
-  still,
-  staticPreview = false,
-  closing = false,
-}) {
+export function Leaves({ page, quiet = false }) {
   const spread = spreads[page - 1]
   const Render = rendererFor(page)
   return (
@@ -18,7 +13,7 @@ export function Leaves({
       className="leaf-set"
       data-mood={spread.theme}
       data-chapter={spread.id}
-      data-still={!!still}
+      data-still={quiet}
     >
       <Suspense
         fallback={
@@ -31,9 +26,7 @@ export function Leaves({
           id={spread.id}
           momentId={spread.moment}
           part={spread.part}
-          still={still}
-          staticPreview={staticPreview}
-          closing={closing}
+          still={quiet}
         />
       </Suspense>
     </World>

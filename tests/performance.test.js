@@ -64,7 +64,7 @@ test('interior layout is anchored and initial direct links do not animate a page
   const flip = readFileSync(new URL('../src/hooks/usePageFlip.js', import.meta.url), 'utf8')
   assert.ok(layout.includes('data-cover={cover}'))
   assert.ok(css.includes(".desk[data-cover='false'] { align-content: start; }"))
-  assert.ok(flip.includes('const last = useRef(position)'))
+  assert.ok(flip.includes('const [shown, setShown] = useState(position)'))
 })
 
 test('responsive film prints retain dimensions, priority controls and valid files', () => {

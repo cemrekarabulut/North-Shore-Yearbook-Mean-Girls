@@ -1,4 +1,4 @@
-# North Shore Yearbook · v24
+# North Shore Yearbook · v25
 
 Explore the characters and scenes of *Mean Girls* (2004) through a fan-made Burn Book. Wide screens show two leaves. Narrow screens show one.
 
@@ -18,6 +18,7 @@ npm run dev
 - **Menu** hangs from the upper edge. It groups all chapters and directory links. Use Tab to reach it, Enter to open it, and Esc to return focus to the ribbon. The cover, Contents and page-turn controls also remain available.
 - **Contents** groups chapters as film prints. The Class Index links to both profiles and their group spreads. The quiz and dictionary have their own cover cards above the three assignment directories. Cast and track counts appear only on a successful live catalog response.
 - **The Plastics Dictionary** has A–Z thumb tabs, category pills, a daily entry and a Random word button. Search, sorting and Show more are stored in the URL. Entry details show the full definition.
+- **Cast & Credits** opens in-book actor call sheets at `/cast/:id`. Back to cast restores the same search, category and listing size. The actor’s character links to its local profile.
 - **Back Pocket** links to My notes, the quiz and End credits. It contains the Time Machine and the Full/Calm motion switch. Paper sounds use the icon on the spine. The calendar and Time Machine set the Wednesday theme.
 - **My notes** saves to the current browser. Burn a note and use the undo message before it expires.
 - **Lunch Table** lets you seat Cady. **Lunch Table Trial** asks you to stamp a verdict for each case. The post-its describe the controls.
@@ -31,7 +32,7 @@ Explore scene props and type `FETCH`, `BURN`, `WEDNESDAY` or `OCT3` outside form
 
 ## Architecture
 
-- `src/components/book/chapters.js` defines the stable chapter registry. `src/pages/Reader.jsx` renders the book and `src/hooks/usePageFlip.js` manages turns.
+- `src/components/book/chapters.js` defines the stable chapter registry. `src/pages/Reader.jsx` renders the book and `src/hooks/usePageFlip.js` manages turns. Its two-frame start phase displays stationary print layers with explicit leaf IDs from `src/utils/flipFaces.js`. `src/components/book/StillLeaf.jsx` renders exactly one paper preview for each face. A fully prepared target mounts after the turn.
 - `src/design/` contains palette, type and ornament styles. `HintNote.jsx` renders the shared instructions. `src/components/navigation/` implements the themed ribbon and dialog.
 - `src/data/eggs.js` defines the eight objects. `src/design/Egg.jsx` supplies the button and `src/utils/eggs.js` migrates and updates the saved list without duplicates.
 - `src/components/field/Forecast.jsx` requests forecasts. The reducer and the pure `deriveScene()` in `src/utils/forecastStudio.js` keep city, view, time and weather synchronized.
@@ -41,11 +42,14 @@ Explore scene props and type `FETCH`, `BURN`, `WEDNESDAY` or `OCT3` outside form
 
 | Provider | Used by |
 | --- | --- |
-| Wikimedia and Wikipedia · CC BY-SA | Cast & Credits, Characters, Soundtrack |
+| English Wikipedia · CC BY-SA | Cast & Credits, actor biographies, Characters and Soundtrack |
+| Wikimedia Commons · individual file licences | Actor portraits and credits |
 | Open-Meteo | Karen’s Weather Studio and city search |
 | TMDB | Film Reel details, images, trailer and provider availability |
 | JustWatch | Provider availability via TMDB |
 | Paramount Pictures and clip publishers | Film frames and linked clips, credited beside the scene or in End credits |
+
+The [English film cast](https://en.wikipedia.org/wiki/Mean_Girls#Cast) supplies the credit index. Actor call sheets use a matching English article to request a short introduction and a freely licensed image. Search matches are verified before text is shown. Commons supplies the separate photographer and licence credit. If an article cannot be verified, the yearbook still shows its local credit. A title cache serves recent verified biographies, and the bundled cast snapshot keeps the directory usable offline.
 
 Open-Meteo works without a key. **Change location** opens the city search. Each city change clears the previous forecast and preview. The lever and dial can preview conditions while **Back to live** restores the current city data. The city’s timezone and sunrise/sunset determine the clock and sky. Coordinates entered through **Use my location** are used for that request and are omitted from saved places and weather cache. Confirmed search results can be listed as recent cities. A valid city-and-unit cache is kept for 15 minutes and used on failure. The bundled Evanston sample is explicitly marked as saved.
 
@@ -56,6 +60,7 @@ Put your credentials in a local `.env.local` file using the names in `.env.examp
 - `npm run images` rebuilds responsive film variants from locally credited originals. See [photo quality](PHOTO_QUALITY.md) and [asset notes](ASSETS_NEEDED.md).
 - `npm run images:audit` checks the camera print width budgets at 2×. It reports the rest of the manifest with estimated component widths. `scripts/image-audit.mjs --measurements=...` accepts actual browser records.
 - In development, append `&layout=1` to a chapter link or visit `/#/glossary?layout=1`. On mobile turn the leaf to inspect both sides. The overlay reports occupied height, body words and horizontal spill. See the [v24 browser audit](docs/V24_RELEASE.md) and the [earlier full-book audit](docs/LAYOUT_AUDIT.md).
+- For a development-only turn diagnostic, append `&flipslow=10&flipdebug=1` to a chapter URL. See [v25 diagnostics and checks](docs/V25_RELEASE.md).
 - For film dialogue see [quotes](QUOTES_TO_VERIFY.md). The guides, instructions and scripted previews use original text.
 
 This is an independent fan project. The film, stills and clips belong to their respective rights holders.

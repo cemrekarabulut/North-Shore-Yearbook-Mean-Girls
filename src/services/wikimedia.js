@@ -1,6 +1,9 @@
 import { trackedFetch } from './http.js'
+import { wikiTitle } from '../utils/actors.js'
 
 const endpoint = 'https://en.wikipedia.org/w/api.php'
+const commonsEndpoint = 'https://commons.wikimedia.org/w/api.php'
+export const filmSource = 'https://en.wikipedia.org/wiki/Mean_Girls#Cast'
 const wikimedia = trackedFetch('wikimedia')
 // The bundled snapshot is a local file, so it is never part of an outtake.
 const snapshotFile = trackedFetch('snapshot')
@@ -13,51 +16,50 @@ async function getJson(url, signal, send = wikimedia) {
   return data
 }
 
-export async function wikiQuery(params, signal) {
+export async function wikiQuery(params, signal, host = endpoint) {
   const search = new URLSearchParams({
     format: 'json',
     formatversion: '2',
     origin: '*',
     ...params,
   })
-  return getJson(`${endpoint}?${search}`, signal)
+  return getJson(`${host}?${search}`, signal)
 }
 
-// The French distribution section includes supporting roles such as Kylie.
-// Only plain text from a detached document enters React.
-function readCredits(markup) {
-  const document = new DOMParser().parseFromString(markup, 'text/html')
-  return [...document.querySelectorAll('li')].flatMap((item) => {
-    const credit = item.cloneNode(true)
-    credit.querySelectorAll('small, ul').forEach((element) => element.remove())
-    const [name, role] = credit.textContent.replaceAll('(en)', '').split(':')
-    return name && role ? [{ title: name.trim(), role: role.trim() }] : []
-  })
+export function commonsQuery(params, signal) {
+  return wikiQuery(params, signal, commonsEndpoint)
 }
 
 export async function loadActorCatalog(characters, signal) {
-  const params = new URLSearchParams({
-    action: 'parse',
-    page: 'Lolita malgré moi',
-    section: '3',
-    prop: 'text',
-    format: 'json',
-    formatversion: '2',
-    origin: '*',
-  })
-  const distribution = await getJson(
-    'https://fr.wikipedia.org/w/api.php?' + params,
+  const film = await wikiQuery(
+    { action: 'parse', page: 'Mean Girls', prop: 'text' },
     signal,
   )
-  const featured = new Set(characters.map((character) => character.actor))
-  const credits = readCredits(distribution.parse?.text || '').filter((credit) =>
-    featured.has(credit.title),
+  const document = new DOMParser().parseFromString(
+    film.parse?.text || '',
+    'text/html',
   )
-  if (!credits.length) throw new Error('No film credits were returned.')
-
-  return credits.map((credit) => ({
-    ...credit,
-    url: 'https://fr.wikipedia.org/wiki/Lolita_malgr%C3%A9_moi#Distribution',
+  const featured = new Map(characters.map(({ actor, name }) => [actor, name]))
+  const matched = new Map()
+  // An actor link only becomes a cast credit if it starts a role line.
+  for (const item of document.querySelectorAll('li')) {
+    const anchor = item.querySelector('a[href]')
+    const title = anchor?.textContent.trim()
+    if (
+      !featured.has(title) ||
+      !item.textContent.trim().startsWith(title + ' as ')
+    )
+      continue
+    matched.set(title, wikiTitle(anchor.getAttribute('href')))
+  }
+  if (!matched.size)
+    throw new Error(
+      'The English film article returned no matching cast credits.',
+    )
+  return [...featured].map(([title, role]) => ({
+    title,
+    role,
+    articleTitle: matched.get(title) ?? null,
   }))
 }
 

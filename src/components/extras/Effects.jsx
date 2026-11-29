@@ -13,12 +13,12 @@ const cuts = {
   threads: 'yarn',
   faculty: 'chalk',
 }
-export function SceneCut({ mood, lite }) {
+export function SceneCut({ mood, lite, scale = 1 }) {
   return (
     <div
       style={{
-        '--cut-delay': lite ? '0s' : '.42s',
-        '--cut-duration': lite ? '.15s' : '.2s',
+        '--cut-delay': (lite ? 0 : 0.42 * scale) + 's',
+        '--cut-duration': (lite ? 0.15 : 0.2) * scale + 's',
       }}
       aria-hidden="true"
       className={'scene-cut ' + (lite ? 'fade' : cuts[mood] || 'grain')}

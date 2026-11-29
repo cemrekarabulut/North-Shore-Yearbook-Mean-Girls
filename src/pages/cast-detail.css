@@ -1,0 +1,123 @@
+.cast-call-sheet {
+  container-type: inline-size;
+  background: repeating-linear-gradient(
+    0deg,
+    #fff4e4 0 27px,
+    #e9cfd0 28px,
+    #fff4e4 29px
+  );
+  color: #472239;
+  border: 1px solid #b27694;
+  box-shadow: var(--shadow-contact), var(--shadow-ambient);
+  padding: clamp(0.9rem, 4vw, 2.8rem);
+}
+.cast-call-sheet h1 {
+  font: 400 clamp(2rem, 8cqi, 4.1rem)/1.03 var(--font-display);
+  color: #70254d;
+  margin: 0.2rem 0 1rem;
+  overflow-wrap: anywhere;
+}
+.cast-kicker {
+  font: 700 0.8rem var(--font-sans);
+  letter-spacing: 0.08em;
+  color: #723057;
+  margin: 0.5rem 0 0;
+}
+.cast-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(0.8rem, 4cqi, 2.1rem);
+  align-items: start;
+}
+.cast-photo {
+  margin: 0;
+  padding: 0.55rem;
+  background: #fff9ed;
+  border: 1px solid #bd809b;
+  box-shadow: var(--shadow-contact);
+}
+.cast-photo-slot {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #e8cadb;
+  color: #752950;
+  overflow: hidden;
+}
+.cast-photo-slot span {
+  font-size: 3rem;
+}
+.cast-photo-slot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.cast-photo-slot[data-loading='true'] {
+  background: linear-gradient(135deg, #edcfdf, #fbe6df 50%, #edcfdf);
+}
+.cast-photo figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+  line-height: 1.3;
+  font-size: 0.85rem;
+}
+.cast-copy {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.cast-copy dl {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.6rem;
+}
+.cast-copy dt {
+  color: #6c3054;
+  font-weight: 700;
+}
+.cast-copy dd {
+  margin: 0;
+}
+.cast-extract {
+  margin: 0;
+  font: 400 1rem/1.66 var(--font-sans);
+}
+.cast-call-sheet a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: #70254d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.cast-call-sheet .cast-back {
+  padding: 0.35rem 0.7rem;
+  background: #742a53;
+  color: #fff8eb;
+  border-radius: 0.27rem;
+  text-decoration: none;
+}
+.cast-sources p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.cast-call-sheet :is(a, button):focus-visible {
+  outline: 3px solid #602450;
+  outline-offset: 3px;
+}
+.cast-call-sheet .state-slip button {
+  min-block-size: 44px;
+}
+@container (width < 480px) {
+  .cast-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
